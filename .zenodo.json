@@ -46,6 +46,36 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.4064/aa99-4-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa99-1-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1023/A:1025480729778",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2512.17821",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa220811-13-9",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa-82-2-147-172",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://arxiv.org/abs/1705.07444",
       "relation": "references",
       "resource_type": "publication-preprint"

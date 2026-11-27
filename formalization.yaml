@@ -13,16 +13,17 @@ project:
     integers whose product is a perfect l-th power with l >= 3 (uniquely
     4 * 6 * 8 * 9 = 1728 = 12^3). Main results covered in Lean: 5 of 7 main
     results of the companion paper (6 of 8 proved abstract claims; 11 of 17
-    proved claims overall). The four hypothesis-free main results proved in Lean
-    are: (1) the finite-box theorem on all 10,658 pairs (q, k) with q = 4,
-    5 <= k <= 2184 or q prime, 5 <= q <= 109, 5 <= k <= 318 for arbitrary
-    interior < k-rough deleted windows starting above k^q (Theorem 5,
-    theoremG_unconditional); (2) the signed-combination packing bound
-    |F| <= nu_l(|S|) (Theorem 8, lemmaP_packing_bound); (3) the sharp B_3-set
-    bound |A| <= 4 in (Z/4Z)^3 (Theorem 9, b3Set_zmod4_cube_card_le_four); and
-    (4) the counterexample A = {0, 1, 4} in Z/13Z to Theorem C.8 as printed in
-    Bajnok (2017, arXiv:1705.07444v2, partial read [to check]; 2018 CRC Press
-    print edition unchecked) (Proposition 10, bajnok_thm_C8_refuted). The fifth
+    proved claims overall). Four main results proved in Lean on their stated
+    domains without external hypotheses are: (1) the finite-box theorem on all
+    10,658 pairs (q, k) with q = 4, 5 <= k <= 2184 or q prime, 5 <= q <= 109,
+    5 <= k <= 318 for arbitrary interior < k-rough deleted windows starting
+    above k^q (Theorem 5, theoremG_unconditional); (2) the signed-combination
+    packing bound |F| <= nu_l(|S|) (Theorem 8, lemmaP_packing_bound); (3) the
+    sharp B_3-set bound |A| <= 4 in (Z/4Z)^3 (Theorem 9,
+    b3Set_zmod4_cube_card_le_four); and (4) the counterexample A = {0, 1, 4} in
+    Z/13Z to Theorem C.8 as printed in Bajnok (2017, arXiv:1705.07444v2, Chapter
+    C and proofs pp. 149-172, 385-396 read [to check]; 2018 CRC Press print
+    edition unchecked) (Proposition 10, bajnok_thm_C8_refuted). The fifth
     main result proved in Lean is (5) the conditional global classification
     reduction (Theorem 3, theorem5_unique_composite_power_from_phase45), which
     takes the explicit hypothesis bundle Phase45BaseHyp (five upstream
@@ -127,32 +128,126 @@ sources:
       Full text read. Corollary 1.5 classifies one-omission products for spans
       3, 4, and 5; unique_composite_power_le_500 independently covers the
       composite-block subcases with b <= 500 and l >= 3.
+  - title: "Almost perfect powers in arithmetic progression"
+    authors:
+      - "N. Saradha"
+      - "T. N. Shorey"
+    id: "https://doi.org/10.4064/aa99-4-5"
+    type: "paper"
+    location: "Acta Arith. 99 (2001), 363-388"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (pp. 363-388). Theorem 1 (p. 364) classifies one-omission,
+      unit-step (d = 1), multiplier-one (b = 1), odd-prime-exponent (l > 2)
+      products; unique_composite_power_le_500 and theoremG_unconditional
+      independently cover the overlapping composite-block and finite-box
+      rough-deleted one-omission subcases in the comparison.
+  - title: "Almost perfect powers in consecutive integers"
+    authors:
+      - "G. Hanrot"
+      - "N. Saradha"
+      - "T. N. Shorey"
+    id: "https://doi.org/10.4064/aa99-1-2"
+    type: "paper"
+    location: "Acta Arith. 99 (2001), 13-25"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (pp. 13-25). The theorem on p. 14 excludes one-omission
+      almost perfect powers for large starts n > k^l, prime l > 2, P(b) <= k,
+      and spans k in {6, 7, 8} (and k in {3, 5} for P(b) < k);
+      unique_composite_power_le_500 and theoremG_unconditional independently
+      cover the overlapping pure-power (b = 1), large-start, one-omission
+      subcases at spans k in {5, 6, 7, 8} in the compared domains.
+  - title: "Almost squares and factorisations in consecutive integers"
+    authors:
+      - "N. Saradha"
+      - "T. N. Shorey"
+    id: "https://doi.org/10.1023/A:1025480729778"
+    type: "paper"
+    location: "Compos. Math. 138 (2003), 113-124"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (pp. 113-124). Theorem 1 classifies squares from k - 1 of
+      k >= 3 consecutive positive integers (uniquely 12^2 and 720^2);
+      unique_composite_power_le_500 and theoremG_unconditional (at q = 4)
+      independently prove the narrower exclusion for squares that are fourth
+      powers in the compared ranges (the general square question l = 2 remains
+      open).
+  - title: "Cubes from products of terms in progression with one term missing"
+    authors:
+      - "K. Pratt"
+    id: "https://arxiv.org/abs/2512.17821"
+    type: "paper"
+    location: "arXiv:2512.17821v1 (2025)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (13 pp.). Theorem 1.1 determines all cubic solutions with
+      one term omitted for 5 <= k <= 11 across coprime progressions and signed
+      starts; unique_composite_power_le_500 independently covers the positive
+      starting term, common difference 1, one omitted interior prime,
+      5 <= k <= 11, and upper endpoint b <= 500 subcases.
+  - title: "Powers from products of terms in progressions with gaps"
+    authors:
+      - "M. A. Bennett"
+    id: "https://doi.org/10.4064/aa220811-13-9"
+    type: "paper"
+    location: "Acta Arith. 210 (2023), 205-222"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Unread [to check] (paywalled at IMPAN; author webpage publication list
+      links a different PDF; statement cross-checked via Zbl 1564.11031 and
+      Pratt 2025 p. 2, which notes missed cubic solutions in Theorem 1.2).
+      Treats one-omission prime-power products in progressions for 5 <= k <= 8;
+      unique_composite_power_le_500 and theoremG_unconditional independently
+      cover the overlapping positive unit-step (d = 1) subcases in the compared
+      ranges (prime exponents 5 <= q <= 109 on 5 <= k <= 8, and b <= 500 for
+      l >= 3).
+  - title: "On perfect powers in products with terms from arithmetic progressions"
+    authors:
+      - "N. Saradha"
+    id: "https://doi.org/10.4064/aa-82-2-147-172"
+    type: "paper"
+    location: "Acta Arith. 82 (1997), 147-172"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (pp. 147-172). Theorem 1(a) (p. 149) shows for k >= 4,
+      l >= 3, and t retained terms (t = k for k <= 8) that if a prime p > k
+      divides the product then some prime p > k divides it to a power not
+      divisible by l. Taking F = M of size 6, S = {2, 3, 5}, l = 5, and
+      m > 6^5, lemmaP_packing_bound together with the Lean-proved table entry
+      nu_5(3) = 4 (giving 6 <= 4, contradiction) independently proves the
+      k = t = 6, l = 5, m > 6^5 specialization of Theorem 1(a).
   - title: "Additive Combinatorics: A Menu of Research Problems"
     authors:
       - "Béla Bajnok"
     id: "https://arxiv.org/abs/1705.07444"
     type: "paper"
     location: "arXiv:1705.07444v2 (2017), Section C.1, Theorem C.8 (p. 152) and computer-search report (p. 158)"
-    relationship: "background"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
-      Partial read [to check]: only the Sidon-sets chapter opening through
-      Section C.1 (containing Theorem C.8 on p. 152 and the computer-search
-      report on p. 158) and the chapter's sumset/sigma(G, h) definitions were
-      read in arXiv:1705.07444v2 (Aug 2017, latest arXiv version; no public
-      errata PDF is listed at belabajnok.net). The rest of arXiv:1705.07444v2
-      and the published 2018 CRC Press print edition have not been checked. Two
-      distinct statements appear in Section C.1: (a) Theorem C.8 (p. 152)
-      states sigma(G, 3) <= floor((2n - 2)^{1/3}) via claimed disjointness of
-      2A - A and A - A, which bajnok_thm_C8_refuted contradicts via
-      A = {0, 1, 4} in Z/13Z (|2A - A| = 12, |A - A| = 7, 19 > 13, 27 > 24);
-      (b) p. 158 separately reports from a computer search that cyclic groups
-      of order >= 13 contain B_3-sets of size 3, whose order-13 case is
-      independently witnessed by bajnok_thm_C8_refuted. Because v2 is only
-      partially read [to check], this entry stays at relationship background
-      (no proof relationship is assigned to the false bound, and a full read of
-      v2 remains owed before assigning independently-proves to the p. 158
-      positive report).
+      Partial read [to check]: in arXiv:1705.07444v2 (Aug 2017, 488 pp., latest
+      arXiv revision; belabajnok.net lists no public errata PDF), the entire
+      Sidon-sets chapter (Chapter C, pp. 149-172, containing Theorem C.8 on
+      p. 152 and the computer-search report on p. 158), the chapter's sumset
+      and sigma(G, h) definitions, and the proofs of Theorem B.8 and
+      Propositions C.36, C.50, and C.51 (pp. 385-396) were read, and a
+      full-text search of v2 confirmed Theorem C.8 is not cited or qualified
+      elsewhere in v2. The rest of the 488-page preprint and the published 2018
+      CRC Press print edition (and publisher errata) have not been checked.
+      Relationship independently-proves applies ONLY to the positive computer-
+      search report on printed p. 158 at order 13 (that cyclic groups of order
+      >= 13 contain B_3-sets of size 3, whose order-13 case is independently
+      proved by bajnok_thm_C8_refuted via A = {0, 1, 4} in Z/13Z). Separately,
+      Theorem C.8 on printed p. 152 (claiming sigma(G, 3) <= floor((2n - 2)^(1/3))
+      via disjointness of 2A - A and A - A) is the statement contradicted by
+      bajnok_thm_C8_refuted (|2A - A| = 12, |A - A| = 7, 19 > 13, 27 > 24).
   - title: "Cardinality of sets associated to B_3 and B_4 sets"
     authors:
       - "J. J. Bravo"
@@ -316,4 +411,4 @@ alignment:
       lean: "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"
       module: "Challenge"
       status: proved
-      note: "No external hypothesis; witnessed by A = {0, 1, 4}; arXiv:1705.07444v2 is partially read [to check] (Sidon chapter through Section C.1, pp. 152 and 158) and the 2018 CRC Press print edition has not been checked."
+      note: "No external hypothesis; witnessed by A = {0, 1, 4}; in arXiv:1705.07444v2, Chapter C (pp. 149-172) and proofs of Theorem B.8 and Propositions C.36, C.50, C.51 (pp. 385-396) were read [to check], and the 2018 CRC Press print edition has not been checked."
