@@ -11,8 +11,6 @@
     "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums",
     "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four",
     "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_witness_four",
-    "ConsecutiveCompositesChallenge.no_composite_power_span_2",
-    "ConsecutiveCompositesChallenge.no_composite_even_power_span_3",
     "ConsecutiveCompositesChallenge.witness_4_9_cube",
     "ConsecutiveCompositesChallenge.witness_14_21_square",
     "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"

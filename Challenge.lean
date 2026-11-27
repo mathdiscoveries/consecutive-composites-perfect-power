@@ -1,5 +1,11 @@
 module
 
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Finset.Interval
@@ -13,18 +19,22 @@ public import Mathlib.Tactic
 Self-contained definitions of composite integers, the product `compositeProd a b` of all
 composite integers in `[a, b]`, composite blocks (`a < b`, both endpoints composite), perfect
 `l`-th powers, interior-rough-deleted windows, prime-exponent classes `classMod`, signed
-combination balls `ballCount` / `beta` / `nu`, and `B_h`-sets, together with the 14 compared
-statements formalized in the companion paper.
+combination balls `ballCount` / `beta` / `nu`, and `B_h`-sets, together with the 12 compared
+statements from the companion paper (its 11 Lean-formalized claims plus the explicit 4-element
+sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9).
 
 Scope, stated plainly:
 
 * `theorem5_unique_composite_power_from_phase45` and `theorem5_interval_endpoints_from_phase45`
-  (the main classification, unique block `[4, 9]` for every `l ≥ 3`, and its interval form) take
-  the structure `Phase45BaseHyp` as an explicit hypothesis. Its five fields `(H1)`–`(H5)` are NOT
-  proved in Lean: they are the upstream analytic, cubic, and Diophantine reductions proved in
-  writing in the companion paper (Proposition 7) from cited literature bounds and external
-  computations. One field (`phase5_thm1_cubes`) is the complete cube case `l = 3` itself.
-* All other 12 compared statements carry no external hypothesis.
+  (companion paper Theorem 3 and Corollary 4: unique block `[4, 9]` for every `l ≥ 3` and its
+  interval form) take the structure `Phase45BaseHyp` as an explicit hypothesis. Its five fields
+  `(H1)`–`(H5)` are NOT proved in Lean: they are the upstream analytic, cubic, and Diophantine
+  reductions proved in writing in the companion paper (Proposition 7) from cited literature bounds
+  and external computations. One field (`phase5_thm1_cubes`) is the complete cube case `l = 3`
+  itself.
+* All other 10 compared statements carry no external hypothesis.
+* This file contains the 12 expected Palomar challenge statement `sorry` placeholders; the
+  proof-bearing files (`Solution.lean` and `ConsecutiveComposites/*.lean`) contain zero `sorry`.
 * The square case `l = 2` is not claimed (`witness_14_21_square` exhibits `5040 ^ 2`).
 -/
 
@@ -156,18 +166,18 @@ def diffSet {G : Type*} [AddCommGroup G] [DecidableEq G] (A : Finset G) : Finset
 def twoASubA {G : Type*} [AddCommGroup G] [DecidableEq G] (A : Finset G) : Finset G :=
   ((A ×ˢ A) ×ˢ A).image (fun p => p.1.1 + p.1.2 - p.2)
 
-/-- Main classification, conditional on `Phase45BaseHyp`: for every `l ≥ 3` and every composite
-block `[a, b]`, the product of the composite integers in `[a, b]` is a perfect `l`-th power if
-and only if `a = 4`, `b = 9` and `l = 3`. -/
+/-- Companion paper Theorem 3 (machine-checked reduction, conditional on `Phase45BaseHyp`): for
+every `l ≥ 3` and every composite block `[a, b]`, the product of the composite integers in `[a, b]`
+is a perfect `l`-th power if and only if `a = 4`, `b = 9` and `l = 3`. -/
 theorem theorem5_unique_composite_power_from_phase45
     (h45 : Phase45BaseHyp)
     {a b l : ℕ} (hl : 3 ≤ l) (hblk : IsCompositeBlock a b) :
     IsPerfectPower l (compositeProd a b) ↔ a = 4 ∧ b = 9 ∧ l = 3 := by
   sorry
 
-/-- Interval form, conditional on `Phase45BaseHyp`: for `2 ≤ u ≤ v` with at least two composite
-integers in `[u, v]`, the composite product is a perfect `l`-th power with `l ≥ 3` if and only if
-`u ∈ {2, 3, 4}`, `v = 9` and `l = 3`. -/
+/-- Companion paper Corollary 4 (interval form, conditional on `Phase45BaseHyp`): for `2 ≤ u ≤ v`
+with at least two composite integers in `[u, v]`, the composite product is a perfect `l`-th power
+with `l ≥ 3` if and only if `u ∈ {2, 3, 4}`, `v = 9` and `l = 3`. -/
 theorem theorem5_interval_endpoints_from_phase45
     (h45 : Phase45BaseHyp)
     {u v l : ℕ} (hu2 : 2 ≤ u) (huv : u ≤ v) (hcard : 2 ≤ (compositesFinset u v).card) :
@@ -175,24 +185,27 @@ theorem theorem5_interval_endpoints_from_phase45
       (u = 2 ∨ u = 3 ∨ u = 4) ∧ v = 9 ∧ l = 3 := by
   sorry
 
-/-- Hypothesis-free small range: for composite blocks `[a, b]` with `b ≤ 500` and every `l ≥ 3`,
-the composite product is a perfect `l`-th power if and only if `a = 4`, `b = 9`, `l = 3`. -/
+/-- Companion paper Proposition 12 (hypothesis-free small range): for composite blocks `[a, b]` with
+`b ≤ 500` and every `l ≥ 3`, the composite product is a perfect `l`-th power if and only if
+`a = 4`, `b = 9`, `l = 3`. -/
 theorem unique_composite_power_le_500 {a b l : ℕ}
     (hb : b ≤ 500) (hl : 3 ≤ l) (hblk : IsCompositeBlock a b) :
     IsPerfectPower l (compositeProd a b) ↔ a = 4 ∧ b = 9 ∧ l = 3 := by
   sorry
 
-/-- Hypothesis-free finite box, rough-deleted form: for `q = 4` with `5 ≤ k ≤ 2184`, or a prime
-`5 ≤ q ≤ 109` with `5 ≤ k ≤ 318`, every `m > k ^ q` and every interior `< k`-rough subset `T`,
-the window `[m, m + k - 1]` with `T` deleted does not multiply to a perfect `q`-th power. -/
+/-- Companion paper Theorem 5 (hypothesis-free finite box, rough-deleted form): for `q = 4` with
+`5 ≤ k ≤ 2184`, or a prime `5 ≤ q ≤ 109` with `5 ≤ k ≤ 318`, every `m > k ^ q` and every interior
+`< k`-rough subset `T`, the window `[m, m + k - 1]` with `T` deleted does not multiply to a
+perfect `q`-th power. -/
 theorem theoremG_unconditional {q m k : ℕ} {T : Finset ℕ}
     (hqk : (q = 4 ∧ 5 ≤ k ∧ k ≤ 2184) ∨ (Nat.Prime q ∧ 5 ≤ q ∧ q ≤ 109 ∧ 5 ≤ k ∧ k ≤ 318))
     (hm : k ^ q < m) :
     ¬ IsRoughDeletedPowerWindow q m k T := by
   sorry
 
-/-- Hypothesis-free finite box, composite-block form: on the same `(q, k)` box, no composite block
-`[a, b]` of span `k = b - a + 1` with `k ^ q < a` has a perfect `q`-th power product. -/
+/-- Companion paper Corollary 6 (hypothesis-free finite box, composite-block form): on the same
+`(q, k)` box, no composite block `[a, b]` of span `k = b - a + 1` with `k ^ q < a` has a perfect
+`q`-th power product. -/
 theorem theorem4_unconditional {q a b k : ℕ}
     (hblk : IsCompositeBlock a b)
     (hk_eq : k = b - a + 1)
@@ -201,9 +214,9 @@ theorem theorem4_unconditional {q a b k : ℕ}
     ¬ IsPerfectPower q (compositeProd a b) := by
   sorry
 
-/-- Signed-combination packing bound: for `l ≥ 3`, `k ≥ 2`, `m > k ^ l`, a rough window subset `M`,
-and a subset `F ⊆ M` whose prime-exponent classes modulo `l` are supported on `S`, we have
-`|F| ≤ nu l |S|`. -/
+/-- Companion paper Theorem 8 (signed-combination packing bound): for `l ≥ 3`, `k ≥ 2`, `m > k ^ l`,
+a rough window subset `M`, and a subset `F ⊆ M` whose prime-exponent classes modulo `l` are
+supported on `S`, we have `|F| ≤ nu l |S|`. -/
 theorem lemmaP_packing_bound {l k m : ℕ} {M S F : Finset ℕ}
     (hl : 3 ≤ l) (hk : 2 ≤ k) (hm : k ^ l < m)
     (hM : ∀ x ∈ M, m ≤ x ∧ x ≤ m + k - 1)
@@ -213,8 +226,9 @@ theorem lemmaP_packing_bound {l k m : ℕ} {M S F : Finset ℕ}
     F.card ≤ nu l S.card := by
   sorry
 
-/-- Distinct class sums: for `l ≥ 3`, `k ≥ 2`, `m > k ^ l`, `1 ≤ h ≤ l - 1`, and a rough window
-subset `M`, any two size-`h` multisets from `M` with equal class sums modulo `l` are equal. -/
+/-- Companion paper Lemma 14 (distinct class sums): for `l ≥ 3`, `k ≥ 2`, `m > k ^ l`,
+`1 ≤ h ≤ l - 1`, and a rough window subset `M`, any two size-`h` multisets from `M` with equal
+class sums modulo `l` are equal. -/
 theorem lemmaS_distinct_class_sums {l k m h : ℕ} {M : Finset ℕ}
     (hl : 3 ≤ l) (hk : 2 ≤ k) (hm : k ^ l < m)
     (hM : ∀ x ∈ M, m ≤ x ∧ x ≤ m + k - 1)
@@ -227,50 +241,39 @@ theorem lemmaS_distinct_class_sums {l k m h : ℕ} {M : Finset ℕ}
     A = B := by
   sorry
 
-/-- Exact upper bound for `B_3`-sets in `(ZMod 4)^3`: every `B_3`-set `A ⊆ (Fin 3 → ZMod 4)` has
-cardinality at most `4` (one less than `nu 4 3 = 5`). -/
+/-- Companion paper Theorem 9 (exact upper bound for `B_3`-sets in `(ZMod 4)^3`): every `B_3`-set
+`A ⊆ (Fin 3 → ZMod 4)` has cardinality at most `4` (one less than `nu 4 3 = 5`). -/
 theorem b3Set_zmod4_cube_card_le_four {A : Finset (Fin 3 → ZMod 4)} (hB3 : IsBhSet 3 A) :
     A.card ≤ 4 := by
   sorry
 
-/-- Sharpness witness for `b3Set_zmod4_cube_card_le_four`: `{0, e_0, e_1, e_2}` is a `B_3`-set
-of cardinality `4` in `(Fin 3 → ZMod 4)`. -/
+/-- Sharpness witness for companion paper Theorem 9: `{0, e_0, e_1, e_2}` is a `B_3`-set of
+cardinality `4` in `(Fin 3 → ZMod 4)`. -/
 theorem b3Set_zmod4_cube_witness_four :
     IsBhSet 3 zmod4CubeB3Witness ∧ zmod4CubeB3Witness.card = 4 := by
   sorry
 
-/-- Hypothesis-free span 2: no composite block `[a, a + 1]` has a perfect `l`-th power product for
-any `l ≥ 2`. -/
-theorem no_composite_power_span_2 {a l : ℕ} (hl : 2 ≤ l) (hblk : IsCompositeBlock a (a + 1)) :
-    ¬ IsPerfectPower l (compositeProd a (a + 1)) := by
-  sorry
-
-/-- Hypothesis-free span 3: no composite block `[a, a + 2]` has a perfect `l`-th power product for
-any even `l ≥ 2`. -/
-theorem no_composite_even_power_span_3 {a l : ℕ}
-    (_hl : 2 ≤ l) (heven : 2 ∣ l) (hblk : IsCompositeBlock a (a + 2)) :
-    ¬ IsPerfectPower l (compositeProd a (a + 2)) := by
-  sorry
-
-/-- Witness: `[4, 9]` is a composite block with product `12 ^ 3`, and that product is not a
-perfect `l`-th power for any `l ≥ 4`. -/
+/-- Companion paper Lemma 11 (cube witness): `[4, 9]` is a composite block with product `12 ^ 3`,
+and that product is not a perfect `l`-th power for any `l ≥ 4`. -/
 theorem witness_4_9_cube :
     IsCompositeBlock 4 9 ∧
     compositeProd 4 9 = 12 ^ 3 ∧
     ∀ l ≥ 4, ¬ IsPerfectPower l (compositeProd 4 9) := by
   sorry
 
-/-- Square companion (outside the `l ≥ 3` theorem): `[14, 21]` is a composite block with product
-`5040 ^ 2`, and that product is not a perfect `l`-th power for any `l ≥ 3`. -/
+/-- Companion paper Lemma 13 (square companion, outside the `l ≥ 3` theorem): `[14, 21]` is a
+composite block with product `5040 ^ 2`, and that product is not a perfect `l`-th power for any
+`l ≥ 3`. -/
 theorem witness_14_21_square :
     IsCompositeBlock 14 21 ∧
     compositeProd 14 21 = 5040 ^ 2 ∧
     ∀ l ≥ 3, ¬ IsPerfectPower l (compositeProd 14 21) := by
   sorry
 
-/-- Counterexample to Bajnok (2017), Theorem C.8, as printed in `arXiv:1705.07444v2` (Aug 2017;
-the 2018 CRC Press print edition has not been checked): some `A ⊆ ZMod 13` is a `B_3`-set with
-`|2A - A| + |A - A| > 13` and `|A| ^ 3 > 2 * 13 - 2`. -/
+/-- Companion paper Proposition 10 (counterexample to Bajnok (2017), Theorem C.8, as printed in
+`arXiv:1705.07444v2`, Aug 2017, partial read [to check]; the 2018 CRC Press print edition has not
+been checked): some `A ⊆ ZMod 13` is a `B_3`-set with `|2A - A| + |A - A| > 13` and
+`|A| ^ 3 > 2 * 13 - 2`. -/
 theorem bajnok_thm_C8_refuted :
     ∃ A : Finset (ZMod 13),
       IsBhSet 3 A ∧

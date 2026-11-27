@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 title: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Conditional Reduction and Finite-Box Formalization"
 authors:
   - family-names: "Hughes"
