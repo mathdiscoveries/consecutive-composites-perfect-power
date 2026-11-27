@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Conditional Reduction and Finite-Box Formalization"
+  description: >-
+    Pure-kernel Lean 4 + Mathlib formalization (zero sorry, zero native_decide,
+    standard axioms propext, Quot.sound, Classical.choice only; 193 audited
+    theorems in ConsecutiveComposites, 14 statements compared in comparator.json)
+    for the companion paper classifying blocks of two or more consecutive
+    composite integers whose product is a perfect l-th power with l >= 3
+    (uniquely 4 * 6 * 8 * 9 = 1728 = 12^3). Main results covered in Lean:
+    5 of 7 main results of the companion paper (6 of 8 proved abstract claims;
+    11 of 17 proved claims overall). Specifically, Lean proves without external
+    hypotheses: (1) the finite-box theorem on all 10,658 pairs (q, k) with q = 4,
+    5 <= k <= 2184 or q prime, 5 <= q <= 109, 5 <= k <= 318 for arbitrary
+    interior < k-rough deleted windows starting above k^q (theoremG_unconditional
+    and theorem4_unconditional); (2) the signed-combination packing bound
+    |F| <= nu_l(|S|) (lemmaP_packing_bound) and distinct class sums
+    (lemmaS_distinct_class_sums); (3) the exact B_3-set bound |A| <= 4 in
+    (Z/4Z)^3 with explicit 4-element witness {0, e_0, e_1, e_2}
+    (b3Set_zmod4_cube_card_le_four, b3Set_zmod4_cube_witness_four); (4) the
+    counterexample A = {0, 1, 4} in Z/13Z to Theorem C.8 as printed in
+    Bajnok (2017, arXiv:1705.07444v2) (bajnok_thm_C8_refuted); and (5) small
+    range b <= 500, short spans k = 2 and even powers at k = 3, and the
+    witnesses 4 * 6 * 8 * 9 = 12^3 and 14 * 15 * 16 * 18 * 20 * 21 = 5040^2.
+    The global classification theorems (theorem5_unique_composite_power_from_phase45
+    and theorem5_interval_endpoints_from_phase45) are proved in Lean conditional
+    on the explicit hypothesis bundle Phase45BaseHyp (five upstream reductions
+    (H1)-(H5), including the cube case l = 3 itself), which is NOT proved in
+    Lean and is proved in writing in the companion paper from cited literature
+    and external computations. The square case l = 2 remains open.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11D61"
+    - "11A41"
+    - "11B75"
+    - "11Y50"
+    - "68V20"
+
+sources:
+  - title: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Uniquely 4 * 6 * 8 * 9 = 12^3"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/consecutive-composites-perfect-power"
+    type: "paper"
+    location: "https://mathdiscoveries.org/results/consecutive-composites-perfect-power"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      The companion paper. This package formalizes 5 of 7 main results
+      (thm:reduction, thm:box, thm:packing, thm:sharp, prop:bajnok), 6 of 8
+      proved abstract claims, and 11 of 17 proved claims overall in pure-kernel
+      Lean 4 + Mathlib (14 statements compared in comparator.json, including
+      b3Set_zmod4_cube_witness_four, no_composite_power_span_2, and
+      no_composite_even_power_span_3). Two main results (the complete
+      classification thm:main and Proposition prop:upstream establishing the five
+      hypotheses (H1)-(H5) of Phase45BaseHyp), three supporting lemmas, and one
+      external-computation proposition remain outside Lean. AI research agents
+      built and directed by Tyler B. Hughes generated and checked this work. No
+      human mathematician has yet refereed the proof.
+  - title: "Additive Combinatorics: A Menu of Research Problems"
+    authors:
+      - "Béla Bajnok"
+    id: "https://arxiv.org/abs/1705.07444"
+    type: "paper"
+    location: "arXiv:1705.07444v2 (2017), Section C.1, Theorem C.8 (p. 152)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Theorem C.8 as printed in arXiv:1705.07444v2 (Aug 2017; latest arXiv
+      revision, with no public errata PDF listed at belabajnok.net) states that
+      every finite abelian group G of order n satisfies sigma(G, 3) <=
+      floor((2n - 2)^{1/3}) via claimed disjointness of 2A - A and A - A.
+      bajnok_thm_C8_refuted exhibits A = {0, 1, 4} in Z/13Z with |2A - A| = 12,
+      |A - A| = 7, |2A - A| + |A - A| = 19 > 13, and 3^3 = 27 > 24 = 2*13 - 2.
+      The published 2018 CRC Press print edition and publisher errata have not
+      been checked.
+  - title: "The product of consecutive integers is never a power"
+    authors:
+      - "P. Erdős"
+      - "J. L. Selfridge"
+    id: "https://doi.org/10.1215/ijm/1256050816"
+    type: "paper"
+    location: "Illinois Journal of Mathematics 19 (1975), 292-301"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Classic theorem for consecutive integers without omissions; Lemma 1 motivates lemmaS_distinct_class_sums."
+  - title: "Almost perfect powers in consecutive integers (II)"
+    authors:
+      - "N. Saradha"
+      - "T. N. Shorey"
+    id: "https://doi.org/10.1016/S0019-3577(08)80027-4"
+    type: "paper"
+    location: "Indagationes Mathematicae (N.S.) 19 (2008), 649-658"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Corollary 2 already lists 4 * 6 * 8 * 9 = 12^3 among perfect powers with two omitted terms from consecutive integers."
+  - title: "Square free part of products of consecutive integers"
+    authors:
+      - "A. Mukhopadhyay"
+      - "T. N. Shorey"
+    id: "https://doi.org/10.5486/PMD.2004.2881"
+    type: "paper"
+    location: "Publicationes Mathematicae Debrecen 64 (2004), 79-99"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Equation (11) lists 14 * 15 * 16 * 18 * 20 * 21 = 5040^2 among squares with two omitted terms from consecutive integers."
+  - title: "Cardinality of sets associated to B_3 and B_4 sets"
+    authors:
+      - "J. J. Bravo"
+      - "D. F. Ruiz"
+      - "C. A. Trujillo"
+    id: "https://revistas.unal.edu.co/index.php/recolma/article/view/31840"
+    type: "paper"
+    location: "Rev. Colomb. Mat. 46 (2012), 27-37"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Theorems 3 and 7 give closed formulas for |2A - A| (B_3 sets) and |2A - 2A| (B_4 sets), matching ballCount 4 N 1 and ballCount 5 N 0."
+  - title: "OEIS A036691: Compositorial numbers"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A036691"
+    type: "other"
+    location: "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A036691"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "4 * 6 * 8 * 9 = 1728 is the fourth compositorial number a(4)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Partial formalization of the companion paper (5 of 7 main results, 6 of 8
+    proved abstract claims, 11 of 17 proved claims overall; 193 public theorems
+    in ConsecutiveComposites, 14 compared theorems in comparator.json, zero
+    sorry, zero native_decide, standard axioms only). Without external
+    hypotheses, Lean proves the entire 10,658-pair finite box for rough-deleted
+    windows (q = 4, 5 <= k <= 2184; prime 5 <= q <= 109, 5 <= k <= 318;
+    m > k^q), the signed-combination packing bound lemmaP_packing_bound,
+    lemmaS_distinct_class_sums, the sharp bound |A| <= 4 and witness in
+    (Z/4Z)^3, the counterexample A = {0, 1, 4} in Z/13Z to Bajnok (2017,
+    arXiv:1705.07444v2) Theorem C.8, small range b <= 500, span 2 and even
+    powers at span 3, and the witnesses [4, 9] and [14, 21]. The global
+    classification (theorem5_unique_composite_power_from_phase45 and
+    theorem5_interval_endpoints_from_phase45) assumes Phase45BaseHyp
+    (hypotheses (H1)-(H5), proved in writing in the companion paper from cited
+    literature and external computations, NOT in Lean). The square case l = 2
+    and arbitrary-span rough-deleted windows remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: >-
+        AI research agents built and directed by Tyler B. Hughes derived the
+        combinatorial arguments, built the pure-kernel Lean 4 + Mathlib library,
+        and checked statement fidelity.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: >-
+    Generated and checked by AI research agents built and directed by Tyler B.
+    Hughes. No human mathematician has yet refereed the proof.
+
+fidelity:
+  divergences: >-
+    This package formalizes 5 of 7 main results of the companion paper (6 of 8
+    proved abstract claims; 11 of 17 proved claims overall) with exact statement
+    fidelity on every compared theorem. Two main results lie outside Lean:
+    Theorem 1 (complete classification without explicit hypotheses) and
+    Proposition 7 (written proof of hypotheses (H1)-(H5) of Phase45BaseHyp from
+    cited analytic/Diophantine literature and external computations, including
+    the complete cube case l = 3). Three supporting written lemmas (collision,
+    size-weighted, and cubic count inequalities), one external-computation
+    proposition, and two open conjectures (uniqueness of the square [14, 21]
+    and arbitrary-span rough-deleted windows) also lie outside Lean.
+    bajnok_thm_C8_refuted refutes Theorem C.8 as printed in arXiv:1705.07444v2
+    (2017); the 2018 CRC Press print edition has not been checked.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    Audited by AI review agents for statement fidelity and checked via
+    ConsecutiveComposites/Verify.lean (193 public theorems, zero sorry, zero
+    native_decide, standard axioms propext, Quot.sound, Classical.choice only).
+    Independent kernel verification is recorded in Palomar's mechanical
+    verification report. No human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "ConsecutiveCompositesChallenge"
+  statements:
+    - source: "Companion paper Theorem 3 (machine-checked reduction): assuming (H1)-(H5) (Phase45BaseHyp), for a composite block [a, b] and l >= 3, compositeProd a b is a perfect l-th power iff a = 4, b = 9, and l = 3"
+      lean: "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on Phase45BaseHyp; Lean proves the implication and does not formalize (H1)-(H5)."
+    - source: "Companion paper Corollary 4 (interval form of the reduction): assuming Phase45BaseHyp, for 2 <= u <= v with at least two composites in [u, v], compositeProd u v is an l-th power (l >= 3) iff u in {2, 3, 4}, v = 9, and l = 3"
+      lean: "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on Phase45BaseHyp."
+    - source: "Companion paper Proposition 12 (small range): for composite blocks [a, b] with b <= 500 and l >= 3, compositeProd a b is an l-th power iff a = 4, b = 9, and l = 3"
+      lean: "ConsecutiveCompositesChallenge.unique_composite_power_le_500"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; discharged in the Lean kernel."
+    - source: "Companion paper Theorem 5 (finite box, rough-deleted windows): for q = 4, 5 <= k <= 2184 or prime 5 <= q <= 109, 5 <= k <= 318, m > k^q, no interior < k-rough deleted window multiplies to a perfect q-th power"
+      lean: "ConsecutiveCompositesChallenge.theoremG_unconditional"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; covers all 10,658 (q, k) pairs purely in the Lean kernel."
+    - source: "Companion paper Corollary 6 (finite box, composite blocks): on the same 10,658-pair box, no composite block [a, b] of span k with a > k^q has a perfect q-th power product"
+      lean: "ConsecutiveCompositesChallenge.theorem4_unconditional"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis."
+    - source: "Companion paper Theorem 8 (signed-combination packing bound): for l >= 3, k >= 2, m > k^l, a rough window subset F whose prime-exponent classes mod l are supported on S satisfies |F| <= nu_l(|S|)"
+      lean: "ConsecutiveCompositesChallenge.lemmaP_packing_bound"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis."
+    - source: "Companion paper Lemma 14 (distinct class sums): for l >= 3, k >= 2, m > k^l, 1 <= h <= l - 1, distinct size-h multisets from a rough window have distinct class sums mod l"
+      lean: "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis."
+    - source: "Companion paper Theorem 9 (sharp B_3 bound in (Z/4Z)^3): every B_3-set A in (Z/4Z)^3 satisfies |A| <= 4"
+      lean: "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; algebraic coset-sum proof."
+    - source: "Sharpness witness for Theorem 9: {0, e_0, e_1, e_2} is a B_3-set of size 4 in (Z/4Z)^3"
+      lean: "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_witness_four"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; witnesses tightness of |A| <= 4 < 5 = nu_4(3)."
+    - source: "Short-span helper (span 2): no composite block [a, a + 1] has a perfect l-th power product for l >= 2"
+      lean: "ConsecutiveCompositesChallenge.no_composite_power_span_2"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis."
+    - source: "Short-span helper (span 3, even exponents): no composite block [a, a + 2] has a perfect l-th power product for even l >= 2"
+      lean: "ConsecutiveCompositesChallenge.no_composite_even_power_span_3"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis."
+    - source: "Companion paper Lemma 11 (cube witness): [4, 9] is a composite block with compositeProd 4 9 = 12^3 and not an l-th power for l >= 4"
+      lean: "ConsecutiveCompositesChallenge.witness_4_9_cube"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis."
+    - source: "Companion paper Lemma 13 (square companion): [14, 21] is a composite block with compositeProd 14 21 = 5040^2 and not an l-th power for l >= 3"
+      lean: "ConsecutiveCompositesChallenge.witness_14_21_square"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; uniqueness of this square for l = 2 remains open."
+    - source: "Companion paper Proposition 10 (counterexample to Bajnok 2017, arXiv:1705.07444v2, Theorem C.8): there exists a B_3-set A in Z/13Z with |2A - A| + |A - A| > 13 and |A|^3 > 2 * 13 - 2"
+      lean: "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; witnessed by A = {0, 1, 4}; 2018 CRC Press print edition not checked."

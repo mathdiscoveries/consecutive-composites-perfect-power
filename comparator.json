@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45",
+    "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45",
+    "ConsecutiveCompositesChallenge.unique_composite_power_le_500",
+    "ConsecutiveCompositesChallenge.theoremG_unconditional",
+    "ConsecutiveCompositesChallenge.theorem4_unconditional",
+    "ConsecutiveCompositesChallenge.lemmaP_packing_bound",
+    "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums",
+    "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four",
+    "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_witness_four",
+    "ConsecutiveCompositesChallenge.no_composite_power_span_2",
+    "ConsecutiveCompositesChallenge.no_composite_even_power_span_3",
+    "ConsecutiveCompositesChallenge.witness_4_9_cube",
+    "ConsecutiveCompositesChallenge.witness_14_21_square",
+    "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

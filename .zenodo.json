@@ -1,0 +1,50 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Conditional Reduction and Finite-Box Formalization",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization (consecutive-composites-perfect-power; 5 of 7 main results of the companion paper, 193 public theorems, 14 compared theorems, zero sorry, zero native_decide, standard axioms only). Proves the 10,658-pair finite box for rough-deleted windows, signed-combination packing, |A| <= 4 for B_3-sets in (Z/4Z)^3, and the Z/13Z counterexample to Bajnok (2017, arXiv:1705.07444v2) Theorem C.8 without external hypotheses, plus the global l >= 3 classification conditional on Phase45BaseHyp. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "number theory",
+    "combinatorics",
+    "consecutive composites",
+    "perfect powers"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/consecutive-composites-perfect-power",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1215/ijm/1256050816",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0019-3577(08)80027-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5486/PMD.2004.2881",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1705.07444",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+}
