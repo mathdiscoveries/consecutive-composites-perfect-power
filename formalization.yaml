@@ -22,8 +22,10 @@ project:
     sharp B_3-set bound |A| <= 4 in (Z/4Z)^3 (Theorem 9,
     b3Set_zmod4_cube_card_le_four); and (4) the counterexample A = {0, 1, 4} in
     Z/13Z to Theorem C.8 as printed in Bajnok (2017, arXiv:1705.07444v2, Chapter
-    C and proofs pp. 149-172, 385-396 read [to check]; 2018 CRC Press print
-    edition unchecked) (Proposition 10, bajnok_thm_C8_refuted). The fifth
+    C pp. 149-172, Chapter G p. 337, and proofs pp. 385-396 read [to check];
+    2018 CRC Press print edition unchecked; v2 itself reports size-3 B_3 sets at
+    order 13 on p. 158 and exhibits the equivalent set {1, 3, 9} on p. 337)
+    (Proposition 10, bajnok_thm_C8_refuted). The fifth
     main result proved in Lean is (5) the conditional global classification
     reduction (Theorem 3, theorem5_unique_composite_power_from_phase45), which
     takes the explicit hypothesis bundle Phase45BaseHyp (five upstream
@@ -228,26 +230,30 @@ sources:
       - "Béla Bajnok"
     id: "https://arxiv.org/abs/1705.07444"
     type: "paper"
-    location: "arXiv:1705.07444v2 (2017), Section C.1, Theorem C.8 (p. 152) and computer-search report (p. 158)"
+    location: "arXiv:1705.07444v2 (2017), Section C.1, Theorem C.8 (p. 152), computer-search report (p. 158), and Chapter G (p. 337)"
     relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
       Partial read [to check]: in arXiv:1705.07444v2 (Aug 2017, 488 pp., latest
       arXiv revision; belabajnok.net lists no public errata PDF), the entire
       Sidon-sets chapter (Chapter C, pp. 149-172, containing Theorem C.8 on
-      p. 152 and the computer-search report on p. 158), the chapter's sumset
-      and sigma(G, h) definitions, and the proofs of Theorem B.8 and
-      Propositions C.36, C.50, and C.51 (pp. 385-396) were read, and a
+      p. 152 and the computer-search report on p. 158), Chapter G p. 337, the
+      chapter's sumset and sigma(G, h) definitions, and the proofs of Theorem B.8
+      and Propositions C.36, C.50, and C.51 (pp. 385-396) were read, and a
       full-text search of v2 confirmed Theorem C.8 is not cited or qualified
       elsewhere in v2. The rest of the 488-page preprint and the published 2018
       CRC Press print edition (and publisher errata) have not been checked.
       Relationship independently-proves applies ONLY to the positive computer-
-      search report on printed p. 158 at order 13 (that cyclic groups of order
-      >= 13 contain B_3-sets of size 3, whose order-13 case is independently
-      proved by bajnok_thm_C8_refuted via A = {0, 1, 4} in Z/13Z). Separately,
-      Theorem C.8 on printed p. 152 (claiming sigma(G, 3) <= floor((2n - 2)^(1/3))
-      via disjointness of 2A - A and A - A) is the statement contradicted by
-      bajnok_thm_C8_refuted (|2A - A| = 12, |A - A| = 7, 19 > 13, 27 > 24).
+      search report on printed p. 158 at order 13 (cyclic groups of order >= 13
+      contain B_3-sets of size 3) and the explicit witness {1, 3, 9} in Z/13Z
+      on printed p. 337 (with 2A - A covering every non-zero residue, which is
+      the image of our {0, 1, 4} under the invertible map u -> 2u + 1).
+      Separately, Theorem C.8 on printed p. 152 (claiming sigma(G, 3) <=
+      floor((2n - 2)^(1/3)) via disjointness of 2A - A and A - A) is refuted by
+      bajnok_thm_C8_refuted in two distinct steps: |A| = 3 gives 3^3 = 27 > 24
+      (refuting the numerical bound), while |2A - A| = 12 and |A - A| = 7 give
+      19 > 13 so 2A - A and A - A meet (refuting the disjointness step of the
+      proof).
   - title: "Cardinality of sets associated to B_3 and B_4 sets"
     authors:
       - "J. J. Bravo"
@@ -411,4 +417,4 @@ alignment:
       lean: "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"
       module: "Challenge"
       status: proved
-      note: "No external hypothesis; witnessed by A = {0, 1, 4}; in arXiv:1705.07444v2, Chapter C (pp. 149-172) and proofs of Theorem B.8 and Propositions C.36, C.50, C.51 (pp. 385-396) were read [to check], and the 2018 CRC Press print edition has not been checked."
+      note: "No external hypothesis; witnessed by A = {0, 1, 4}; in arXiv:1705.07444v2, Chapter C (pp. 149-172), Chapter G p. 337 (which exhibits the equivalent set {1, 3, 9} under u -> 2u + 1), and proofs of Theorem B.8 and Propositions C.36, C.50, C.51 (pp. 385-396) were read [to check], and the 2018 CRC Press print edition has not been checked."
