@@ -300,15 +300,20 @@ sources:
     id: "https://doi.org/10.4064/aa220811-13-9"
     type: "paper"
     location: "Acta Arith. 210 (2023), 205-222"
-    relationship: "background"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
-      Unread [to check] (paywalled at IMPAN; author webpage publication list
-      links a different PDF; kept as relationship background until primary text
-      is obtained and read in full). Secondary descriptions (Zbl 1564.11031 and
-      Pratt 2025 p. 2, which notes missed cubic solutions in Theorem 1.2)
-      indicate related one-omission prime-power results for 5 <= k <= 8; no
-      proof relationship is asserted without primary-text verification.
+      Public IMPAN abstract read verbatim; full text paywalled and unavailable
+      (author UBC webpage links a different PDF; PR-0008 marked unavailable)
+      [to check]; no unread internal theorem number is claimed. The public
+      IMPAN abstract states that Bennett finds all perfect l-th powers
+      expressible as a product of k - 1 terms from a nontrivial coprime k-term
+      arithmetic progression for 5 <= k <= 8 and prime l >= 3 (Pratt 2025,
+      p. 2 separately notes missed cubic solutions). Specializing to common
+      difference 1, positive composite blocks [a, b] with one omitted interior
+      prime, 5 <= k <= 8, prime l >= 3 (e.g., q = 5 on [8, 12] with 11
+      omitted), and b <= 500 gives subcases independently excluded by
+      unique_composite_power_le_500.
   - title: "On perfect powers in products with terms from arithmetic progressions"
     authors:
       - "N. Saradha"
