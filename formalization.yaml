@@ -209,14 +209,14 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Full text read (arXiv:2105.02792v4, 39 pp.; IJNT journal copy not
-      separately inspected). Equation (5) and Theorem 1.1 classify nonzero
-      rational solutions to products of all but one of x + 1, ..., x + k for
-      4 <= k <= 8 and prime exponent l, excluding every nonzero solution for
-      l > 3 (in particular k = 5, l = 5). Setting x = a - 1 for positive integer
-      composite blocks [a, a + 4] with one omitted interior prime and
-      a + 4 <= 500 gives positive-integer inputs independently excluded by
-      unique_composite_power_le_500 (our Lean theorem covers these integer
-      inputs only, not rational solutions).
+      separately inspected). For 4 <= k <= 8 and prime l > 3, Theorem 1.1 rules
+      out rational solutions with y != 0 to equation (5), including k = 5 and
+      l = 5 (Theorem 1.1 also treats l = 2 and l = 3 outside the two excluded
+      cubic cases (k, l, i) = (4, 3, 2) and (7, 3, 4)). Setting x = a - 1 for
+      positive integer composite blocks [a, a + 4] with one omitted interior
+      prime and a + 4 <= 500 gives positive-integer inputs independently
+      excluded by unique_composite_power_le_500 (our Lean theorem covers these
+      integer inputs only, not rational solutions).
   - title: "Powers from products of consecutive terms in arithmetic progression"
     authors:
       - "M. A. Bennett"
@@ -323,13 +323,14 @@ sources:
     relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
-      Full text read (pp. 147-172). Theorem 1(a) (p. 149) shows for k >= 4,
-      l >= 3, and t retained terms (t = k for k <= 8) that if a prime p > k
-      divides the product then some prime p > k divides it to a power not
-      divisible by l. Taking F = M of size 6, S = {2, 3, 5}, l = 5, and
-      m > 6^5, lemmaP_packing_bound together with the Lean-proved table entry
-      nu_5(3) = 4 (giving 6 <= 4, contradiction) independently proves the
-      k = t = 6, l = 5, m > 6^5 specialization of Theorem 1(a).
+      Full text read (pp. 147-172). For the unit-step case used here,
+      Theorem 1(a) (p. 149) applies with k = t = 6 and l = 5: if a prime p > 6
+      divides the product of the six consecutive positive integers, then some
+      prime p > 6 divides it to a power not divisible by 5. Taking F = M of
+      size 6, S = {2, 3, 5}, l = 5, and m > 6^5, lemmaP_packing_bound together
+      with the Lean-proved table entry nu_5(3) = 4 (giving 6 <= 4,
+      contradiction) independently proves the k = t = 6, l = 5, m > 6^5
+      specialization of Theorem 1(a).
   - title: "Additive Combinatorics: A Menu of Research Problems"
     authors:
       - "Béla Bajnok"
