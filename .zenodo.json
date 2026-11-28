@@ -66,6 +66,31 @@
       "resource_type": "publication-preprint"
     },
     {
+      "identifier": "https://arxiv.org/abs/2105.02792",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/S0024611505015625",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/S0010437X09004114",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jnt.2011.04.009",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5486/PMD.2009.4453",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.4064/aa220811-13-9",
       "relation": "references",
       "resource_type": "publication-article"

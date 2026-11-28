@@ -88,9 +88,12 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Full text read. Companion paper Lemma 14 (lemmaS_distinct_class_sums)
-      adapts Erdős and Selfridge's Lemma 1 to arbitrary rough-deleted windows,
-      and Proposition 12 (unique_composite_power_le_500) independently recovers
-      the prime-free composite-block subcases of Theorem 1 for b <= 500.
+      adapts Erdős and Selfridge's Lemma 1 to arbitrary rough-deleted windows;
+      Proposition 12 (unique_composite_power_le_500) independently recovers the
+      prime-free composite-block subcases of Theorem 1 for b <= 500, and
+      Theorem 5 (theoremG_unconditional) with empty deletion set T = empty
+      independently covers the zero-deletion consecutive-integer subcases
+      m > k^q on the compared 10,658-pair box.
   - title: "Almost perfect powers in consecutive integers (II)"
     authors:
       - "N. Saradha"
@@ -193,6 +196,104 @@ sources:
       starts; unique_composite_power_le_500 independently covers the positive
       starting term, common difference 1, one omitted interior prime,
       5 <= k <= 11, and upper endpoint b <= 500 subcases.
+  - title: "Rational solutions to the variants of Erdős–Selfridge superelliptic curves"
+    authors:
+      - "Pranabesh Das"
+      - "Shanta Laishram"
+      - "N. Saradha"
+      - "Divyum Sharma"
+    id: "https://arxiv.org/abs/2105.02792"
+    type: "paper"
+    location: "arXiv:2105.02792v4 (2023), 39 pp. (published in Int. J. Number Theory 19 (2023), 1707-1744)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (arXiv:2105.02792v4, 39 pp.; IJNT journal copy not
+      separately inspected). Equation (5) and Theorem 1.1 classify nonzero
+      rational solutions to products of all but one of x + 1, ..., x + k for
+      4 <= k <= 8 and prime exponent l, excluding every nonzero solution for
+      l > 3 (in particular k = 5, l = 5). Setting x = a - 1 for positive integer
+      composite blocks [a, a + 4] with one omitted interior prime and
+      a + 4 <= 500 gives positive-integer inputs independently excluded by
+      unique_composite_power_le_500 (our Lean theorem covers these integer
+      inputs only, not rational solutions).
+  - title: "Powers from products of consecutive terms in arithmetic progression"
+    authors:
+      - "M. A. Bennett"
+      - "N. Bruin"
+      - "K. Győry"
+      - "L. Hajdu"
+    id: "https://doi.org/10.1112/S0024611505015625"
+    type: "paper"
+    location: "Proc. London Math. Soc. (3) 92 (2006), 273-306"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (pp. 273-306). Theorem 1.1 proves that a product of k
+      consecutive terms in a coprime positive arithmetic progression with
+      4 <= k <= 11 is never a perfect power. Specializing to common difference
+      d = 1, exponent q = 5, 5 <= k <= 11, positive starts m > k^5, and empty
+      deletion set T = empty yields a zero-deletion subcase independently
+      excluded by theoremG_unconditional (and prime-free composite blocks with
+      4 <= k <= 11 and b <= 500 are independently excluded by
+      unique_composite_power_le_500).
+  - title: "Perfect powers from products of consecutive terms in arithmetic progression"
+    authors:
+      - "K. Győry"
+      - "L. Hajdu"
+      - "Á. Pintér"
+    id: "https://doi.org/10.1112/S0010437X09004114"
+    type: "paper"
+    location: "Compos. Math. 145 (2009), 845-864"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (pp. 845-864). Theorem 1.1 proves that for 3 < k < 35, the
+      product of k consecutive terms in a coprime positive arithmetic
+      progression is never a perfect power. Specializing to common difference
+      d = 1, exponent q = 5, 5 <= k <= 34, positive starts m > k^5, and empty
+      deletion set T = empty yields a zero-deletion subcase independently
+      excluded by theoremG_unconditional (and prime-free composite blocks with
+      4 <= k <= 34 and b <= 500 are independently excluded by
+      unique_composite_power_le_500).
+  - title: "Almost fifth powers in arithmetic progression"
+    authors:
+      - "L. Hajdu"
+      - "T. Kovács"
+    id: "https://doi.org/10.1016/j.jnt.2011.04.009"
+    type: "paper"
+    location: "J. Number Theory 131 (2011), 1912-1923"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (author preprint PDF, 17 pp., matching J. Number Theory
+      131 (2011), 1912-1923). Theorem 1 proves that the product of k consecutive
+      nonzero terms in a primitive arithmetic progression with 3 <= k <= 54 is
+      never a fifth power. Specializing to common difference d = 1, positive
+      starts m > k^5, 5 <= k <= 54, and empty deletion set T = empty yields a
+      zero-deletion subcase independently excluded by theoremG_unconditional
+      (and prime-free composite blocks with 3 <= k <= 54 and b <= 500 are
+      independently excluded by unique_composite_power_le_500).
+  - title: "Cubes in products of terms in arithmetic progression"
+    authors:
+      - "L. Hajdu"
+      - "Sz. Tengely"
+      - "R. Tijdeman"
+    id: "https://doi.org/10.5486/PMD.2009.4453"
+    type: "paper"
+    location: "Publ. Math. Debrecen 74 (2009), 215-232"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (author preprint PDF hateti.pdf, 19 pp., matching Publ.
+      Math. Debrecen 74 (2009), 215-232). Theorem 2.1 proves that a product of k
+      consecutive coprime nonzero integers in arithmetic progression with
+      3 <= k <= 38 is a cube only for four negative-start progressions with
+      d in {3, 5}, hence never for positive consecutive integers (d = 1).
+      Specializing to common difference d = 1 and prime-free composite blocks
+      [a, b] with 3 <= k <= 38 and b <= 500 (e.g., [24, 28]; the sole cube
+      composite block [4, 9] contains interior primes 5 and 7) yields subcases
+      independently excluded by unique_composite_power_le_500.
   - title: "Powers from products of terms in progressions with gaps"
     authors:
       - "M. A. Bennett"
@@ -234,13 +335,14 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Cited sections read in full in arXiv:1705.07444v2 (Aug 2017, 488 pp.,
-      latest arXiv revision; belabajnok.net lists no public errata PDF): the
-      entire Sidon-sets chapter (Chapter C, pp. 149-172, containing Theorem C.8
-      on p. 152 and the computer-search report on p. 158), Chapter G p. 337,
-      the chapter's sumset and sigma(G, h) definitions, and the proofs of
-      Theorem B.8 and Propositions C.36, C.50, and C.51 (pp. 385-396), plus a
-      full-text search of v2 confirming Theorem C.8 is not cited or qualified
-      elsewhere in v2. Unrelated chapters of the 488-page preprint and the
+      latest arXiv revision; belabajnok.net lists no public errata PDF): Table
+      of Contents, the entire Sidon-sets chapter (Chapter C, pp. 149-172,
+      containing Theorem C.8 on p. 152 and the computer-search report on
+      p. 158), Chapter G Section G.1 p. 337, the chapter's sumset and
+      sigma(G, h) definitions, and the proofs of Theorem B.8, Propositions
+      C.36, C.50, and C.51, and Theorem G.27 (pp. 385-396 and 440), plus a
+      full-text search across all 489 PDF pages of v2 confirming printed p. 152
+      is the sole mention of Theorem C.8 and no other section qualifies it. Unrelated chapters of the 488-page preprint and the
       published 2018 CRC Press print edition (and publisher errata) have not
       been checked. Relationship independently-proves applies ONLY to the
       positive computer-search report on printed p. 158 at order 13 (cyclic

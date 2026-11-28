@@ -271,9 +271,10 @@ theorem witness_14_21_square :
   sorry
 
 /-- Companion paper Proposition 10 (counterexample to Bajnok (2017), Theorem C.8, as printed in
-`arXiv:1705.07444v2`, Aug 2017, partial read [to check]; the 2018 CRC Press print edition has not
-been checked): some `A ⊆ ZMod 13` is a `B_3`-set with `|2A - A| + |A - A| > 13` and
-`|A| ^ 3 > 2 * 13 - 2`. -/
+`arXiv:1705.07444v2`, Aug 2017; cited sections Chapter C pp. 149-172, Chapter G Section G.1 p. 337,
+and proofs pp. 385-396 and 440 read in full plus full-text search across all 488 pp. of v2;
+unrelated chapters and the 2018 CRC Press print edition have not been checked): some `A ⊆ ZMod 13`
+is a `B_3`-set with `|2A - A| + |A - A| > 13` and `|A| ^ 3 > 2 * 13 - 2`. -/
 theorem bajnok_thm_C8_refuted :
     ∃ A : Finset (ZMod 13),
       IsBhSet 3 A ∧
