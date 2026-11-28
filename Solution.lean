@@ -274,10 +274,10 @@ theorem theorem1_unique_composite_power_from_literature
     IsPerfectPower l (compositeProd a b) ↔ a = 4 ∧ b = 9 ∧ l = 3 :=
   ConsecutiveComposites.theorem1_unique_composite_power_from_literature (toAtomicLit hLit) hl hblk
 
-/-- Companion paper Corollary 2 (zero-compute-cert interval form from `AtomicLiteratureHyp`): for
-`2 ≤ u ≤ v` with at least two composite integers in `[u, v]`, the composite product is a perfect
-`l`-th power with `l ≥ 3` if and only if `u ∈ {2, 3, 4}`, `v = 9`, and `l = 3`, depending solely
-on `AtomicLiteratureHyp` with zero external compute certificates. -/
+/-- Interval form of companion paper Theorem 1 (combining Corollary 4 and Proposition 7 from
+`AtomicLiteratureHyp`): for `2 ≤ u ≤ v` with at least two composite integers in `[u, v]`, the
+composite product is a perfect `l`-th power with `l ≥ 3` if and only if `u ∈ {2, 3, 4}`, `v = 9`,
+and `l = 3`, depending solely on `AtomicLiteratureHyp` with zero external compute certificates. -/
 theorem theorem1_interval_endpoints_from_literature
     (hLit : AtomicLiteratureHyp)
     {u v l : ℕ} (hu2 : 2 ≤ u) (huv : u ≤ v) (hcard : 2 ≤ (compositesFinset u v).card) :

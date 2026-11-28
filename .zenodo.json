@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Conditional Reduction and Finite-Box Formalization",
-  "description": "Pure-kernel Lean 4 + Mathlib formalization (consecutive-composites-perfect-power; 5 of 7 main results, 6 of 8 proved abstract claims, and 11 of 17 proved claims overall of the companion paper; 193 public theorems in ConsecutiveComposites, 12 compared statements in comparator.json; zero sorry in Solution.lean and ConsecutiveComposites/, with 12 expected statement placeholders in Challenge.lean; zero native_decide; standard axioms only). Proves on their stated domains without external hypotheses the 10,658-pair finite box for rough-deleted windows, signed-combination packing, |A| <= 4 for B_3-sets in (Z/4Z)^3, and the Z/13Z counterexample to Bajnok (2017, arXiv:1705.07444v2; cited sections Chapter C pp. 149-172, Chapter G p. 337, and proofs pp. 385-396 read in full; unrelated chapters and 2018 CRC Press print edition unchecked) Theorem C.8, plus the global l >= 3 classification conditional on Phase45BaseHyp. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "title": "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Zero-Compute-Certificate Pure-Kernel Formalization",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization (consecutive-composites-perfect-power; all 7 of 7 main results and 8 of 8 proved abstract claims of the companion paper directly compared in comparator.json; 13 of 17 proved claims in Draft 1's trust boundary directly compared plus the interval form of Theorem 1 and the Theorem 9 sharpness witness = 15 compared statements; Lemmas 15-17 additionally proved inside the library for 16 of 17 proved claims, while Proposition 20 on archived Draft-1 script outputs is superseded; 381 audited public theorems and lemmas in ConsecutiveComposites; zero sorry in Solution.lean and ConsecutiveComposites/, with 15 expected statement placeholders in Challenge.lean; zero native_decide; standard axioms only; zero external compute certificates). Proves on their stated domains without external hypotheses the 10,658-pair finite box for rough-deleted windows, signed-combination packing, |A| <= 4 for B_3-sets in (Z/4Z)^3, the Z/13Z counterexample to Bajnok (2017, arXiv:1705.07444v2; cited sections Chapter C pp. 149-172, Chapter G p. 337, and proofs pp. 385-396 read in full; unrelated chapters and 2018 CRC Press print edition unchecked) Theorem C.8, and all five Phase-5 computations; derives Proposition 7 ((H1)-(H5)), Theorem 1, and its interval form solely from AtomicLiteratureHyp (7 published analytic/Diophantine theorems not yet in Mathlib). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -102,6 +102,16 @@
     },
     {
       "identifier": "https://arxiv.org/abs/1705.07444",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1002.0442",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0209360",
       "relation": "references",
       "resource_type": "publication-preprint"
     }

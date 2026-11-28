@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
-title: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Conditional Reduction and Finite-Box Formalization"
+title: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Zero-Compute-Certificate Pure-Kernel Formalization"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
     orcid: "https://orcid.org/0000-0001-6221-9014"
 version: "v1.0.0"
-date-released: "2026-11-27"
+date-released: "2026-11-28"
 license: "Apache-2.0"
 repository-code: "https://github.com/mathdiscoveries/consecutive-composites-perfect-power"
 url: "https://mathdiscoveries.org/results/consecutive-composites-perfect-power"

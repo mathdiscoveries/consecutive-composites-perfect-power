@@ -1284,10 +1284,10 @@ theorem theorem1_unique_composite_power_from_literature (hLit : AtomicLiterature
     IsPerfectPower l (compositeProd a b) ↔ a = 4 ∧ b = 9 ∧ l = 3 :=
   theorem5_unique_composite_power_from_phase45 (phase45BaseHyp_of_literature hLit) hl hblk
 
-/-- **ZERO-COMPUTE-CERT Headline Corollary 2 (`theorem1_interval_endpoints_from_literature`)**:
-Interval endpoint form for `2 ≤ u ≤ v` with at least two composites in `[u, v]` — depending
-**SOLELY** on `AtomicLiteratureHyp` (ZERO external compute certificates, ZERO unformalized
-original proof glue)! -/
+/-- **ZERO-COMPUTE-CERT Interval Form of Theorem 1 (`theorem1_interval_endpoints_from_literature`)**:
+Interval endpoint form (combining Corollary 4 and Proposition 7) for `2 ≤ u ≤ v` with at least two
+composites in `[u, v]` — depending **SOLELY** on `AtomicLiteratureHyp` (ZERO external compute
+certificates, ZERO unformalized original proof glue)! -/
 theorem theorem1_interval_endpoints_from_literature (hLit : AtomicLiteratureHyp)
     {u v l : ℕ} (hu2 : 2 ≤ u) (huv : u ≤ v) (hcard : 2 ≤ (compositesFinset u v).card) :
     IsPerfectPower l (compositeProd u v) ∧ 3 ≤ l ↔

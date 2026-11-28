@@ -22,18 +22,23 @@ composite integers in `[a, b]`, composite blocks (`a < b`, both endpoints compos
 `l`-th powers, interior-rough-deleted windows, prime-exponent classes `classMod`, signed
 combination balls `ballCount` / `beta` / `nu`, `B_h`-sets, the five upstream reductions
 `Phase45BaseHyp`, and the 7-theorem published literature interface `AtomicLiteratureHyp`, together
-with 15 compared statements covering all 7 main results and all 17 proved claims of the companion
-paper (plus the explicit 4-element sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9).
+with 15 compared statements covering all 7 of 7 main results and all 8 of 8 proved abstract claims
+of the companion paper (13 of 17 proved claims in the companion paper's trust boundary directly
+compared, plus the interval form of Theorem 1 combining Corollary 4 and Proposition 7 and the
+explicit 4-element sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9; 3 additional supporting
+lemmas — Lemmas 15, 16, and 17 — are proved inside `ConsecutiveComposites/`, and Proposition 20 on
+archived Draft-1 script outputs is superseded by the pure-kernel Lean proofs).
 
 Scope, stated plainly:
 
 * `theorem1_unique_composite_power_from_literature`,
   `theorem1_interval_endpoints_from_literature`, and `phase45BaseHyp_of_literature`
-  (companion paper Theorem 1, Corollary 2, and Proposition 7 discharging `(H1)`–`(H5)`) take ONLY
-  `AtomicLiteratureHyp` as an explicit hypothesis: the 7 atomic published analytic and Diophantine
-  theorems not yet in Mathlib (Erdős–Selfridge 1975 Thm 1, Bennett 2004 Thm 1.2, Saradha–Shorey
-  one-omitted theorem, Saradha–Shorey 2008 Cor 2, Dusart 2010 Prop 6.8 & Thm 6.9, and explicit
-  Brun–Titchmarsh quoted from Heath-Brown 2002 / Montgomery–Vaughan 1973).
+  (companion paper Theorem 1, its interval form combining Corollary 4 and Proposition 7, and
+  Proposition 7 discharging `(H1)`–`(H5)`) take ONLY `AtomicLiteratureHyp` as an explicit
+  hypothesis: the 7 atomic published analytic and Diophantine theorems not yet in Mathlib
+  (Erdős–Selfridge 1975 Thm 1, Bennett 2004 Thm 1.2, Saradha–Shorey one-omitted theorem,
+  Saradha–Shorey 2008 Cor 2, Dusart 2010 Prop 6.8 & Thm 6.9, and explicit Brun–Titchmarsh quoted
+  from Heath-Brown 2002 / Montgomery–Vaughan 1973).
 * **ZERO external compute certificates remain outside Lean:** all five Phase-5 computations
   (`exact.c` on `6 ≤ k ≤ 23`, `geom.c` on `24 ≤ k ≤ 54`, `count_bound.py` on `55 ≤ k ≤ 99,999`,
   `size_bound.py` `l = 4` on `2,185 ≤ k ≤ 99,999`, and `size_bound.py` odd `l ≥ 5` on
@@ -249,10 +254,10 @@ theorem theorem1_unique_composite_power_from_literature
     IsPerfectPower l (compositeProd a b) ↔ a = 4 ∧ b = 9 ∧ l = 3 := by
   sorry
 
-/-- Companion paper Corollary 2 (zero-compute-cert interval form from `AtomicLiteratureHyp`): for
-`2 ≤ u ≤ v` with at least two composite integers in `[u, v]`, the composite product is a perfect
-`l`-th power with `l ≥ 3` if and only if `u ∈ {2, 3, 4}`, `v = 9`, and `l = 3`, depending solely
-on `AtomicLiteratureHyp` with zero external compute certificates. -/
+/-- Interval form of companion paper Theorem 1 (combining Corollary 4 and Proposition 7 from
+`AtomicLiteratureHyp`): for `2 ≤ u ≤ v` with at least two composite integers in `[u, v]`, the
+composite product is a perfect `l`-th power with `l ≥ 3` if and only if `u ∈ {2, 3, 4}`, `v = 9`,
+and `l = 3`, depending solely on `AtomicLiteratureHyp` with zero external compute certificates. -/
 theorem theorem1_interval_endpoints_from_literature
     (hLit : AtomicLiteratureHyp)
     {u v l : ℕ} (hu2 : 2 ≤ u) (huv : u ≤ v) (hcard : 2 ≤ (compositesFinset u v).card) :
