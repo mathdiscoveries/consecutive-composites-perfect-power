@@ -21,10 +21,11 @@ project:
     packing bound |F| <= nu_l(|S|) (Theorem 8, lemmaP_packing_bound); (3) the
     sharp B_3-set bound |A| <= 4 in (Z/4Z)^3 (Theorem 9,
     b3Set_zmod4_cube_card_le_four); and (4) the counterexample A = {0, 1, 4} in
-    Z/13Z to Theorem C.8 as printed in Bajnok (2017, arXiv:1705.07444v2, Chapter
-    C pp. 149-172, Chapter G p. 337, and proofs pp. 385-396 read [to check];
-    2018 CRC Press print edition unchecked; v2 itself reports size-3 B_3 sets at
-    order 13 on p. 158 and exhibits the equivalent set {1, 3, 9} on p. 337)
+    Z/13Z to Theorem C.8 as printed in Bajnok (2017, arXiv:1705.07444v2, cited
+    sections Chapter C pp. 149-172, Chapter G p. 337, and proofs pp. 385-396
+    read in full; rest of 488-page preprint and 2018 CRC Press print edition
+    unchecked; v2 itself reports size-3 B_3 sets at order 13 on p. 158 and
+    exhibits the equivalent set {1, 3, 9} on p. 337)
     (Proposition 10, bajnok_thm_C8_refuted). The fifth
     main result proved in Lean is (5) the conditional global classification
     reduction (Theorem 3, theorem5_unique_composite_power_from_phase45), which
@@ -198,17 +199,15 @@ sources:
     id: "https://doi.org/10.4064/aa220811-13-9"
     type: "paper"
     location: "Acta Arith. 210 (2023), 205-222"
-    relationship: "independently-proves"
+    relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
       Unread [to check] (paywalled at IMPAN; author webpage publication list
-      links a different PDF; statement cross-checked via Zbl 1564.11031 and
-      Pratt 2025 p. 2, which notes missed cubic solutions in Theorem 1.2).
-      Treats one-omission prime-power products in progressions for 5 <= k <= 8;
-      unique_composite_power_le_500 and theoremG_unconditional independently
-      cover the overlapping positive unit-step (d = 1) subcases in the compared
-      ranges (prime exponents 5 <= q <= 109 on 5 <= k <= 8, and b <= 500 for
-      l >= 3).
+      links a different PDF; kept as relationship background until primary text
+      is obtained and read in full). Secondary descriptions (Zbl 1564.11031 and
+      Pratt 2025 p. 2, which notes missed cubic solutions in Theorem 1.2)
+      indicate related one-omission prime-power results for 5 <= k <= 8; no
+      proof relationship is asserted without primary-text verification.
   - title: "On perfect powers in products with terms from arithmetic progressions"
     authors:
       - "N. Saradha"
@@ -234,26 +233,26 @@ sources:
     relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
-      Partial read [to check]: in arXiv:1705.07444v2 (Aug 2017, 488 pp., latest
-      arXiv revision; belabajnok.net lists no public errata PDF), the entire
-      Sidon-sets chapter (Chapter C, pp. 149-172, containing Theorem C.8 on
-      p. 152 and the computer-search report on p. 158), Chapter G p. 337, the
-      chapter's sumset and sigma(G, h) definitions, and the proofs of Theorem B.8
-      and Propositions C.36, C.50, and C.51 (pp. 385-396) were read, and a
-      full-text search of v2 confirmed Theorem C.8 is not cited or qualified
-      elsewhere in v2. The rest of the 488-page preprint and the published 2018
-      CRC Press print edition (and publisher errata) have not been checked.
-      Relationship independently-proves applies ONLY to the positive computer-
-      search report on printed p. 158 at order 13 (cyclic groups of order >= 13
-      contain B_3-sets of size 3) and the explicit witness {1, 3, 9} in Z/13Z
-      on printed p. 337 (with 2A - A covering every non-zero residue, which is
-      the image of our {0, 1, 4} under the invertible map u -> 2u + 1).
-      Separately, Theorem C.8 on printed p. 152 (claiming sigma(G, 3) <=
-      floor((2n - 2)^(1/3)) via disjointness of 2A - A and A - A) is refuted by
-      bajnok_thm_C8_refuted in two distinct steps: |A| = 3 gives 3^3 = 27 > 24
-      (refuting the numerical bound), while |2A - A| = 12 and |A - A| = 7 give
-      19 > 13 so 2A - A and A - A meet (refuting the disjointness step of the
-      proof).
+      Cited sections read in full in arXiv:1705.07444v2 (Aug 2017, 488 pp.,
+      latest arXiv revision; belabajnok.net lists no public errata PDF): the
+      entire Sidon-sets chapter (Chapter C, pp. 149-172, containing Theorem C.8
+      on p. 152 and the computer-search report on p. 158), Chapter G p. 337,
+      the chapter's sumset and sigma(G, h) definitions, and the proofs of
+      Theorem B.8 and Propositions C.36, C.50, and C.51 (pp. 385-396), plus a
+      full-text search of v2 confirming Theorem C.8 is not cited or qualified
+      elsewhere in v2. Unrelated chapters of the 488-page preprint and the
+      published 2018 CRC Press print edition (and publisher errata) have not
+      been checked. Relationship independently-proves applies ONLY to the
+      positive computer-search report on printed p. 158 at order 13 (cyclic
+      groups of order >= 13 contain B_3-sets of size 3) and the explicit witness
+      {1, 3, 9} in Z/13Z on printed p. 337 (with 2A - A covering every non-zero
+      residue, which is the image of our {0, 1, 4} under the invertible map
+      u -> 2u + 1). Separately, Theorem C.8 on printed p. 152 (claiming
+      sigma(G, 3) <= floor((2n - 2)^(1/3)) via disjointness of 2A - A and A - A)
+      is refuted by bajnok_thm_C8_refuted in two distinct steps: |A| = 3 gives
+      3^3 = 27 > 24 (refuting the numerical bound), while |2A - A| = 12 and
+      |A - A| = 7 give 19 > 13 so 2A - A and A - A meet (refuting the
+      disjointness step of the proof).
   - title: "Cardinality of sets associated to B_3 and B_4 sets"
     authors:
       - "J. J. Bravo"
@@ -262,9 +261,17 @@ sources:
     id: "https://revistas.unal.edu.co/index.php/recolma/article/view/31840"
     type: "paper"
     location: "Rev. Colomb. Mat. 46 (2012), 27-37"
-    relationship: "background"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
-    note: "Full text read. Theorems 3 and 7 give closed formulas for |2A - A| (B_3 sets) and |2A - 2A| (B_4 sets), matching ballCount 4 N 1 and ballCount 5 N 0 in the supporting library."
+    note: >-
+      Full text read (pp. 27-37). Relationship independently-proves applies to
+      the concrete Theorem 3 case A = {0, 1, 4} in Z/13Z: Theorem 3 (p. 30)
+      gives |2A - A| = 3 C(k, 3) + 2 C(k, 2) + k = 12 for a B_3-set of size 3,
+      which ConsecutiveComposites.bajnokA_twoASubA_card proves in Lean and uses
+      directly inside the compared proof of bajnok_thm_C8_refuted. Separately,
+      Theorem 7 (p. 33, |2A - 2A| for nonempty B_4-sets) is a related general
+      sumset formula whose polynomial matches ballCount_five_zero (proved over
+      N in the supporting library, not as a general group sumset theorem).
   - title: "OEIS A036691: Compositorial numbers"
     authors:
       - "OEIS Foundation Inc."
@@ -291,7 +298,9 @@ status:
     distinct class sums (Lemma 14, lemmaS_distinct_class_sums), the sharp bound
     |A| <= 4 and witness {0, e_0, e_1, e_2} in (Z/4Z)^3 (Theorem 9), the
     counterexample A = {0, 1, 4} in Z/13Z to Theorem C.8 as printed in Bajnok
-    (2017, arXiv:1705.07444v2, partial read [to check]) (Proposition 10),
+    (2017, arXiv:1705.07444v2; cited sections Chapter C pp. 149-172, Chapter G
+    p. 337, and proofs pp. 385-396 read in full; unrelated chapters and 2018
+    CRC Press print edition unchecked) (Proposition 10),
     small range b <= 500 (Proposition 12), and the witnesses [4, 9] and [14, 21]
     (Lemmas 11 and 13). The global classification reduction (Theorem 3 and
     Corollary 4: theorem5_unique_composite_power_from_phase45 and
@@ -338,8 +347,9 @@ fidelity:
     and two open conjectures (Conjecture 18 on uniqueness of the square [14, 21]
     and Conjecture 19 on arbitrary-span rough-deleted windows) also lie outside
     Lean. bajnok_thm_C8_refuted refutes Theorem C.8 as printed in
-    arXiv:1705.07444v2 (2017, partial read [to check]); the rest of v2 and the
-    2018 CRC Press print edition have not been checked.
+    arXiv:1705.07444v2 (2017; cited sections Chapter C pp. 149-172, Chapter G
+    p. 337, and proofs pp. 385-396 read in full); unrelated chapters of v2 and
+    the 2018 CRC Press print edition have not been checked.
 
 review:
   status: agent-reviewed
@@ -417,4 +427,4 @@ alignment:
       lean: "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"
       module: "Challenge"
       status: proved
-      note: "No external hypothesis; witnessed by A = {0, 1, 4}; in arXiv:1705.07444v2, Chapter C (pp. 149-172), Chapter G p. 337 (which exhibits the equivalent set {1, 3, 9} under u -> 2u + 1), and proofs of Theorem B.8 and Propositions C.36, C.50, C.51 (pp. 385-396) were read [to check], and the 2018 CRC Press print edition has not been checked."
+      note: "No external hypothesis; witnessed by A = {0, 1, 4}; in arXiv:1705.07444v2, cited sections Chapter C (pp. 149-172), Chapter G p. 337 (exhibiting the equivalent set {1, 3, 9} under u -> 2u + 1), and proofs of Theorem B.8 and Propositions C.36, C.50, C.51 (pp. 385-396) were read in full; unrelated chapters and the 2018 CRC Press print edition have not been checked."

@@ -9,13 +9,17 @@ Authors: Tyler B. Hughes
 public import ConsecutiveComposites.SpanExclusionsAndMain
 
 /-!
-# `B_h`-Set Sharpness, Bravo–Ruiz–Trujillo (2012) Theorem 7, & Refutation of Bajnok (2017) Thm C.8
+# `B_h`-Set Sharpness, Signed-Ball Polynomial `ballCount_five_zero`, & Refutation of Bajnok (2017) Thm C.8
 
-Purely additive pure-kernel Lean 4 theorems strengthening `LemmaP.lean` and
+Pure-kernel Lean 4 theorems strengthening `LemmaP.lean` and
 `SpanExclusionsAndMain.lean` (zero `sorry`, zero `native_decide`, standard 3 axioms only):
-1. **Bravo–Ruiz–Trujillo (2012) Theorem 7 (`ballCount_five_zero`)**:
+1. **Signed-ball polynomial identity (`ballCount_five_zero`)**:
    exact closed form `ballCount 5 N 0 = 6 * C(N, 4) + 6 * C(N, 3) + 4 * C(N, 2) + 1`
-   matching `|2A - 2A|` for `B_4`-sets (complementing `ballCount_four_one` = Theorem 3).
+   for `N : ℕ`. Under the nonempty `B_4`-set hypothesis of Bravo–Ruiz–Trujillo (2012,
+   Theorem 7), this polynomial agrees with `|2A - 2A|` (just as `ballCount_four_one`
+   agrees with `|2A - A|` for nonempty `B_3`-sets in their Theorem 3). The Lean
+   declarations prove the combinatorial `ballCount` identities over `ℕ`, not the general
+   group sumset theorems.
 2. **Refutation of Bajnok (2017 v2, `arXiv:1705.07444v2`, p. 152, Theorem C.8)**:
    `A = {0, 1, 4} ⊂ ZMod 13` is a `B_3`-set of size `3` (`|3A| = 10`) with
    `A - A ⊆ 2A - A` (`|A - A| = 7`, `|2A - A| = 12`, `|(2A - A) ∩ (A - A)| = 7`),
@@ -40,7 +44,7 @@ Purely additive pure-kernel Lean 4 theorems strengthening `LemmaP.lean` and
 
 namespace ConsecutiveComposites
 
-/-! ## 1. Bravo–Ruiz–Trujillo (2012) Theorem 7 Closed Form (`l = 5`, `s = 0`) -/
+/-! ## 1. Signed-Ball Polynomial Closed Form (`l = 5`, `s = 0`) -/
 
 private theorem signedCount_two_two (N : ℕ) :
     signedCount N 2 2 = 6 * Nat.choose N 4 + 6 * Nat.choose N 3 + 2 * Nat.choose N 2 := by
@@ -109,8 +113,12 @@ private theorem signedCount_two_two (N : ℕ) :
         have hchoose0 : Nat.choose (2 - 1) (i - 1) = 0 := Nat.choose_eq_zero_of_lt hi3
         simp [hchoose0]
 
-/-- **Bravo–Ruiz–Trujillo (2012) Theorem 7 (`ballCount_five_zero`, 100% UNCONDITIONAL)**:
-Exact closed form `|V_0(N)| = |2A - 2A| = 6 * C(N, 4) + 6 * C(N, 3) + 4 * C(N, 2) + 1` at `l = 5`. -/
+/-- **Signed-ball polynomial closed form (`ballCount_five_zero`)**:
+Exact combinatorial identity `ballCount 5 N 0 = 6 * C(N, 4) + 6 * C(N, 3) + 4 * C(N, 2) + 1`
+for all `N : ℕ`. For nonempty `B_4`-sets of size `N`, this polynomial matches the sumset
+cardinality `|2A - 2A|` of Bravo–Ruiz–Trujillo (2012, Theorem 7); the Lean theorem proves
+the `ballCount` polynomial identity over `ℕ` (not the general group sumset equality, which
+fails at `N = 0` or without the `B_4` hypothesis). -/
 theorem ballCount_five_zero (N : ℕ) :
     ballCount 5 N 0 = 6 * Nat.choose N 4 + 6 * Nat.choose N 3 + 4 * Nat.choose N 2 + 1 := by
   have hpairs : (Finset.range 5 ×ˢ Finset.range 5).filter
@@ -631,7 +639,7 @@ private theorem b3_zmod4_cube_coset_eq {A : Finset (Fin 3 → ZMod 4)} (hB3 : Is
   ring
 
 /-- **Exact Algebraic Upper Bound `σ((ZMod 4)^3, 3) ≤ 4 < 5 = ν_4(3)` (`b3Set_zmod4_cube_card_le_four`,
-100% UNCONDITIONAL, ZERO BRUTE FORCE)**:
+pure-kernel algebraic proof, zero brute force)**:
 Every `B_3`-set in `(Fin 3 → ZMod 4)` has cardinality at most `4`. -/
 theorem b3Set_zmod4_cube_card_le_four {A : Finset (Fin 3 → ZMod 4)} (hB3 : IsBhSet 3 A) :
     A.card ≤ 4 := by
@@ -768,7 +776,7 @@ theorem b3Set_zmod4_cube_witness_four :
         Multiset.count_eq_zero.mpr (fun hm => hv (hYA v hm))]
 
 /-- **Tightened Lemma P Bound at `(l, |S|) = (4, 3)` (`lemmaX_four_card_le_four_of_card_three`,
-100% UNCONDITIONAL)**:
+pure-kernel Lean proof)**:
 In any `LemmaXLocallyFeasible 4 k` configuration `(a, c)`, at most `4` active positions have their
 classes supported on any 3-prime subset `S ⊆ primesBelowFinset k` (tightening `ν_4(3) = 5` to `4`!). -/
 theorem lemmaX_four_card_le_four_of_card_three {k : ℕ}
@@ -852,7 +860,7 @@ theorem lemmaX_four_card_le_four_of_card_three {k : ℕ}
 
 /-! ## 4. Universal Active-Set Size Obstruction (`|I| ≠ l`) and Immediate Span Corollaries -/
 
-/-- **Universal Active-Set Size Obstruction (`lemmaX_active_card_ne_exp`, 100% UNCONDITIONAL)**:
+/-- **Universal Active-Set Size Obstruction (`lemmaX_active_card_ne_exp`, pure-kernel Lean proof)**:
 For every `l ≥ 3` and `(a, c)` satisfying column-sum vanishing and `(X2)` of
 `LemmaXLocallyFeasible l k`, `(lemmaXActiveSet k a).card ≠ l`, because if `I` had size `l`
 then picking `x ∈ I` gives `∑_{i ∈ I \ {x}} c i = -c x = (l - 1) • c x`, contradicting `(X2)`
