@@ -11,6 +11,7 @@ public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Tactic
 public import ConsecutiveComposites
 
@@ -51,6 +52,10 @@ def IsRoughDeletedPowerWindow (l m k : ℕ) (T : Finset ℕ) : Prop :=
 /-- Sorted `List` of all primes strictly below `k`. -/
 def primesBelow (k : ℕ) : List ℕ :=
   (List.range k).filter (fun p => decide (Nat.Prime p))
+
+/-- `Finset` of all primes strictly below `k`. -/
+def primesBelowFinset (k : ℕ) : Finset ℕ :=
+  (Finset.range k).filter Nat.Prime
 
 /-- Prime-exponent class map `c(n) ∈ (ZMod l)^j` on a given list `primes` of `j` primes. -/
 def classMod (l : ℕ) (primes : List ℕ) (n : ℕ) : Fin primes.length → ZMod l :=
@@ -94,9 +99,9 @@ def nuAux (l cap cur : ℕ) : ℕ → ℕ
 def nu (l j : ℕ) : ℕ :=
   nuAux l (l ^ j) 0 (l ^ j)
 
-/-- The five upstream reductions `(H1)`–`(H5)` that the main classification takes as a hypothesis.
-None of these fields is proved in Lean; the companion paper proves them in writing (Proposition 7)
-from cited analytic and Diophantine results and external computations. -/
+/-- The five upstream reductions `(H1)`–`(H5)` of companion paper Proposition 7; all five are now
+proved inside Lean 4's pure kernel from `AtomicLiteratureHyp` via `phase45BaseHyp_of_literature`
+with zero external compute certificates. -/
 structure Phase45BaseHyp : Prop where
   /-- Hypothesis `(H1)`: lower bound `a > k ^ l` (with `k = b - a + 1`) for every `l`-th power
   composite block other than `[4, 9]`, `l ≥ 3`. -/
@@ -119,6 +124,58 @@ structure Phase45BaseHyp : Prop where
   /-- Hypothesis `(H5)`: no composite block of span `4` has a fourth-power product. -/
   span4_no_fourth_power :
     ∀ a : ℕ, IsCompositeBlock a (a + 3) → ¬ IsPerfectPower 4 (compositeProd a (a + 3))
+
+/-- The 7 atomic published analytic and Diophantine number theory theorems cited in Section 4.4 of
+the companion paper and not yet in Mathlib, with zero original proof glue and zero external compute
+certificates bundled inside. -/
+structure AtomicLiteratureHyp : Prop where
+  /-- **Erdős–Selfridge (1975), Theorem 1**: no product of `k ≥ 2` consecutive positive integers
+  is a perfect `l`-th power for any `l ≥ 2`. -/
+  erdos_selfridge_1975 :
+    ∀ a k l : ℕ, 1 ≤ a → 2 ≤ k → 2 ≤ l →
+      ¬ IsPerfectPower l (∏ x ∈ Finset.Icc a (a + k - 1), x)
+  /-- **Bennett (2004), Theorem 1.2** (case `A = 1, B = 2^c`, `1 ≤ c < l`, `l ≥ 3`):
+  the only positive integer solution to `|x^l - 2^c * y^l| = 1` with `l ≥ 3, 1 ≤ c < l`
+  is `c = 1, x = 1, y = 1`. -/
+  bennett_2004_thm1_2 :
+    ∀ l c x y : ℕ, 3 ≤ l → 1 ≤ c → c < l → 1 ≤ x → 1 ≤ y →
+      (x ^ l + 1 = 2 ^ c * y ^ l ∨ 2 ^ c * y ^ l + 1 = x ^ l) →
+      c = 1 ∧ x = 1 ∧ y = 1
+  /-- **Saradha–Shorey (2001, 2003b, 2008 p. 650)** (one omitted term, `k ≥ 4`):
+  the only perfect powers (`l ≥ 2`) equal to the product of `k - 1` out of `k ≥ 4` consecutive
+  positive integers are `6!/5 = 144`, `10!/7 = 518400`, and `4!/3 = 8`. -/
+  saradha_shorey_one_omitted :
+    ∀ a k d l : ℕ, 1 ≤ a → 4 ≤ k → a < d → d < a + k - 1 → 2 ≤ l →
+      IsPerfectPower l (∏ x ∈ (Finset.Icc a (a + k - 1)).erase d, x) →
+      (∏ x ∈ (Finset.Icc a (a + k - 1)).erase d, x) = 144 ∨
+      (∏ x ∈ (Finset.Icc a (a + k - 1)).erase d, x) = 518400 ∨
+      (∏ x ∈ (Finset.Icc a (a + k - 1)).erase d, x) = 8
+  /-- **Saradha–Shorey (2008), Corollary 2** (two omitted terms, `k ≥ 4`, prime `q ≥ 3`):
+  a product of `k - 2` out of `k ≥ 4` consecutive positive integers is a perfect `q`-th power
+  for prime `q ≥ 3` only when `q = 3`. -/
+  saradha_shorey_2008_cor2 :
+    ∀ a k d1 d2 q : ℕ, 1 ≤ a → 4 ≤ k → a < d1 → d1 < d2 → d2 < a + k - 1 →
+      Nat.Prime q → 3 ≤ q →
+      IsPerfectPower q (∏ x ∈ ((Finset.Icc a (a + k - 1)).erase d1).erase d2, x) →
+      q = 3
+  /-- **Dusart (2010), Proposition 6.8** (on the explicitly treated range `x ≥ 3,800,000`):
+  there is a prime `p` in `(x, x * (1 + 1 / (25 * log^2 x))]`. -/
+  dusart_2010_prop6_8 :
+    ∀ x : ℝ, 3800000 ≤ x →
+      ∃ p : ℕ, Nat.Prime p ∧ x < (p : ℝ) ∧
+        (p : ℝ) ≤ x * (1 + 1 / (25 * (Real.log x) ^ 2))
+  /-- **Dusart (2010), Theorem 6.9** (for `k ≥ 200`):
+  `π(k) ≤ (k / log k) * (1 + 1.2762 / log k)`. -/
+  dusart_2010_thm6_9 :
+    ∀ k : ℕ, 200 ≤ k →
+      ((primesBelowFinset (k + 1)).card : ℝ) ≤
+        ((k : ℝ) / Real.log k) * (1 + 1.2762 / Real.log k)
+  /-- **Explicit Brun–Titchmarsh** (Montgomery–Vaughan 1973, quoted from Heath-Brown 2002 Sec. 3,
+  `x, y ≥ 2`): `π(x + y) - π(x) ≤ 2 * y / log y`. -/
+  montgomery_vaughan_1973 :
+    ∀ x y : ℕ, 2 ≤ x → 2 ≤ y →
+      (((Finset.Icc (x + 1) (x + y)).filter Nat.Prime).card : ℝ) ≤
+        2 * (y : ℝ) / Real.log y
 
 /-- A finite subset `A` of an additive commutative monoid is a `B_h`-set if every size-`h`
 multiset of elements of `A` has a distinct sum. -/
@@ -182,6 +239,51 @@ private theorem toPhase45 (h : Phase45BaseHyp) : ConsecutiveComposites.Phase45Ba
   phase5_thm2_span_four := h.phase5_thm2_span_four
   phase5_thm2_3_primes := h.phase5_thm2_3_primes
   span4_no_fourth_power := h.span4_no_fourth_power
+
+/-- Reverse definitional bridge from the library's `Phase45BaseHyp` to the Challenge structure. -/
+private theorem fromPhase45 (h : ConsecutiveComposites.Phase45BaseHyp) : Phase45BaseHyp where
+  phase4_lower_bound_R := h.phase4_lower_bound_R
+  phase5_thm1_cubes := h.phase5_thm1_cubes
+  phase5_thm2_span_four := h.phase5_thm2_span_four
+  phase5_thm2_3_primes := h.phase5_thm2_3_primes
+  span4_no_fourth_power := h.span4_no_fourth_power
+
+/-- The Challenge literature interface is field-for-field `ConsecutiveComposites.AtomicLiteratureHyp`. -/
+private theorem toAtomicLit (h : AtomicLiteratureHyp) : ConsecutiveComposites.AtomicLiteratureHyp where
+  erdos_selfridge_1975 := h.erdos_selfridge_1975
+  bennett_2004_thm1_2 := h.bennett_2004_thm1_2
+  saradha_shorey_one_omitted := h.saradha_shorey_one_omitted
+  saradha_shorey_2008_cor2 := h.saradha_shorey_2008_cor2
+  dusart_2010_prop6_8 := h.dusart_2010_prop6_8
+  dusart_2010_thm6_9 := h.dusart_2010_thm6_9
+  montgomery_vaughan_1973 := h.montgomery_vaughan_1973
+
+/-- Companion paper Proposition 7 (zero-compute-cert discharge of `(H1)`–`(H5)`): derives all five
+fields of `Phase45BaseHyp` inside Lean 4's pure kernel solely from `AtomicLiteratureHyp`, with
+zero external compute certificates and zero unformalized original proof glue. -/
+theorem phase45BaseHyp_of_literature (hLit : AtomicLiteratureHyp) : Phase45BaseHyp :=
+  fromPhase45 (ConsecutiveComposites.phase45BaseHyp_of_literature (toAtomicLit hLit))
+
+/-- Companion paper Theorem 1 (zero-compute-cert global classification from `AtomicLiteratureHyp`):
+for every `l ≥ 3` and every composite block `[a, b]`, the product of the composite integers in
+`[a, b]` is a perfect `l`-th power if and only if `a = 4`, `b = 9`, and `l = 3`, depending solely
+on the 7 published theorems in `AtomicLiteratureHyp` with zero external compute certificates. -/
+theorem theorem1_unique_composite_power_from_literature
+    (hLit : AtomicLiteratureHyp)
+    {a b l : ℕ} (hl : 3 ≤ l) (hblk : IsCompositeBlock a b) :
+    IsPerfectPower l (compositeProd a b) ↔ a = 4 ∧ b = 9 ∧ l = 3 :=
+  ConsecutiveComposites.theorem1_unique_composite_power_from_literature (toAtomicLit hLit) hl hblk
+
+/-- Companion paper Corollary 2 (zero-compute-cert interval form from `AtomicLiteratureHyp`): for
+`2 ≤ u ≤ v` with at least two composite integers in `[u, v]`, the composite product is a perfect
+`l`-th power with `l ≥ 3` if and only if `u ∈ {2, 3, 4}`, `v = 9`, and `l = 3`, depending solely
+on `AtomicLiteratureHyp` with zero external compute certificates. -/
+theorem theorem1_interval_endpoints_from_literature
+    (hLit : AtomicLiteratureHyp)
+    {u v l : ℕ} (hu2 : 2 ≤ u) (huv : u ≤ v) (hcard : 2 ≤ (compositesFinset u v).card) :
+    IsPerfectPower l (compositeProd u v) ∧ 3 ≤ l ↔
+      (u = 2 ∨ u = 3 ∨ u = 4) ∧ v = 9 ∧ l = 3 :=
+  ConsecutiveComposites.theorem1_interval_endpoints_from_literature (toAtomicLit hLit) hu2 huv hcard
 
 /-- Companion paper Theorem 3 (machine-checked reduction, conditional on `Phase45BaseHyp`): for
 every `l ≥ 3` and every composite block `[a, b]`, the product of the composite integers in `[a, b]`
