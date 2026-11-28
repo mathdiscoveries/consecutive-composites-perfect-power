@@ -13,7 +13,7 @@ Authors: Tyler B. Hughes
 # Cube Count Inequality (Lemma C), and Exponent Bound (Lemma Q)
 
 Pure-kernel Lean 4 formalization (`0 sorry`, `0 native_decide`, standard axioms only) of the
-self-contained combinatorial and number-theoretic lemmas in Section 4.4 of the companion paper:
+self-contained combinatorial and number-theoretic lemmas in Section 3.4 of the companion paper:
 
 1. **Step 3 Deletion Bound (`erdos_deletion_bound`)**: from any finite set `X ⊆ [a, a + w - 1]`
    (`a ≥ 1`) and finite set of primes `P`, removing at most `|P|` elements leaves `X' ⊆ X`

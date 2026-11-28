@@ -12,17 +12,19 @@ project:
     for the companion paper classifying blocks of two or more consecutive
     composite integers whose product is a perfect l-th power with l >= 3
     (uniquely 4 * 6 * 8 * 9 = 1728 = 12^3). Main results covered in this
-    package's comparison: all 7 of 7 main results of the companion paper (8 of 8
-    proved abstract claims; 13 of 17 proved claims in the companion paper's
-    trust boundary directly compared in comparator.json, plus the interval form
-    of Theorem 1 combining Corollary 4 and Proposition 7 and the sharpness
-    witness for Theorem 9, giving 15 compared statements total; 3 additional
-    supporting lemmas—Lemmas 15, 16, and 17—are proved inside the library,
-    while Proposition 20 on archived Draft-1 script outputs is superseded by
-    the pure-kernel Lean proofs), with zero external compute certificates and
-    zero unformalized original proof glue. This package extends the companion
-    paper's initial 5-of-7 / 193-theorem Lean formalization to all 7 main
-    results. All five Phase-5 computations
+    package's comparison: all 7 of 7 main results of the companion paper (4
+    completely hypothesis-free, 1 conditional on Phase45BaseHyp, and 2 — Theorem
+    1 and Proposition 7 — conditional solely on AtomicLiteratureHyp, 7 published
+    theorems not yet in Mathlib; 8 of 8 proved abstract claims; 13 of 17 proved
+    claims in the companion paper's trust boundary directly compared in
+    comparator.json, plus the interval form of Theorem 1 combining Corollary 4
+    and Proposition 7 and the sharpness witness for Theorem 9, giving 15
+    compared statements total; 3 additional supporting lemmas—Lemmas 15, 16, and
+    17—are proved inside the library, while Proposition 20 on archived Draft-1
+    script outputs is superseded by the pure-kernel Lean proofs), with zero
+    external compute certificates and zero unformalized original proof glue.
+    This package extends the companion paper's initial 5-of-7 / 193-theorem Lean
+    formalization to all 7 main results. All five Phase-5 computations
     (exact.c on 6 <= k <= 23, geom.c on 24 <= k <= 54, count_bound.py on
     55 <= k <= 99999, size_bound.py l = 4 on 2185 <= k <= 99999, and
     size_bound.py odd l >= 5 on 319 <= k <= 99999) and all five upstream
@@ -112,12 +114,54 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Full text read. Companion paper Lemma 14 (lemmaS_distinct_class_sums)
-      adapts Erdős and Selfridge's Lemma 1 to arbitrary rough-deleted windows;
-      Proposition 12 (unique_composite_power_le_500) independently recovers the
-      prime-free composite-block subcases of Theorem 1 for b <= 500, and
-      Theorem 5 (theoremG_unconditional) with empty deletion set T = empty
-      independently covers the zero-deletion consecutive-integer subcases
-      m > k^q on the compared 10,658-pair box.
+      adapts Erdős and Selfridge's Lemma 1 to arbitrary rough-deleted windows,
+      and Lemma 2 (the form of Erdős 1955 Lemma 3 proved as
+      erdos_deletion_bound) is also adapted inside phase45BaseHyp_of_literature;
+      Theorem 1 is the erdos_selfridge_1975 field of AtomicLiteratureHyp and is
+      not proved in Lean. Proposition 12 (unique_composite_power_le_500)
+      independently recovers the prime-free composite-block subcases of Theorem
+      1 for b <= 500, and Theorem 5 (theoremG_unconditional) with empty deletion
+      set T = empty independently covers the zero-deletion consecutive-integer
+      subcases m > k^q on the compared 10,658-pair box.
+  - title: "On the product of consecutive integers III"
+    authors:
+      - "P. Erdős"
+    id: "https://doi.org/10.1016/S1385-7258(55)50012-6"
+    type: "paper"
+    location: "Indag. Math. (Proceedings) 58 (1955), 85-90"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (pp. 85-90). Lemma 3 (the deletion argument, in the form of
+      Erdős and Selfridge 1975, Lemma 2) is adapted and proved in Lean as
+      ConsecutiveComposites.erdos_deletion_bound, which the compared
+      phase45BaseHyp_of_literature uses for (H1) (small spans) and, through
+      lemmaW_mult, for (H3) and (H4). Theorem 2 (p. 88, stated without a printed
+      proof; constant not evaluated) excludes l-th powers after deleting fewer
+      than (1 - eps) k log log k / log k of k consecutive integers above k^l for
+      k > c(eps); theorem1_unique_composite_power_from_literature independently
+      covers its composite-block specialization (deleted terms = the primes of
+      the block), conditional on AtomicLiteratureHyp.
+  - title: "Perfect powers in products of integers from a block of consecutive integers"
+    authors:
+      - "T. N. Shorey"
+    id: "https://doi.org/10.4064/aa-49-1-71-79"
+    type: "paper"
+    location: "Acta Arith. 49 (1987), 71-79"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Full text read (pp. 71-79, from a scan). Corollary 1 (p. 72): for l >= 3,
+      m > k^l and at least theta*k of the integers m + 1, ..., m + k kept
+      (theta satisfying condition (4)), a product equal to b y^l with P(b) <= k
+      forces k below an effectively computable absolute constant (no numerical
+      value given). For composite blocks (b = 1, deleted terms = the primes of
+      the block, whose proportion tends to zero), the compared
+      phase45BaseHyp_of_literature independently proves explicit span bounds
+      ((H1) a > k^l; (H3) k <= 2184 for fourth powers; (H4) 9 <= k <= 318 and
+      q <= 109 for prime q >= 5), and
+      theorem1_unique_composite_power_from_literature excludes such blocks
+      entirely, both conditional on AtomicLiteratureHyp.
   - title: "Almost perfect powers in consecutive integers (II)"
     authors:
       - "N. Saradha"
@@ -328,8 +372,8 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Public IMPAN abstract read verbatim; full text paywalled and unavailable
-      (author UBC webpage links a different PDF; PR-0008 marked unavailable)
-      [to check]; no unread internal theorem number is claimed. The public
+      (author UBC webpage links a different PDF) [to check]; no unread internal
+      theorem number is claimed. The public
       IMPAN abstract states that Bennett finds all perfect l-th powers
       expressible as a product of k - 1 terms from a nontrivial coprime k-term
       arithmetic progression for 5 <= k <= 8 and prime l >= 3 (Pratt 2025,
@@ -392,7 +436,7 @@ sources:
       - "C. A. Trujillo"
     id: "https://revistas.unal.edu.co/index.php/recolma/article/view/31840"
     type: "paper"
-    location: "Revista Colombiana de Matemáticas 46 (2012), 27-37"
+    location: "Rev. Colomb. Mat. (Revista Colombiana de Matemáticas) 46 (2012), 27-37"
     relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
@@ -427,9 +471,22 @@ sources:
     note: >-
       Full text read (50 pp.). Section 3 quotes the explicit Brun-Titchmarsh
       bound pi(x + y) - pi(x) <= 2y / log y for x, y >= 2 from Montgomery and
-      Vaughan (Mathematika 20, 1973, 119-134; original 1973 paper unread
-      [to check]), which appears as an explicit field of AtomicLiteratureHyp,
+      Vaughan (1973), which appears as an explicit field of AtomicLiteratureHyp,
       not proved in Lean.
+  - title: "The large sieve"
+    authors:
+      - "H. L. Montgomery"
+      - "R. C. Vaughan"
+    id: "https://doi.org/10.1112/S0025579300004708"
+    type: "paper"
+    location: "Mathematika 20 (1973), 119-134"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Unread [to check]; explicit Brun-Titchmarsh bound pi(x + y) - pi(x) <=
+      2y / log y (x, y >= 2) quoted from Heath-Brown (2002, arXiv:math/0209360,
+      Section 3) and assumed as the montgomery_vaughan_1973 field of
+      AtomicLiteratureHyp, not proved in Lean.
   - title: "OEIS A036691: Compositorial numbers"
     authors:
       - "OEIS Foundation Inc."
@@ -516,7 +573,7 @@ fidelity:
     theorem1_interval_endpoints_from_literature (interval form combining
     Corollary 4 and Proposition 7), and phase45BaseHyp_of_literature
     (Proposition 7) take AtomicLiteratureHyp as an explicit hypothesis bundling
-    the 7 published analytic and Diophantine theorems cited in Section 4.4 and
+    the 7 published analytic and Diophantine theorems cited in Section 3.4 and
     not yet in Mathlib (Erdős and Selfridge 1975 Thm 1, Bennett 2004 Thm 1.2,
     Saradha and Shorey one-omitted theorem, Saradha and Shorey 2008 Cor 2,
     Dusart 2010 Prop 6.8 and Thm 6.9, and explicit Brun-Titchmarsh quoted from

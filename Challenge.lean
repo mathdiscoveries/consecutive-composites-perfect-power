@@ -164,7 +164,7 @@ structure Phase45BaseHyp : Prop where
   span4_no_fourth_power :
     ∀ a : ℕ, IsCompositeBlock a (a + 3) → ¬ IsPerfectPower 4 (compositeProd a (a + 3))
 
-/-- The 7 atomic published analytic and Diophantine number theory theorems cited in Section 4.4 of
+/-- The 7 atomic published analytic and Diophantine number theory theorems cited in Section 3.4 of
 the companion paper and not yet in Mathlib, with zero original proof glue and zero external compute
 certificates bundled inside. -/
 structure AtomicLiteratureHyp : Prop where
@@ -180,7 +180,7 @@ structure AtomicLiteratureHyp : Prop where
     ∀ l c x y : ℕ, 3 ≤ l → 1 ≤ c → c < l → 1 ≤ x → 1 ≤ y →
       (x ^ l + 1 = 2 ^ c * y ^ l ∨ 2 ^ c * y ^ l + 1 = x ^ l) →
       c = 1 ∧ x = 1 ∧ y = 1
-  /-- **Saradha–Shorey (2001, 2003b, 2008 p. 650)** (one omitted term, `k ≥ 4`):
+  /-- **Saradha–Shorey (2001, 2003, 2008 p. 650)** (one omitted term, `k ≥ 4`):
   the only perfect powers (`l ≥ 2`) equal to the product of `k - 1` out of `k ≥ 4` consecutive
   positive integers are `6!/5 = 144`, `10!/7 = 518400`, and `4!/3 = 8`. -/
   saradha_shorey_one_omitted :

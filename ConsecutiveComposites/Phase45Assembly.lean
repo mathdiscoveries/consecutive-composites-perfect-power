@@ -39,7 +39,7 @@ namespace ConsecutiveComposites
 /-! ## 1. Atomic External Literature Hypotheses (7 Published Theorems Not Yet in Mathlib) -/
 
 /-- The 7 atomic published theorems from the analytic/Diophantine number theory literature
-cited in Section 4.4 of the companion paper, with zero original proof glue bundled inside. -/
+cited in Section 3.4 of the companion paper, with zero original proof glue bundled inside. -/
 structure AtomicLiteratureHyp : Prop where
   /-- **Erdős–Selfridge (1975), Theorem 1**: no product of `k ≥ 2` consecutive positive integers
   is a perfect `l`-th power for any `l ≥ 2`. -/
@@ -53,7 +53,7 @@ structure AtomicLiteratureHyp : Prop where
     ∀ l c x y : ℕ, 3 ≤ l → 1 ≤ c → c < l → 1 ≤ x → 1 ≤ y →
       (x ^ l + 1 = 2 ^ c * y ^ l ∨ 2 ^ c * y ^ l + 1 = x ^ l) →
       c = 1 ∧ x = 1 ∧ y = 1
-  /-- **Saradha–Shorey (2001, 2003b, 2008 p. 650)** (one omitted term, `k ≥ 4`):
+  /-- **Saradha–Shorey (2001, 2003, 2008 p. 650)** (one omitted term, `k ≥ 4`):
   the only perfect powers (`l ≥ 2`) equal to the product of `k - 1` out of `k ≥ 4` consecutive
   positive integers are `6!/5 = 144`, `10!/7 = 518400`, and `4!/3 = 8`. -/
   saradha_shorey_one_omitted :
@@ -1004,7 +1004,7 @@ theorem h1_large_start_from_atomic (hLit : AtomicLiteratureHyp)
 
 /-! ## 4. Soundness of Phase-5 Cube (`exact.c`, `geom.c`, `count_bound.py`) & Size (`size_bound.py`) Certificates -/
 
-/-- Signed quadratic term `f(ρ)` from `geom.c` / companion paper Section 4.4:
+/-- Signed quadratic term `f(ρ)` from `geom.c` / companion paper Section 3.4:
 `f(ρ) = 1` for `ρ ≤ 1` and `2*ρ - ρ^2` for `ρ ≥ 2`. -/
 def geomF (ρ : ℕ) : ℤ :=
   if ρ ≤ 1 then 1 else 2 * (ρ : ℤ) - (ρ : ℤ) ^ 2
