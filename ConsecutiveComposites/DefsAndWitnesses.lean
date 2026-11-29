@@ -15,8 +15,8 @@ public import Mathlib.Tactic
 /-!
 # Consecutive Composites Multiplying to Perfect Powers: Definitions, Witnesses & `b ≤ 500` Theorem
 
-Formalizes the core objects for products of consecutive composite integers as perfect powers (and
-`check/check.md` Verdict #6):
+Formalizes the core objects for products of consecutive composite integers as perfect powers
+(companion paper Draft 2):
 - `IsComposite`, `compositesFinset`, `compositesIn`, `compositeProd`, `IsCompositeBlock`,
   and canonical interval trimming `interval_trim_to_compositeBlock`;
 - `IsPerfectPower` and the unconditional exponent reduction (`exists_four_or_odd_prime_dvd`,
@@ -396,7 +396,7 @@ theorem compositeProd_4_9 : compositeProd 4 9 = 1728 := by
   rw [← compositesIn_prod, compositesIn_4_9]
   decide
 
-/-- `1728 = 2^6 * 3^3` is NOT a perfect `l`-th power for ANY `l ≥ 4` (`check/check.md` Row 6). -/
+/-- `1728 = 2^6 * 3^3` is NOT a perfect `l`-th power for ANY `l ≥ 4`. -/
 theorem not_isPerfectPower_1728_ge_4 {l : ℕ} (hl : 4 ≤ l) :
     ¬ IsPerfectPower l 1728 := by
   apply not_isPerfectPower_of_prime_pow_not_dvd (p := 3) Nat.prime_three (by decide)

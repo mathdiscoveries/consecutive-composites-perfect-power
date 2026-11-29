@@ -2158,7 +2158,7 @@ theorem no_composite_even_power_span_3 {a l : ℕ}
     nlinarith
 
 /-- **100% Unconditional Span `k = 5` Exclusion (`no_rough_deleted_power_span_5`,
-`check/check.md` §1)**:
+companion paper finite-box proof)**:
 For EVERY `l ≥ 3`, EVERY `m > 5 ^ l`, and EVERY `< 5`-rough interior subset `T ⊆ [m + 1, m + 3]`,
 `¬ IsRoughDeletedPowerWindow l m 5 T` (proved directly from `nu l 2 = 3` and `nu l 1 = 2`!). -/
 theorem no_rough_deleted_power_span_5 {l m : ℕ} {T : Finset ℕ}

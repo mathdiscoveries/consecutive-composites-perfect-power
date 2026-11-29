@@ -22,12 +22,10 @@ composite integers in `[a, b]`, composite blocks (`a < b`, both endpoints compos
 `l`-th powers, interior-rough-deleted windows, prime-exponent classes `classMod`, signed
 combination balls `ballCount` / `beta` / `nu`, `B_h`-sets, the five upstream reductions
 `Phase45BaseHyp`, and the 7-theorem published literature interface `AtomicLiteratureHyp`, together
-with 15 compared statements covering all 7 of 7 main results and all 8 of 8 proved abstract claims
-of the companion paper (13 of 17 proved claims in the companion paper's trust boundary directly
+with 18 compared statements covering all 7 of 7 main results and all 8 of 8 proved abstract claims
+of the companion paper (all 16 proved claims in the companion paper Draft 2 trust boundary directly
 compared, plus the interval form of Theorem 1 combining Corollary 4 and Proposition 7 and the
-explicit 4-element sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9; 3 additional supporting
-lemmas — Lemmas 15, 16, and 17 — are proved inside `ConsecutiveComposites/`, and Proposition 20 on
-archived Draft-1 script outputs is superseded by the pure-kernel Lean proofs).
+explicit 4-element sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9).
 
 Scope, stated plainly:
 
@@ -48,8 +46,8 @@ Scope, stated plainly:
 * `theorem5_unique_composite_power_from_phase45` and `theorem5_interval_endpoints_from_phase45`
   retain the earlier conditional reduction interface parameterized by `Phase45BaseHyp` (which is
   now itself proved from `AtomicLiteratureHyp` via `phase45BaseHyp_of_literature`).
-* The remaining 10 compared statements carry no external hypothesis at all.
-* This file contains the 15 expected Palomar challenge statement `sorry` placeholders; the
+* The remaining 13 compared statements carry no external hypothesis at all.
+* This file contains the 18 expected Palomar challenge statement `sorry` placeholders; the
   proof-bearing files (`Solution.lean` and `ConsecutiveComposites/*.lean`) contain zero `sorry`.
 * The square case `l = 2` is not claimed (`witness_14_21_square` exhibits `5040 ^ 2`).
 -/
@@ -238,6 +236,33 @@ def diffSet {G : Type*} [AddCommGroup G] [DecidableEq G] (A : Finset G) : Finset
 def twoASubA {G : Type*} [AddCommGroup G] [DecidableEq G] (A : Finset G) : Finset G :=
   ((A ×ˢ A) ×ˢ A).image (fun p => p.1.1 + p.1.2 - p.2)
 
+/-- Prime-exponent class vector modulo `l` on a finite set of primes `A`. -/
+def classOn (l : ℕ) (A : Finset ℕ) (x : ℕ) : A → ZMod l :=
+  fun p => (x.factorization p.1 : ZMod l)
+
+/-- Fiber of elements of `M` having a given `O`-type `τ : O → ZMod l`. -/
+def typeFiber (l : ℕ) (M O : Finset ℕ) (τ : O → ZMod l) : Finset ℕ :=
+  M.filter (fun x => classOn l O x = τ)
+
+/-- Total number of collisions `R = ∑_τ max(|F_τ| - 1, 0)` across all `O`-types. -/
+def collisionCount (l : ℕ) [NeZero l] (M O : Finset ℕ) : ℕ :=
+  ∑ τ : O → ZMod l, ((typeFiber l M O τ).card - 1)
+
+/-- Closed form of the `L¹` ball cardinality: `∑_{i=0}^J 2^i * C(N, i) * C(J, i)`. -/
+def l1BallCount (J N : ℕ) : ℕ :=
+  ∑ i ∈ Finset.range (J + 1), 2 ^ i * N.choose i * J.choose i
+
+/-- Composite positive integers `≤ c` having no prime factor in `S`. -/
+def roughCompositesUpTo (S : Finset ℕ) (c : ℕ) : Finset ℕ :=
+  (Finset.Icc 4 c).filter (fun n => ¬ Nat.Prime n ∧ ∀ p ∈ S, ¬ p ∣ n)
+
+/-- Exact cube upper bound `γ_3(p, k)` from Lemma 17:
+`⌊(k - 1)/p⌋ + 1`, reduced by `1` when `p^2 ≥ k` and `3 ∣ ⌊(k - 1)/p⌋`. -/
+def gamma3 (p k : ℕ) : ℕ :=
+  let q := (k - 1) / p
+  if k ≤ p * p ∧ 3 ∣ q then q else q + 1
+
+
 /-- Companion paper Proposition 7 (zero-compute-cert discharge of `(H1)`–`(H5)`): derives all five
 fields of `Phase45BaseHyp` inside Lean 4's pure kernel solely from `AtomicLiteratureHyp`, with
 zero external compute certificates and zero unformalized original proof glue. -/
@@ -379,6 +404,83 @@ theorem bajnok_thm_C8_refuted :
       IsBhSet 3 A ∧
       13 < (twoASubA A).card + (diffSet A).card ∧
       2 * 13 - 2 < A.card ^ 3 := by
+  sorry
+
+
+/-- Companion paper Lemma 15 (`lemmaK_complete`, collision bounds parts (a), (b), and (c)):
+for `l ≥ 3, k ≥ 2, m > k ^ l`, a rough window subset `M ⊆ [m, m + k - 1]`, and any finite set `S`,
+bounds fiber collisions by `(l ^ |S| - 1) / (2 * J)`, by `2 * N` via `l1BallCount`, and gives the
+cube-specific pairing bound for `l = 3`. -/
+theorem lemmaK_complete {l k m : ℕ} [NeZero l] {M S : Finset ℕ}
+    (hl : 3 ≤ l) (hk : 2 ≤ k) (hm : k ^ l < m)
+    (hM : ∀ x ∈ M, m ≤ x ∧ x ≤ m + k - 1)
+    (hrough : ∀ x ∈ M, ∀ p, Nat.Prime p → k ≤ p → l ∣ x.factorization p) :
+    let O := primesBelowFinset k \ S
+    let J := (l - 1) / 2
+    (J * (∑ τ : O → ZMod l, (typeFiber l M O τ).card * ((typeFiber l M O τ).card - 1)) ≤
+      l ^ S.card - 1) ∧
+    (collisionCount l M O ≤ (l ^ S.card - 1) / (2 * J)) ∧
+    (∃ N : ℕ, l1BallCount J N ≤ l ^ S.card ∧
+      (∀ n : ℕ, l1BallCount J n ≤ l ^ S.card → n ≤ N) ∧
+      collisionCount l M O ≤ 2 * N) ∧
+    (l = 3 →
+      let n0 := (typeFiber 3 M O 0).card
+      n0 * (n0 + 1) +
+        (∑ τ ∈ (Finset.univ : Finset (O → ZMod 3)).erase 0,
+          (typeFiber 3 M O τ).card * (typeFiber 3 M O (-τ)).card) ≤
+        2 * 3 ^ S.card) := by
+  sorry
+
+/-- Companion paper Lemma 16 (`lemmaW_complete`, size-weighted inequality eq. `(W0)` and parts (a), (b)):
+single-declaration conjunction of eq. `(W0)` (exact cardinality `t = |M| - |O| - R`, divisibility,
+and logarithmic inequality), part `(a)`, and analytic tail part `(b)`. -/
+theorem lemmaW_complete {l k m R : ℕ} [NeZero l] {M S : Finset ℕ}
+    (hl : 3 ≤ l) (hk : 2 ≤ k) (hm : k ^ l < m)
+    (hS_sub : S ⊆ primesBelowFinset k)
+    (hM : ∀ x ∈ M, m ≤ x ∧ x ≤ m + k - 1)
+    (hR : collisionCount l M (primesBelowFinset k \ S) ≤ R) :
+    let O := primesBelowFinset k \ S
+    let t := M.card - O.card - R
+    (∃ U : Finset ℕ,
+      U.card = t ∧
+      (∀ u ∈ U, 0 < u) ∧
+      (∀ u ∈ U, ∀ q, Nat.Prime q → q ∉ O → ¬ (q ∣ u)) ∧
+      ((∏ u ∈ U, u) ∣ ∏ p ∈ O, p ^ ((k - 1).factorial.factorization p)) ∧
+      (∑ u ∈ U, Real.log (u : ℝ) ≤
+        ∑ p ∈ O, (((k - 1).factorial.factorization p : ℕ) : ℝ) * Real.log (p : ℝ))) ∧
+    (∀ g_beta : ℕ, k ≤ g_beta →
+      1 + O.card + (roughCompositesUpTo S g_beta).card ≤ t →
+      (∑ p ∈ O, Real.log (p : ℝ)) + (∑ g ∈ roughCompositesUpTo S g_beta, Real.log (g : ℝ)) ≤
+        ∑ p ∈ O, (((k - 1).factorial.factorization p : ℕ) : ℝ) * Real.log (p : ℝ)) ∧
+    (1 ≤ S.card →
+      (k - M.card) + O.card + R + 2 ^ (S.card - 1) ≤ k - 1 →
+      let δ : ℝ := ∏ p ∈ S, (1 - (1 : ℝ) / (p : ℝ))
+      let η : ℝ := Real.log (1 / δ)
+      let lam : ℝ := ∑ p ∈ S, Real.log p / ((p : ℝ) - 1)
+      let θ : ℝ := ∑ p ∈ S, Real.log p
+      let s : ℕ := (k - M.card) + O.card + R + 2 ^ (S.card - 1)
+      (k : ℝ) * (η + lam) ≤
+        (s : ℝ) * (Real.log k + η) + ((S.card : ℝ) - 1 / 2) * Real.log k + 1 + lam + θ) := by
+  sorry
+
+/-- Companion paper Lemma 17 (`lemmaC_complete`, cube count inequality eqs. `(C2)`, `(C1)`, and `2D ≥ V(k)`):
+single-declaration conjunction of all three inequalities of Lemma 17 for `l = 3, k ≥ 4, a > k ^ 3`. -/
+theorem lemmaC_complete {a k : ℕ} {T S : Finset ℕ}
+    (hk : 4 ≤ k) (ha : k ^ 3 < a)
+    (hw : IsRoughDeletedPowerWindow 3 a k T) :
+    let M := Finset.Icc a (a + k - 1) \ T
+    let O := primesBelowFinset k \ S
+    let n0 : ℤ := (typeFiber 3 M O 0).card
+    let n1 : ℤ := (M.filter (fun x => (O.filter (fun p => (x.factorization p : ZMod 3) ≠ 0)).card = 1)).card
+    let Opos := O.filter (fun p => (M.filter (fun x => (x.factorization p : ZMod 3) ≠ 0)).Nonempty)
+    let H : ℤ := ∑ p ∈ O, ((M.filter (fun x => (x.factorization p : ZMod 3) ≠ 0)).card : ℤ)
+    let B : ℤ := ((3 ^ (S.card + 1) - 1) / 2 : ℕ)
+    (n1 ≤ (Opos.card : ℤ) + B - n0 ^ 2) ∧
+    (2 * (M.card : ℤ) ≤ H + (Opos.card : ℤ) + B + 2 * n0 - n0 ^ 2) ∧
+    (∀ S' : Finset ℕ,
+      let O' := primesBelowFinset k \ S'
+      (2 * (k : ℤ) - (∑ p ∈ O', (gamma3 p k : ℤ)) - (O'.card : ℤ) -
+        (((3 ^ (S'.card + 1) + 1) / 2 : ℕ) : ℤ)) ≤ 2 * (T.card : ℤ)) := by
   sorry
 
 end ConsecutiveCompositesChallenge

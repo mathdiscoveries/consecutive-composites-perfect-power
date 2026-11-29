@@ -4,58 +4,22 @@ version: "v0.4"
 project:
   name: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Zero-Compute-Certificate Pure-Kernel Formalization"
   description: >-
-    Pure-kernel Lean 4 + Mathlib formalization (zero sorry in Solution.lean and
-    the ConsecutiveComposites/ proof library; Challenge.lean holds the 15
-    expected Palomar statement placeholders; zero native_decide; standard axioms
-    propext, Quot.sound, Classical.choice only; 381 audited public theorems and
-    lemmas in ConsecutiveComposites, 15 compared statements in comparator.json)
-    for the companion paper classifying blocks of two or more consecutive
-    composite integers whose product is a perfect l-th power with l >= 3
-    (uniquely 4 * 6 * 8 * 9 = 1728 = 12^3). Main results covered in this
-    package's comparison: all 7 of 7 main results of the companion paper (4
-    completely hypothesis-free, 1 conditional on Phase45BaseHyp, and 2 — Theorem
-    1 and Proposition 7 — conditional solely on AtomicLiteratureHyp, 7 published
-    theorems not yet in Mathlib; 8 of 8 proved abstract claims; 13 of 17 proved
-    claims in the companion paper's trust boundary directly compared in
-    comparator.json, plus the interval form of Theorem 1 combining Corollary 4
-    and Proposition 7 and the sharpness witness for Theorem 9, giving 15
-    compared statements total; 3 additional supporting lemmas—Lemmas 15, 16, and
-    17—are proved inside the library, while Proposition 20 on archived Draft-1
-    script outputs is superseded by the pure-kernel Lean proofs), with zero
-    external compute certificates and zero unformalized original proof glue.
-    This package extends the companion paper's initial 5-of-7 / 193-theorem Lean
-    formalization to all 7 main results. All five Phase-5 computations
-    (exact.c on 6 <= k <= 23, geom.c on 24 <= k <= 54, count_bound.py on
-    55 <= k <= 99999, size_bound.py l = 4 on 2185 <= k <= 99999, and
-    size_bound.py odd l >= 5 on 319 <= k <= 99999) and all five upstream
-    reductions (H1)-(H5) of Phase45BaseHyp (Definition 2; Proposition 7,
-    phase45BaseHyp_of_literature) are proved inside Lean 4's pure kernel solely
-    from AtomicLiteratureHyp, an explicit 7-field structure bundling the seven
-    published analytic and Diophantine theorems not yet in Mathlib (Erdős and
-    Selfridge 1975 Thm 1, Bennett 2004 Thm 1.2, Saradha and Shorey one-omitted
-    theorem, Saradha and Shorey 2008 Cor 2, Dusart 2010 Prop 6.8 and Thm 6.9,
-    and explicit Brun-Titchmarsh quoted from Heath-Brown 2002 Sec. 3 /
-    Montgomery and Vaughan 1973, original 1973 paper unread [to check]).
-    Consequently Theorem 1 (theorem1_unique_composite_power_from_literature) and
-    its interval form (theorem1_interval_endpoints_from_literature, combining
-    Corollary 4 and Proposition 7) depend solely on AtomicLiteratureHyp with
-    zero external compute certificates. The earlier
-    conditional reduction interface over Phase45BaseHyp (Theorem 3,
-    theorem5_unique_composite_power_from_phase45, and Corollary 4,
-    theorem5_interval_endpoints_from_phase45) is retained alongside ten
-    completely hypothesis-free compared statements covering the 10,658-pair
-    finite box (Theorem 5, theoremG_unconditional, and Corollary 6,
-    theorem4_unconditional), signed-combination packing (Theorem 8,
-    lemmaP_packing_bound) and distinct class sums (Lemma 14,
-    lemmaS_distinct_class_sums), the sharp B_3-set bound |A| <= 4 and witness
-    {0, e_0, e_1, e_2} in (Z/4Z)^3 (Theorem 9), the counterexample A = {0, 1, 4}
-    in Z/13Z to Theorem C.8 as printed in Bajnok (2017, arXiv:1705.07444v2;
-    cited sections Chapter C pp. 149-172, Chapter G p. 337, and proofs
-    pp. 385-396 read in full; unrelated chapters and 2018 CRC Press print
-    edition unchecked) (Proposition 10, bajnok_thm_C8_refuted), small range
-    b <= 500 (Proposition 12), and witnesses [4, 9] and [14, 21] (Lemmas 11 and
-    13). The square case l = 2 and arbitrary-span rough-deleted windows remain
-    open.
+    The product of two or more consecutive composite integers is a perfect
+    l-th power with l >= 3 uniquely for 4 * 6 * 8 * 9 = 12^3. This pure-kernel
+    Lean 4 + Mathlib formalization verifies all 7 of 7 main results and all
+    8 of 8 proved abstract claims across 18 compared statements with zero
+    external compute certificates and standard axioms only. Theorem 1 and
+    Proposition 7 depend explicitly on AtomicLiteratureHyp, bundling seven
+    published analytic and Diophantine theorems not yet in Mathlib
+    (Erdős–Selfridge 1975, Bennett 2004, Saradha–Shorey 2001/2003/2008, Dusart
+    2010, explicit Brun–Titchmarsh); all other compared statements—including
+    the 10,658-pair finite box, signed-combination packing, the sharp B_3
+    bound in (Z/4Z)^3, the Bajnok (2017) Theorem C.8 counterexample in Z/13Z,
+    and Lemmas 15–17—are hypothesis-free. The square case l = 2 remains open.
+    AI research agents built and directed by Tyler B. Hughes generated and
+    checked this work. No human mathematician has yet refereed the proof. The
+    companion paper and verification archive are available at
+    https://mathdiscoveries.org/results/consecutive-composites-perfect-power.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -83,17 +47,14 @@ sources:
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      The companion paper. This package extends the companion paper's initial
-      5-of-7 / 193-theorem Lean formalization to all 7 of 7 main results
-      (Theorem 1, Theorem 3, Theorem 5, Proposition 7, Theorem 8, Theorem 9,
-      Proposition 10) and 8 of 8 proved abstract claims in this package's
-      comparison (13 of 17 proved claims in Draft 1's trust boundary directly
-      compared in comparator.json, plus the interval form combining Corollary 4
-      and Proposition 7 and the Theorem 9 sharpness witness, giving 15 compared
-      statements; 3 additional supporting lemmas—Lemmas 15, 16, and 17—are
-      proved inside ConsecutiveComposites/CollisionAndCountLemmas.lean, while
-      Proposition 20 on archived Draft-1 script outputs is superseded by the
-      pure-kernel Lean proofs; 381 audited public theorems and lemmas in
+      The companion paper (Draft 2). It states and proves in writing every
+      compared statement of this package, and this formalization verifies all
+      7 of 7 main results (Theorem 1, Theorem 3, Theorem 5, Proposition 7,
+      Theorem 8, Theorem 9, Proposition 10) and 8 of 8 proved abstract claims
+      (all 16 proved claims in Draft 2's trust boundary directly compared in
+      comparator.json, plus the interval form combining Corollary 4 and
+      Proposition 7 and the Theorem 9 sharpness witness, giving 18 compared
+      statements and 385 audited public theorems and lemmas in
       ConsecutiveComposites). Theorem 1
       (theorem1_unique_composite_power_from_literature), its interval form
       (theorem1_interval_endpoints_from_literature), and Proposition 7
@@ -505,10 +466,10 @@ status:
     computations in the companion paper (7 of 7 main results and 8 of 8 proved
     abstract claims directly compared in comparator.json; 13 of 17 proved claims
     in Draft 1's trust boundary directly compared plus the interval form of
-    Theorem 1 and the Theorem 9 sharpness witness = 15 compared statements;
+    Theorem 1 and the Theorem 9 sharpness witness = 18 compared statements;
     Lemmas 15-17 additionally proved inside the library for 16 of 17 proved
     claims, while Proposition 20 on archived Draft-1 script outputs is
-    superseded; 381 audited public theorems and lemmas in ConsecutiveComposites;
+    superseded; 385 audited public theorems and lemmas in ConsecutiveComposites;
     zero sorry in Solution.lean and ConsecutiveComposites/, with the 15 expected
     statement placeholders in Challenge.lean; zero native_decide; standard
     axioms only; zero external compute certificates). Without any external
@@ -555,20 +516,18 @@ automation:
 
 fidelity:
   divergences: >-
-    This package compares 15 statements in comparator.json covering all 7 of 7
-    main results and 8 of 8 proved abstract claims of the companion paper (13 of
-    17 proved claims in Draft 1's trust boundary directly compared, plus the
-    interval form of Theorem 1 combining Corollary 4 and Proposition 7 and the
-    explicit 4-element sharpness witness b3Set_zmod4_cube_witness_four for
-    Theorem 9; extending the companion paper's initial 5-of-7 / 193-theorem
-    Lean release). Supporting Lemmas 15, 16, and 17 (lem_K, lem_W, lem_C) are
-    proved inside ConsecutiveComposites/CollisionAndCountLemmas.lean (16 of 17
-    proved claims in the library) rather than listed separately in
-    comparator.json; Proposition 20 (recording stdout matches of Draft 1's 10
-    external C/Python scripts) is superseded rather than formalized as a
-    statement about external binaries because every mathematical computation
-    needed for Proposition 7 and Theorem 1 is now proved inside Lean 4's pure
-    kernel. One explicit external-literature boundary remains:
+    This package compares 18 statements in comparator.json covering all 7 of 7
+    main results, all 8 of 8 proved abstract claims, and all 16 of 16 proved
+    claims in Draft 2's trust boundary (including Lemmas 15, 16, and 17 via
+    lemmaK_complete, lemmaW_complete, and lemmaC_complete in
+    PaperLemmasComplete.lean, plus the interval form of Theorem 1 combining
+    Corollary 4 and Proposition 7 and the explicit 4-element sharpness witness
+    b3Set_zmod4_cube_witness_four for Theorem 9; extending Draft 1's 5-of-7 /
+    193-theorem Lean release). Draft 1's Proposition 20 (recording stdout
+    matches of 10 external C/Python scripts) is superseded and removed from
+    Draft 2's trust boundary because every mathematical computation needed for
+    Proposition 7 and Theorem 1 is now proved inside Lean 4's pure kernel. One
+    explicit external-literature boundary remains:
     theorem1_unique_composite_power_from_literature (Theorem 1),
     theorem1_interval_endpoints_from_literature (interval form combining
     Corollary 4 and Proposition 7), and phase45BaseHyp_of_literature
@@ -595,10 +554,10 @@ review:
     - "AI review agents directed by Tyler B. Hughes"
   notes: >-
     Audited by AI review agents for statement fidelity and verified locally via
-    lake build, ConsecutiveComposites/Verify.lean (381 audited public theorems
+    lake build, ConsecutiveComposites/Verify.lean (385 audited public theorems
     and lemmas, zero sorry in Solution.lean and ConsecutiveComposites/, zero
     native_decide, standard axioms propext, Quot.sound, Classical.choice only),
-    and local Comparator checks on all 15 compared statements. Palomar's
+    and local Comparator checks on all 18 compared statements. Palomar's
     mechanical verification workflow (.github/workflows/palomar-preflight.yml)
     is configured for public verification. No human mathematician has yet
     refereed the proof.
@@ -681,3 +640,18 @@ alignment:
       module: "Challenge"
       status: proved
       note: "No external hypothesis; witnessed by A = {0, 1, 4}; in arXiv:1705.07444v2, cited sections Chapter C (pp. 149-172), Chapter G p. 337 (exhibiting the equivalent set {1, 3, 9} under u -> 2u + 1), and proofs of Theorem B.8 and Propositions C.36, C.50, C.51 (pp. 385-396) were read in full; unrelated chapters and the 2018 CRC Press print edition have not been checked."
+    - source: "Companion paper Lemma 15 (collision bounds parts (a), (b), and (c)): bounds fiber collisions by (l^|S| - 1) / (2J), by 2N via l1BallCount, and gives the cube pairing bound at l = 3"
+      lean: "ConsecutiveCompositesChallenge.lemmaK_complete"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; single-declaration conjunction in PaperLemmasComplete.lean combining lemmaK_a, lemmaK_a_collisions, lemmaK_b, and lemmaK_c."
+    - source: "Companion paper Lemma 16 (size-weighted inequality eq. (W0) and parts (a) and (b)): establishes the logarithmic size bound, rough-composite cutoff inequality, and analytic tail inequality"
+      lean: "ConsecutiveCompositesChallenge.lemmaW_complete"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; single-declaration conjunction in PaperLemmasComplete.lean combining lemmaW_mult, lemmaW_a, and lemmaW_b_analytic."
+    - source: "Companion paper Lemma 17 (cube count inequality eqs. (C2), (C1), and 2D >= V(k)): bounds the single-prime fibers, window size, and deleted-prime count for l = 3, k >= 4, a > k^3"
+      lean: "ConsecutiveCompositesChallenge.lemmaC_complete"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; single-declaration conjunction in PaperLemmasComplete.lean combining lemmaC_cube_count and lemmaC_cube_V."

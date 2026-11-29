@@ -2031,7 +2031,7 @@ private theorem nat_dvd_natAbs_of_intCast_dvd {l : ℕ} {z : ℤ} (h : (l : ℤ)
   rw [Int.natAbs_mul, Int.natAbs_natCast]
   exact dvd_mul_right l k.natAbs
 
-/-- For every `l ≥ 2`, `nu l 0 = 1` (`check/check.md` §1). -/
+/-- For every `l ≥ 2`, `nu l 0 = 1`. -/
 theorem nu_zero {l : ℕ} (hl : 2 ≤ l) : nu l 0 = 1 := by
   have hle1 : 1 ≤ nu l 0 := by
     rw [le_nu_iff hl]
@@ -2059,7 +2059,7 @@ theorem nu_zero {l : ℕ} (hl : 2 ≤ l) : nu l 0 = 1 := by
     omega
   omega
 
-/-- For every `l ≥ 3`, `nu l 1 = 2` (`check/check.md` §1). -/
+/-- For every `l ≥ 3`, `nu l 1 = 2`. -/
 theorem nu_one {l : ℕ} (hl : 3 ≤ l) : nu l 1 = 2 := by
   have : NeZero l := ⟨by omega⟩
   have hle2 : 2 ≤ nu l 1 := by
@@ -2275,7 +2275,7 @@ private theorem sq_lt_ballCount_four_zero {l : ℕ} (hl13 : 13 ≤ l) :
   have hlsq : l ^ 2 ≤ (2 * m + 2) ^ 2 := Nat.pow_le_pow_left hl_le 2
   omega
 
-/-- For every `l ≥ 3`, `nu l 2 = 3` (`check/check.md` §1, used unconditionally for span `k = 5`). -/
+/-- For every `l ≥ 3`, `nu l 2 = 3` (used unconditionally for span `k = 5`). -/
 theorem nu_two {l : ℕ} (hl : 3 ≤ l) : nu l 2 = 3 := by
   by_cases hl12 : l ≤ 12
   · interval_cases l <;> exact eq_nu_of_checkNuEq (by decide) (by decide) (by decide)

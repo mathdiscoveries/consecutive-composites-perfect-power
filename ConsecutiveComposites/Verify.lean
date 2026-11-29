@@ -7,14 +7,16 @@ Authors: Tyler B. Hughes
 -/
 
 public import ConsecutiveComposites
+public import ConsecutiveComposites.Phase5CubeExactAndZeroCert
+public import ConsecutiveComposites.PaperLemmasComplete
 
 /-!
 # Complete Axiom Verification Audit for `ConsecutiveComposites`
 
-Prints `#print axioms` for 100% of all 381 public `theorem` and `lemma`
+Prints `#print axioms` for 100% of all 385 public `theorem` and `lemma`
 declarations across `DefsAndWitnesses.lean`, `LemmaP.lean`, `SpanExclusionsAndMain.lean`,
-`BhSharpnessAndBajnok.lean`, `Track6ACertDischarge.lean`, and all 22 Max-Lean v3 modules
-(companion paper).
+`BhSharpnessAndBajnok.lean`, `Track6ACertDischarge.lean`, all 22 Max-Lean v3 modules,
+and `PaperLemmasComplete.lean` (companion paper Draft 2).
 
 A clean audit must show ONLY Lean's standard logical axioms (`propext`, `Classical.choice`,
 `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
@@ -454,3 +456,9 @@ A clean audit must show ONLY Lean's standard logical axioms (`propext`, `Classic
 #print axioms ConsecutiveComposites.phase45BaseHyp_of_literature
 #print axioms ConsecutiveComposites.theorem1_unique_composite_power_from_literature
 #print axioms ConsecutiveComposites.theorem1_interval_endpoints_from_literature
+
+-- PaperLemmasComplete.lean (4 declarations)
+#print axioms ConsecutiveComposites.lemmaK_complete
+#print axioms ConsecutiveComposites.lemmaW_a
+#print axioms ConsecutiveComposites.lemmaW_complete
+#print axioms ConsecutiveComposites.lemmaC_complete

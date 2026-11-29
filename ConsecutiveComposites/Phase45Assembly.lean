@@ -1774,10 +1774,12 @@ theorem sizeBound_excludes_sound {a b l k : ℕ} (hl : 3 ≤ l) (hblk : IsCompos
   have hU_card' : (k - T.card) - ((primesBelowFinset k \ S).card + R_ub) ≤ U.card := by omega
   exact hexcl T.card hD_30030 hD_sieve U hU_card' hU_pos hU_cop hU_dvd
 
-/-! ## 5. Irreducible Phase-5 Compute-Scale Certificates (ONLY 5 Finite Certificates!) -/
+/-! ## 5. Superseded Phase-5 Certificate Interface (All 5 Fields Discharged in `Phase5CubeExactAndZeroCert.lean`) -/
 
-/-- The ONLY 5 genuinely compute-scale finite certificates remaining outside Lean's kernel
-(all from Phase 5; ZERO Phase 4 `(H1)` certs, ZERO `(H4)` exponent certs, ZERO `tail.py` certs!). -/
+/-- **Deprecated / superseded interface** (retained only for archival compatibility with intermediate
+staging): all five fields are proved inside Lean 4's pure kernel in `Phase5CubeExactAndZeroCert.lean`
+(`irreducibleComputeCertHyp_proved`), so no paper claim binds to `IrreducibleComputeCertHyp`.
+Use `phase45BaseHyp_of_literature` and `theorem1_unique_composite_power_from_literature` instead. -/
 structure IrreducibleComputeCertHyp : Prop where
   /-- `exact.c`: no cube rough-deleted power window is locally feasible for `6 ≤ k ≤ 23`. -/
   cubeExact_infeasible_6_to_23 :
@@ -1816,7 +1818,8 @@ private theorem dusart_tail_of_lit (hLit : AtomicLiteratureHyp) :
   have hmul := mul_le_mul_of_nonneg_left hfrac (by positivity : 0 ≤ (k : ℝ) / Real.log k)
   linarith
 
-/-- **Complete Hypothesis `(H2)` (Cubes) from Atomic Inputs (`h2_cubes_from_atomic`)**. -/
+/-- **Deprecated / superseded** intermediate assembly (`h2_cubes_from_atomic`): superseded by
+`h2_cubes_from_literature` in `Phase5CubeExactAndZeroCert.lean`, which eliminates `IrreducibleComputeCertHyp`. -/
 theorem h2_cubes_from_atomic (hLit : AtomicLiteratureHyp) (hCert : IrreducibleComputeCertHyp)
     {a b : ℕ} (hblk : IsCompositeBlock a b) (hpow : IsPerfectPower 3 (compositeProd a b)) :
     a = 4 ∧ b = 9 := by
@@ -1839,7 +1842,8 @@ theorem h2_cubes_from_atomic (hLit : AtomicLiteratureHyp) (hCert : IrreducibleCo
       · exact tail_exclusion_ge_100000 hLit.montgomery_vaughan_1973 (dusart_tail_of_lit hLit)
           (by decide) hblk rfl (by omega) ha_gt hpow
 
-/-- **Complete Hypothesis `(H3)` (Fourth Powers, `k ≤ 2184`) from Atomic Inputs (`h3_fourth_powers_from_atomic`)**. -/
+/-- **Deprecated / superseded** intermediate assembly (`h3_fourth_powers_from_atomic`): superseded by
+`h3_fourth_powers_from_literature` in `Phase5CubeExactAndZeroCert.lean`, which eliminates `IrreducibleComputeCertHyp`. -/
 theorem h3_fourth_powers_from_atomic (hLit : AtomicLiteratureHyp) (hCert : IrreducibleComputeCertHyp)
     {a b : ℕ} (hblk : IsCompositeBlock a b) (hpow : IsPerfectPower 4 (compositeProd a b)) :
     b - a + 1 ≤ 2184 := by
@@ -1854,7 +1858,8 @@ theorem h3_fourth_powers_from_atomic (hLit : AtomicLiteratureHyp) (hCert : Irred
   · exact tail_exclusion_ge_100000 hLit.montgomery_vaughan_1973 (dusart_tail_of_lit hLit)
       (by decide) hblk rfl (by omega) ha_gt hpow
 
-/-- **Complete Hypothesis `(H4)` (Prime Exponents `q ≥ 5`: `9 ≤ k ≤ 318 ∧ q ≤ 109`) from Atomic Inputs**. -/
+/-- **Deprecated / superseded** intermediate assembly (`h4_primes_from_atomic`): superseded by
+`h4_primes_from_literature` in `Phase5CubeExactAndZeroCert.lean`, which eliminates `IrreducibleComputeCertHyp`. -/
 theorem h4_primes_from_atomic (hLit : AtomicLiteratureHyp) (hCert : IrreducibleComputeCertHyp)
     {a b q : ℕ} (hq : Nat.Prime q) (hq5 : 5 ≤ q) (hblk : IsCompositeBlock a b)
     (hpow : IsPerfectPower q (compositeProd a b)) :
@@ -1941,9 +1946,9 @@ theorem h4_primes_from_atomic (hLit : AtomicLiteratureHyp) (hCert : IrreducibleC
   have hq109 : q ≤ 109 := h4_exponent_le_109_of_span_7_to_318 hblk rfl (by omega) hk318 (by omega) ha_gt hpow
   exact ⟨hk9, hk318, hq109⟩
 
-/-- **Complete Dismantling of `Phase45BaseHyp` (`phase45BaseHyp_of_atomic`)**:
-Derives ALL FIVE fields of `Phase45BaseHyp` inside Lean 4's pure kernel from ONLY
-`AtomicLiteratureHyp` (7 published theorems) + `IrreducibleComputeCertHyp` (5 Phase-5 certs). -/
+/-- **Deprecated / superseded** intermediate assembly (`phase45BaseHyp_of_atomic`): superseded by
+`phase45BaseHyp_of_literature` in `Phase5CubeExactAndZeroCert.lean`, which derives all five fields
+of `Phase45BaseHyp` solely from `AtomicLiteratureHyp` with zero compute certificates. -/
 theorem phase45BaseHyp_of_atomic (hLit : AtomicLiteratureHyp) (hCert : IrreducibleComputeCertHyp) :
     Phase45BaseHyp where
   phase4_lower_bound_R := fun _ _ _ hl hblk hne hpow =>
@@ -1957,11 +1962,9 @@ theorem phase45BaseHyp_of_atomic (hLit : AtomicLiteratureHyp) (hCert : Irreducib
   span4_no_fourth_power := fun a hblk =>
     h5_span4_no_fourth_power hLit a hblk
 
-/-- **Max-Lean v3 Headline Theorem (`theorem1_unique_composite_power_from_atomic`)**:
-For EVERY `l ≥ 3` and EVERY composite block `(a, b)`, `compositeProd a b` is a perfect `l`-th power
-if and only if `a = 4 ∧ b = 9 ∧ l = 3` — depending ONLY on the 7 atomic published theorems
-(`AtomicLiteratureHyp`) and 5 irreducible Phase-5 compute certificates (`IrreducibleComputeCertHyp`),
-with **ZERO unformalized original proof glue**! -/
+/-- **Deprecated / superseded** intermediate headline theorem (`theorem1_unique_composite_power_from_atomic`):
+superseded by `theorem1_unique_composite_power_from_literature` in `Phase5CubeExactAndZeroCert.lean`,
+which depends solely on `AtomicLiteratureHyp` with zero compute certificates. -/
 theorem theorem1_unique_composite_power_from_atomic
     (hLit : AtomicLiteratureHyp) (hCert : IrreducibleComputeCertHyp)
     {a b l : ℕ} (hl : 3 ≤ l) (hblk : IsCompositeBlock a b) :

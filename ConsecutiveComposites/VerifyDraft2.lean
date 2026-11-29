@@ -1,0 +1,464 @@
+module
+
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+
+public import ConsecutiveComposites
+public import ConsecutiveComposites.Phase5CubeExactAndZeroCert
+public import ConsecutiveComposites.PaperLemmasComplete
+
+/-!
+# Complete Axiom Verification Audit for `ConsecutiveComposites`
+
+Prints `#print axioms` for 100% of all 385 public `theorem` and `lemma`
+declarations across `DefsAndWitnesses.lean`, `LemmaP.lean`, `SpanExclusionsAndMain.lean`,
+`BhSharpnessAndBajnok.lean`, `Track6ACertDischarge.lean`, all 22 Max-Lean v3 modules,
+and `PaperLemmasComplete.lean` (companion paper Draft 2).
+
+A clean audit must show ONLY Lean's standard logical axioms (`propext`, `Classical.choice`,
+`Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+-/
+
+-- DefsAndWitnesses.lean (61 declarations)
+#print axioms ConsecutiveComposites.isComposite_iff_two_le_not_prime
+#print axioms ConsecutiveComposites.IsComposite.four_le
+#print axioms ConsecutiveComposites.IsComposite.pos
+#print axioms ConsecutiveComposites.IsComposite.ne_zero
+#print axioms ConsecutiveComposites.not_isComposite_of_prime
+#print axioms ConsecutiveComposites.isComposite_of_dvd
+#print axioms ConsecutiveComposites.isComposite_iff_exists_dvd
+#print axioms ConsecutiveComposites.mem_compositesFinset
+#print axioms ConsecutiveComposites.compositesIn_pairwise_lt
+#print axioms ConsecutiveComposites.compositesIn_nodup
+#print axioms ConsecutiveComposites.mem_compositesIn
+#print axioms ConsecutiveComposites.compositesIn_toFinset
+#print axioms ConsecutiveComposites.compositesIn_length
+#print axioms ConsecutiveComposites.compositesIn_prod
+#print axioms ConsecutiveComposites.compositeProd_pos
+#print axioms ConsecutiveComposites.compositeProd_ne_zero
+#print axioms ConsecutiveComposites.IsCompositeBlock.mem_left
+#print axioms ConsecutiveComposites.IsCompositeBlock.mem_right
+#print axioms ConsecutiveComposites.IsCompositeBlock.card_ge_two
+#print axioms ConsecutiveComposites.IsCompositeBlock.length_ge_two
+#print axioms ConsecutiveComposites.IsCompositeBlock.prod_gt_one
+#print axioms ConsecutiveComposites.interval_trim_to_compositeBlock
+#print axioms ConsecutiveComposites.isPerfectPower_iff_eq_pow
+#print axioms ConsecutiveComposites.IsPerfectPower.of_dvd
+#print axioms ConsecutiveComposites.dvd_factorization_of_isPerfectPower
+#print axioms ConsecutiveComposites.not_isPerfectPower_of_prime_pow_not_dvd
+#print axioms ConsecutiveComposites.exists_four_or_odd_prime_dvd
+#print axioms ConsecutiveComposites.exists_three_or_four_or_prime_ge_five_dvd
+#print axioms ConsecutiveComposites.power_exponent_reduction
+#print axioms ConsecutiveComposites.compositesIn_4_9
+#print axioms ConsecutiveComposites.compositeProd_4_9
+#print axioms ConsecutiveComposites.not_isPerfectPower_1728_ge_4
+#print axioms ConsecutiveComposites.not_exists_pow_eq_1728_ge_4
+#print axioms ConsecutiveComposites.eq_three_of_isPerfectPower_1728
+#print axioms ConsecutiveComposites.witness_4_9_cube
+#print axioms ConsecutiveComposites.compositesIn_14_21
+#print axioms ConsecutiveComposites.compositeProd_14_21
+#print axioms ConsecutiveComposites.not_isPerfectPower_14_21_ge_3
+#print axioms ConsecutiveComposites.witness_14_21_square
+#print axioms ConsecutiveComposites.compositesIn_eq_4_6_8_9_iff
+#print axioms ConsecutiveComposites.compositesIn_eq_4_6_8_9_iff_two_le
+#print axioms ConsecutiveComposites.fastZero_iff
+#print axioms ConsecutiveComposites.fastZero_eq_false_iff
+#print axioms ConsecutiveComposites.fastLe_iff
+#print axioms ConsecutiveComposites.fastLt_iff
+#print axioms ConsecutiveComposites.fastEq_iff
+#print axioms ConsecutiveComposites.fastEq_eq_false_iff
+#print axioms ConsecutiveComposites.allRangeFuel_sound
+#print axioms ConsecutiveComposites.sumRangeFuel_eq_sum_range
+#print axioms ConsecutiveComposites.isPrimeFast2200_iff
+#print axioms ConsecutiveComposites.isCompFast500_iff
+#print axioms ConsecutiveComposites.prod_factorization_apply
+#print axioms ConsecutiveComposites.card_multiples_Icc
+#print axioms ConsecutiveComposites.vpCompProd500_eq_factorization
+#print axioms ConsecutiveComposites.factorization_one_or_two_of_lt_sq
+#print axioms ConsecutiveComposites.smallWitnessPrimes_all_fast
+#print axioms ConsecutiveComposites.smallWitnessPrimes_all_prime
+#print axioms ConsecutiveComposites.coverPrimes500_all_fast
+#print axioms ConsecutiveComposites.dvd_gcdFuel
+#print axioms ConsecutiveComposites.checkAllBlocks500_true
+#print axioms ConsecutiveComposites.unique_composite_power_le_500
+
+-- LemmaP.lean (51 declarations)
+#print axioms ConsecutiveComposites.mem_primesBelowFinset
+#print axioms ConsecutiveComposites.mem_primesBelow
+#print axioms ConsecutiveComposites.primesBelow_nodup
+#print axioms ConsecutiveComposites.primesBelow_toFinset
+#print axioms ConsecutiveComposites.classMod_mul
+#print axioms ConsecutiveComposites.classMod_multiset_prod
+#print axioms ConsecutiveComposites.smoothPartMod_pos
+#print axioms ConsecutiveComposites.smoothPartMod_ne_zero
+#print axioms ConsecutiveComposites.smoothPartMod_factorization
+#print axioms ConsecutiveComposites.smoothPartMod_decomp
+#print axioms ConsecutiveComposites.rough_prime_unique_in_window
+#print axioms ConsecutiveComposites.rough_prime_dvd_factorization_of_prod_power
+#print axioms ConsecutiveComposites.dvd_multiset_prod_gcd
+#print axioms ConsecutiveComposites.lemmaD_coprime_support
+#print axioms ConsecutiveComposites.telescoping_bernoulli_nat
+#print axioms ConsecutiveComposites.lemmaS_distinct_class_sums
+#print axioms ConsecutiveComposites.lemmaS_distinct_ratios
+#print axioms ConsecutiveComposites.lemmaD_rough_deleted_le_dmaxMod
+#print axioms ConsecutiveComposites.lemmaD_inner_primes_le_dmax30030
+#print axioms ConsecutiveComposites.lemmaD_inner_primes_le_dmax210
+#print axioms ConsecutiveComposites.mem_signedBall
+#print axioms ConsecutiveComposites.mem_signedBallFin
+#print axioms ConsecutiveComposites.lemmaP_signed_combinations_inj
+#print axioms ConsecutiveComposites.lemmaP_signedBall_card_le
+#print axioms ConsecutiveComposites.signedBall_card_eq_signedBallFin
+#print axioms ConsecutiveComposites.signedBallFin_card_eq_ballCount
+#print axioms ConsecutiveComposites.ballCount_mono
+#print axioms ConsecutiveComposites.beta_mono
+#print axioms ConsecutiveComposites.le_beta_of_two_le
+#print axioms ConsecutiveComposites.beta_zero
+#print axioms ConsecutiveComposites.beta_nu_le
+#print axioms ConsecutiveComposites.lt_beta_nu_succ
+#print axioms ConsecutiveComposites.le_nu_iff
+#print axioms ConsecutiveComposites.lemmaP_packing_bound
+#print axioms ConsecutiveComposites.ballCount_four_zero
+#print axioms ConsecutiveComposites.ballCount_four_one
+#print axioms ConsecutiveComposites.fastChoose_eq_choose
+#print axioms ConsecutiveComposites.fastChooseSym_eq_choose
+#print axioms ConsecutiveComposites.fastPosComp_eq
+#print axioms ConsecutiveComposites.fastWeakComp_eq
+#print axioms ConsecutiveComposites.fastSignedCount_eq
+#print axioms ConsecutiveComposites.fastBall0_eq
+#print axioms ConsecutiveComposites.fastBall1_eq
+#print axioms ConsecutiveComposites.fastBeta_eq_beta
+#print axioms ConsecutiveComposites.nu_le_of_fastBeta_gt
+#print axioms ConsecutiveComposites.eq_nu_of_checkNuEq
+#print axioms ConsecutiveComposites.nu_zero
+#print axioms ConsecutiveComposites.nu_one
+#print axioms ConsecutiveComposites.nu_two
+#print axioms ConsecutiveComposites.map_nu_eq_of_checkNuList
+#print axioms ConsecutiveComposites.nu_table_verified
+
+-- SpanExclusionsAndMain.lean (35 declarations)
+#print axioms ConsecutiveComposites.compositeBlock_to_roughDeletedWindow
+#print axioms ConsecutiveComposites.roughDeleted_rough_dvd
+#print axioms ConsecutiveComposites.roughDeleted_card_members
+#print axioms ConsecutiveComposites.roughDeleted_le_dmax210
+#print axioms ConsecutiveComposites.roughDeleted_le_dmax30030
+#print axioms ConsecutiveComposites.isCop210_iff
+#print axioms ConsecutiveComposites.isCop30_iff
+#print axioms ConsecutiveComposites.dmax210_le_dmax210Ub
+#print axioms ConsecutiveComposites.dmax210_le_of_check
+#print axioms ConsecutiveComposites.sumPrimesCut_eq_sum_sdiff
+#print axioms ConsecutiveComposites.corP1_part_a_le_nu
+#print axioms ConsecutiveComposites.corP1_part_b_d2_le_nu
+#print axioms ConsecutiveComposites.corP1_excludes_span_prime
+#print axioms ConsecutiveComposites.corP1_witness_5_30
+#print axioms ConsecutiveComposites.corP1_witness_4_124
+#print axioms ConsecutiveComposites.corP1_excludes_all_primes_26_to_318
+#print axioms ConsecutiveComposites.corP1_excludes_four_86_to_1307
+#print axioms ConsecutiveComposites.lemmaC4_seven_cases
+#print axioms ConsecutiveComposites.lemmaC4_n0_quadratic_le_one
+#print axioms ConsecutiveComposites.lemmaC4_cap4_bound
+#print axioms ConsecutiveComposites.lemmaC4_inequality_sound
+#print axioms ConsecutiveComposites.corC4_witness_124_val
+#print axioms ConsecutiveComposites.corC4_excludes_four_1308_to_2184
+#print axioms ConsecutiveComposites.no_composite_power_span_2
+#print axioms ConsecutiveComposites.no_composite_even_power_span_3
+#print axioms ConsecutiveComposites.no_rough_deleted_power_span_5
+#print axioms ConsecutiveComposites.le_pow_lemmaXTpow
+#print axioms ConsecutiveComposites.pow_pred_lemmaXTpow_lt
+#print axioms ConsecutiveComposites.lemmaX_sound_for_rough_deleted
+#print axioms ConsecutiveComposites.theoremG_deleted_coprime_transfer
+#print axioms ConsecutiveComposites.theorem4_no_q_power_block
+#print axioms ConsecutiveComposites.theorem5_unique_composite_power_all_l_ge_3
+#print axioms ConsecutiveComposites.theorem5_biconditional_all_blocks
+#print axioms ConsecutiveComposites.theorem5_interval_form
+#print axioms ConsecutiveComposites.theorem5_interval_endpoints
+
+-- BhSharpnessAndBajnok.lean (17 declarations)
+#print axioms ConsecutiveComposites.ballCount_five_zero
+#print axioms ConsecutiveComposites.bajnokA_card
+#print axioms ConsecutiveComposites.bajnokA_threeA_card
+#print axioms ConsecutiveComposites.bajnokA_diffSet_card
+#print axioms ConsecutiveComposites.bajnokA_twoASubA_card
+#print axioms ConsecutiveComposites.bajnokA_diff_subset_twoASubA
+#print axioms ConsecutiveComposites.bajnokA_inter_card
+#print axioms ConsecutiveComposites.bajnokA_isB3Set
+#print axioms ConsecutiveComposites.bajnok_thm_C8_refuted
+#print axioms ConsecutiveComposites.b3Set_zmod4_cube_card_le_four
+#print axioms ConsecutiveComposites.b3Set_zmod4_cube_witness_four
+#print axioms ConsecutiveComposites.lemmaX_four_card_le_four_of_card_three
+#print axioms ConsecutiveComposites.lemmaX_active_card_ne_exp
+#print axioms ConsecutiveComposites.lemmaX_infeasible_four_6
+#print axioms ConsecutiveComposites.lemmaX_infeasible_three_4
+#print axioms ConsecutiveComposites.nu_three_le_four_of_five_le
+#print axioms ConsecutiveComposites.lemmaX_infeasible_ge_four_7
+
+-- Track6ACertDischarge.lean (29 declarations)
+#print axioms ConsecutiveComposites.lemmaX_col_zero_of_not_class
+#print axioms ConsecutiveComposites.lemmaX_col_zero_of_card_le_one
+#print axioms ConsecutiveComposites.listMemNat_iff
+#print axioms ConsecutiveComposites.listNodupNat_sound
+#print axioms ConsecutiveComposites.assignedLookup_some_mem
+#print axioms ConsecutiveComposites.hitCountGe2_le_maxHitGe2
+#print axioms ConsecutiveComposites.mem_listEraseNat
+#print axioms ConsecutiveComposites.checkStage2_sound
+#print axioms ConsecutiveComposites.mem_primesBelowFast
+#print axioms ConsecutiveComposites.checkStage1_sound
+#print axioms ConsecutiveComposites.lemmaX_infeasible_ge_four_9_to_25
+#print axioms ConsecutiveComposites.lemmaX_infeasible_four_26_to_85
+#print axioms ConsecutiveComposites.lemmaX_infeasible_primes_17_to_109_8
+#print axioms ConsecutiveComposites.euler_pow_eq_of_eq_mul_pow
+#print axioms ConsecutiveComposites.powModNat_cast
+#print axioms ConsecutiveComposites.natAbsDiff_eq
+#print axioms ConsecutiveComposites.lemmaX_k6_prime_residues
+#print axioms ConsecutiveComposites.lemmaX_infeasible_primes_6
+#print axioms ConsecutiveComposites.lemmaX_infeasible_four_8
+#print axioms ConsecutiveComposites.lemmaX_infeasible_primes_5_to_13_8
+#print axioms ConsecutiveComposites.lemmaX_infeasible_four_6_to_85_proved
+#print axioms ConsecutiveComposites.lemmaX_infeasible_primes_6_to_25_proved
+#print axioms ConsecutiveComposites.track6ACertHyp_proved
+#print axioms ConsecutiveComposites.theoremG_unconditional
+#print axioms ConsecutiveComposites.theorem4_unconditional
+#print axioms ConsecutiveComposites.theorem5_unique_composite_power_from_phase45
+#print axioms ConsecutiveComposites.theorem5_biconditional_all_blocks_from_phase45
+#print axioms ConsecutiveComposites.theorem5_interval_form_from_phase45
+#print axioms ConsecutiveComposites.theorem5_interval_endpoints_from_phase45
+
+-- CollisionAndCountLemmas.lean (21 declarations)
+#print axioms ConsecutiveComposites.erdos_deletion_bound
+#print axioms ConsecutiveComposites.card_eq_types_add_collisions
+#print axioms ConsecutiveComposites.multiset_eq_of_classOn_sum_eq
+#print axioms ConsecutiveComposites.lemmaK_a
+#print axioms ConsecutiveComposites.lemmaK_a_collisions
+#print axioms ConsecutiveComposites.mem_l1Ball
+#print axioms ConsecutiveComposites.card_l1Ball
+#print axioms ConsecutiveComposites.lemmaK_b
+#print axioms ConsecutiveComposites.exists_disjoint_sameType_pairs
+#print axioms ConsecutiveComposites.lemmaK_c
+#print axioms ConsecutiveComposites.typeInt_pos
+#print axioms ConsecutiveComposites.typeInt_coprime_of_not_mem
+#print axioms ConsecutiveComposites.typeInt_eq_iff_classOn_eq
+#print axioms ConsecutiveComposites.lemmaW_mult
+#print axioms ConsecutiveComposites.card_multiples_in_window_le
+#print axioms ConsecutiveComposites.cube_nonzero_count_le_gamma3
+#print axioms ConsecutiveComposites.lemmaC_cube_count
+#print axioms ConsecutiveComposites.lemmaC_cube_V
+#print axioms ConsecutiveComposites.lemmaQ_choose_le_pow
+#print axioms ConsecutiveComposites.lemmaQ_step_mono
+#print axioms ConsecutiveComposites.lemmaQ_gt_for_all_ge
+
+-- SmallRangeAndExponentBound.lean (16 declarations)
+#print axioms ConsecutiveComposites.prattPowModFuel_eq_pow_mod
+#print axioms ConsecutiveComposites.divOutFuel_dvd_factors
+#print axioms ConsecutiveComposites.prime_dvd_mem_of_divOutList_eq_one
+#print axioms ConsecutiveComposites.prime_of_prattCert
+#print axioms ConsecutiveComposites.checkPrattChain_sound
+#print axioms ConsecutiveComposites.step2PrimeChain_all_prime
+#print axioms ConsecutiveComposites.prime_in_third_half_le_11400000
+#print axioms ConsecutiveComposites.isCompFast2200_iff
+#print axioms ConsecutiveComposites.vpCompProd2200_eq_factorization
+#print axioms ConsecutiveComposites.unique_composite_power_le_2102
+#print axioms ConsecutiveComposites.dmax210_le_dmax210Small
+#print axioms ConsecutiveComposites.piFast200_eq_card
+#print axioms ConsecutiveComposites.smooth_deletion_pow_le_factorial
+#print axioms ConsecutiveComposites.h1_step5_bound_2102
+#print axioms ConsecutiveComposites.descFacFast_eq_descFactorial
+#print axioms ConsecutiveComposites.h4_exponent_le_109_of_span_7_to_318
+
+-- Step4PrimeGapChain.lean (1 declarations)
+#print axioms ConsecutiveComposites.prime_gap_below_3800000
+
+-- TailAndAnalyticBounds.lean (8 declarations)
+#print axioms ConsecutiveComposites.collisionCount_le_2047_six_primes
+#print axioms ConsecutiveComposites.card_coprime_Icc_lt
+#print axioms ConsecutiveComposites.stirling_log_factorial_lower
+#print axioms ConsecutiveComposites.one_sub_mul_log_ge
+#print axioms ConsecutiveComposites.stirling_log_factorial_upper
+#print axioms ConsecutiveComposites.legendre_factorization_lower
+#print axioms ConsecutiveComposites.lemmaW_b_analytic
+#print axioms ConsecutiveComposites.tail_exclusion_ge_100000
+
+-- Phase45Assembly.lean (17 declarations)
+#print axioms ConsecutiveComposites.no_composite_power_span_le_5
+#print axioms ConsecutiveComposites.h5_span4_no_fourth_power
+#print axioms ConsecutiveComposites.h1_step1_smooth
+#print axioms ConsecutiveComposites.h1_step2_doubled_prime_trap
+#print axioms ConsecutiveComposites.h1_step4_k_le_199
+#print axioms ConsecutiveComposites.h1_large_start_from_atomic
+#print axioms ConsecutiveComposites.cubeGeomVec_sound
+#print axioms ConsecutiveComposites.cubeGeom_sound
+#print axioms ConsecutiveComposites.cubeExact_sound
+#print axioms ConsecutiveComposites.inner_primes_le_sieve
+#print axioms ConsecutiveComposites.cubeCount_excludes_sound
+#print axioms ConsecutiveComposites.sizeBound_excludes_sound
+#print axioms ConsecutiveComposites.h2_cubes_from_atomic
+#print axioms ConsecutiveComposites.h3_fourth_powers_from_atomic
+#print axioms ConsecutiveComposites.h4_primes_from_atomic
+#print axioms ConsecutiveComposites.phase45BaseHyp_of_atomic
+#print axioms ConsecutiveComposites.theorem1_unique_composite_power_from_atomic
+
+-- Phase5AnalyticTails.lean (6 declarations)
+#print axioms ConsecutiveComposites.collisionCount_le_34_four_primes_ge5
+#print axioms ConsecutiveComposites.collisionCount_le_78_five_primes_ge5
+#print axioms ConsecutiveComposites.analytic_box_j5
+#print axioms ConsecutiveComposites.odd_ge5_analytic_ge_3200
+#print axioms ConsecutiveComposites.cube_analytic_ge_4200
+#print axioms ConsecutiveComposites.fourth_analytic_ge_18500
+
+-- Phase5CubeCountDischarge.lean (10 declarations)
+#print axioms ConsecutiveComposites.cop30030_iff
+#print axioms ConsecutiveComposites.cop2310_iff
+#print axioms ConsecutiveComposites.dmax30030_le_linear
+#print axioms ConsecutiveComposites.countRangeBool_eq
+#print axioms ConsecutiveComposites.checkSlidingChunk_sound
+#print axioms ConsecutiveComposites.dmaxMod_le_of_sliding
+#print axioms ConsecutiveComposites.dmaxMod_mono
+#print axioms ConsecutiveComposites.isPrimeFast18500_iff
+#print axioms ConsecutiveComposites.cubeCount_excluded_55_to_4199
+#print axioms ConsecutiveComposites.cube_excluded_ge_55
+
+-- Phase5LogAndSizeSound.lean (20 declarations)
+#print axioms ConsecutiveComposites.mLoVal_mono
+#print axioms ConsecutiveComposites.mLoVal_ge_base
+#print axioms ConsecutiveComposites.mHiVal_mono
+#print axioms ConsecutiveComposites.mHiVal_ge_base
+#print axioms ConsecutiveComposites.mLoVal_le_log
+#print axioms ConsecutiveComposites.log_le_mHiVal
+#print axioms ConsecutiveComposites.checkTreeRec_sound
+#print axioms ConsecutiveComposites.logLoNat_le_log
+#print axioms ConsecutiveComposites.log_le_logHiNat
+#print axioms ConsecutiveComposites.cop210_iff
+#print axioms ConsecutiveComposites.isPrimeFast90000_iff
+#print axioms ConsecutiveComposites.omegaLogHi_sound
+#print axioms ConsecutiveComposites.walkPrimeChunk_sound
+#print axioms ConsecutiveComposites.walkCompChunk_sound
+#print axioms ConsecutiveComposites.inner_primes_le_sieve7
+#print axioms ConsecutiveComposites.inner_primes_le_sieve8
+#print axioms ConsecutiveComposites.sum_log_exchange
+#print axioms ConsecutiveComposites.sizeBound_interval_sound
+#print axioms ConsecutiveComposites.checkSlideEven30030_sound
+#print axioms ConsecutiveComposites.dmaxMod_succ_le
+
+-- Phase5SizeSp30.lean (5 declarations)
+#print axioms ConsecutiveComposites.dmax30030_sp_320
+#print axioms ConsecutiveComposites.dmax30030_sp_2184
+#print axioms ConsecutiveComposites.dmax30030_sp_2190
+#print axioms ConsecutiveComposites.dmax30030_sp_2212
+#print axioms ConsecutiveComposites.dmax30030_sp_2191
+
+-- Phase5SizeLogAndPrimes.lean (4 declarations)
+#print axioms ConsecutiveComposites.lloFast_le_log
+#print axioms ConsecutiveComposites.log_le_lhiFast
+#print axioms ConsecutiveComposites.KvTree.mem_toList_of_find
+#print axioms ConsecutiveComposites.primeCkTree_sound
+
+-- Phase5SizeComp4.lean (1 declarations)
+#print axioms ConsecutiveComposites.comp4CkTree_sound
+
+-- Phase5SizeComp5.lean (1 declarations)
+#print axioms ConsecutiveComposites.comp5CkTree_sound
+
+-- Phase5SizeBoundCerts.lean (2 declarations)
+#print axioms ConsecutiveComposites.odd_ge5_excluded_ge_319
+#print axioms ConsecutiveComposites.fourth_excluded_ge_2185
+
+-- Phase5GeomKernel.lean (0 declarations)
+
+-- Phase5GeomCertA.lean (4 declarations)
+#print axioms ConsecutiveComposites.geomCert_24_ok
+#print axioms ConsecutiveComposites.geomCert_28_ok
+#print axioms ConsecutiveComposites.geomCert_29_ok
+#print axioms ConsecutiveComposites.geomCert_31_ok
+
+-- Phase5GeomCertB.lean (4 declarations)
+#print axioms ConsecutiveComposites.geomCert_25_ok
+#print axioms ConsecutiveComposites.geomCert_26_ok
+#print axioms ConsecutiveComposites.geomCert_27_ok
+#print axioms ConsecutiveComposites.geomCert_30_ok
+
+-- Phase5GeomCertC.lean (3 declarations)
+#print axioms ConsecutiveComposites.geomCert_32_ok
+#print axioms ConsecutiveComposites.geomCert_33_ok
+#print axioms ConsecutiveComposites.geomCert_34_ok
+
+-- Phase5GeomCertD.lean (20 declarations)
+#print axioms ConsecutiveComposites.geomCert_35_ok
+#print axioms ConsecutiveComposites.geomCert_36_ok
+#print axioms ConsecutiveComposites.geomCert_37_ok
+#print axioms ConsecutiveComposites.geomCert_38_ok
+#print axioms ConsecutiveComposites.geomCert_39_ok
+#print axioms ConsecutiveComposites.geomCert_40_ok
+#print axioms ConsecutiveComposites.geomCert_41_ok
+#print axioms ConsecutiveComposites.geomCert_42_ok
+#print axioms ConsecutiveComposites.geomCert_43_ok
+#print axioms ConsecutiveComposites.geomCert_44_ok
+#print axioms ConsecutiveComposites.geomCert_45_ok
+#print axioms ConsecutiveComposites.geomCert_46_ok
+#print axioms ConsecutiveComposites.geomCert_47_ok
+#print axioms ConsecutiveComposites.geomCert_48_ok
+#print axioms ConsecutiveComposites.geomCert_49_ok
+#print axioms ConsecutiveComposites.geomCert_50_ok
+#print axioms ConsecutiveComposites.geomCert_51_ok
+#print axioms ConsecutiveComposites.geomCert_52_ok
+#print axioms ConsecutiveComposites.geomCert_53_ok
+#print axioms ConsecutiveComposites.geomCert_54_ok
+
+-- Phase5CubeGeomDischarge.lean (18 declarations)
+#print axioms ConsecutiveComposites.pc64_eq_card
+#print axioms ConsecutiveComposites.revRes_lt
+#print axioms ConsecutiveComposites.revRes_mod_iff
+#print axioms ConsecutiveComposites.revRes_invol
+#print axioms ConsecutiveComposites.cubeGeomVec_rev
+#print axioms ConsecutiveComposites.primesLt_nodup
+#print axioms ConsecutiveComposites.mem_primesLt_iff
+#print axioms ConsecutiveComposites.clsMask_lt
+#print axioms ConsecutiveComposites.clsMask_testBit
+#print axioms ConsecutiveComposites.geomOptRun_sound
+#print axioms ConsecutiveComposites.geomIsPrimeSmall_iff
+#print axioms ConsecutiveComposites.geomMrvPrimes_nodup
+#print axioms ConsecutiveComposites.mem_geomMrvPrimes_iff
+#print axioms ConsecutiveComposites.geomNVal_eq_card
+#print axioms ConsecutiveComposites.geomBuildPEntries_spec
+#print axioms ConsecutiveComposites.geomCheckLeaf_infeasible
+#print axioms ConsecutiveComposites.geomVerifyK_infeasible
+#print axioms ConsecutiveComposites.cubeGeom_infeasible_24_to_54
+
+-- Phase5ExactCertA.lean (14 declarations)
+#print axioms ConsecutiveComposites.exactCert_6_ok
+#print axioms ConsecutiveComposites.exactCert_7_ok
+#print axioms ConsecutiveComposites.exactCert_8_ok
+#print axioms ConsecutiveComposites.exactCert_9_ok
+#print axioms ConsecutiveComposites.exactCert_10_ok
+#print axioms ConsecutiveComposites.exactCert_11_ok
+#print axioms ConsecutiveComposites.exactCert_12_ok
+#print axioms ConsecutiveComposites.exactCert_13_ok
+#print axioms ConsecutiveComposites.exactCert_14_ok
+#print axioms ConsecutiveComposites.exactCert_15_ok
+#print axioms ConsecutiveComposites.exactCert_16_ok
+#print axioms ConsecutiveComposites.exactCert_17_ok
+#print axioms ConsecutiveComposites.exactCert_18_ok
+#print axioms ConsecutiveComposites.exactCert_19_ok
+
+-- Phase5ExactCertB.lean (4 declarations)
+#print axioms ConsecutiveComposites.exactCert_20_ok
+#print axioms ConsecutiveComposites.exactCert_21_ok
+#print axioms ConsecutiveComposites.exactCert_22_ok
+#print axioms ConsecutiveComposites.exactCert_23_ok
+
+-- Phase5CubeExactAndZeroCert.lean (9 declarations)
+#print axioms ConsecutiveComposites.exactRefutVerify_sound
+#print axioms ConsecutiveComposites.exactGeomVerifyK_infeasible
+#print axioms ConsecutiveComposites.cube_impossible_6_to_23
+#print axioms ConsecutiveComposites.h2_cubes_from_literature
+#print axioms ConsecutiveComposites.h3_fourth_powers_from_literature
+#print axioms ConsecutiveComposites.h4_primes_from_literature
+#print axioms ConsecutiveComposites.phase45BaseHyp_of_literature
+#print axioms ConsecutiveComposites.theorem1_unique_composite_power_from_literature
+#print axioms ConsecutiveComposites.theorem1_interval_endpoints_from_literature
+
+-- PaperLemmasComplete.lean (4 declarations)
+#print axioms ConsecutiveComposites.lemmaK_complete
+#print axioms ConsecutiveComposites.lemmaW_a
+#print axioms ConsecutiveComposites.lemmaW_complete
+#print axioms ConsecutiveComposites.lemmaC_complete

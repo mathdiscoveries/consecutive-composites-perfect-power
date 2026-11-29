@@ -16,7 +16,10 @@
     "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_witness_four",
     "ConsecutiveCompositesChallenge.witness_4_9_cube",
     "ConsecutiveCompositesChallenge.witness_14_21_square",
-    "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"
+    "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted",
+    "ConsecutiveCompositesChallenge.lemmaK_complete",
+    "ConsecutiveCompositesChallenge.lemmaW_complete",
+    "ConsecutiveCompositesChallenge.lemmaC_complete"
   ],
   "definition_names": [],
   "permitted_axioms": [
