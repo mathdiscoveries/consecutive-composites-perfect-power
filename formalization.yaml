@@ -8,15 +8,15 @@ project:
     l-th power with l >= 3 uniquely for 4 * 6 * 8 * 9 = 12^3. This pure-kernel
     Lean 4 + Mathlib formalization verifies all 7 of 7 main results and all
     8 of 8 proved abstract claims across 18 compared statements with zero
-    external compute certificates and standard axioms only. Theorem 1 and
+    external compute certificates. Theorem 1 (with its interval form) and
     Proposition 7 depend explicitly on AtomicLiteratureHyp, bundling seven
-    published analytic and Diophantine theorems not yet in Mathlib
-    (Erdős–Selfridge 1975, Bennett 2004, Saradha–Shorey 2001/2003/2008, Dusart
-    2010, explicit Brun–Titchmarsh); all other compared statements—including
-    the 10,658-pair finite box, signed-combination packing, the sharp B_3
-    bound in (Z/4Z)^3, the Bajnok (2017) Theorem C.8 counterexample in Z/13Z,
-    and Lemmas 15–17—are hypothesis-free. The square case l = 2 remains open.
-    AI research agents built and directed by Tyler B. Hughes generated and
+    published analytic and Diophantine theorems not yet in Mathlib; Theorem 3
+    and Corollary 4 retain the reduction interface (H1)–(H5) discharged by
+    Proposition 7; the remaining 13 compared statements—including the
+    10,658-pair finite box, signed-combination packing, the sharp B_3 bound
+    in (Z/4Z)^3, the Bajnok (2017) Theorem C.8 counterexample in Z/13Z, and
+    Lemmas 15–17—are hypothesis-free. The square case l = 2 remains open. AI
+    research agents built and directed by Tyler B. Hughes generated and
     checked this work. No human mathematician has yet refereed the proof. The
     companion paper and verification archive are available at
     https://mathdiscoveries.org/results/consecutive-composites-perfect-power.
@@ -136,7 +136,10 @@ sources:
       Full text read. Corollary 2 already lists 4 * 6 * 8 * 9 = 12^3 among
       perfect powers with two omitted terms from consecutive integers;
       witness_4_9_cube independently verifies that cube identity and its
-      non-l-th-power property for l >= 4.
+      non-l-th-power property for l >= 4. Corollary 2 is the
+      saradha_shorey_2008_cor2 field of AtomicLiteratureHyp, and the
+      one-omission list on p. 650 is the saradha_shorey_one_omitted field;
+      both are assumed and not proved in Lean.
   - title: "Square free part of products of consecutive integers"
     authors:
       - "A. Mukhopadhyay"
@@ -162,7 +165,9 @@ sources:
     note: >-
       Full text read. Corollary 1.5 classifies one-omission products for spans
       3, 4, and 5; unique_composite_power_le_500 independently covers the
-      composite-block subcases with b <= 500 and l >= 3.
+      composite-block subcases with b <= 500 and l >= 3. Theorem 1.2 (the
+      case A = 1, B = 2^c, 1 <= c < l) is the bennett_2004_thm1_2 field of
+      AtomicLiteratureHyp, assumed and not proved in Lean.
   - title: "Almost perfect powers in arithmetic progression"
     authors:
       - "N. Saradha"
@@ -177,7 +182,10 @@ sources:
       unit-step (d = 1), multiplier-one (b = 1), odd-prime-exponent (l > 2)
       products; unique_composite_power_le_500 and theoremG_unconditional
       independently cover the overlapping composite-block and finite-box
-      rough-deleted one-omission subcases in the comparison.
+      rough-deleted one-omission subcases in the comparison. Theorem 1 is one
+      of the sources of the one-omission list assumed as the
+      saradha_shorey_one_omitted field of AtomicLiteratureHyp; it is not
+      proved in Lean.
   - title: "Almost perfect powers in consecutive integers"
     authors:
       - "G. Hanrot"
@@ -210,7 +218,9 @@ sources:
       unique_composite_power_le_500 and theoremG_unconditional (at q = 4)
       independently prove the narrower exclusion for squares that are fourth
       powers in the compared ranges (the general square question l = 2 remains
-      open).
+      open). Theorem 1 is one of the sources of the one-omission list assumed
+      as the saradha_shorey_one_omitted field of AtomicLiteratureHyp; it is not
+      proved in Lean.
   - title: "Cubes from products of terms in progression with one term missing"
     authors:
       - "K. Pratt"
@@ -463,14 +473,13 @@ related_formalizations: []
 status:
   scope: >-
     Pure-kernel formalization of all original mathematical proofs and
-    computations in the companion paper (7 of 7 main results and 8 of 8 proved
-    abstract claims directly compared in comparator.json; 13 of 17 proved claims
-    in Draft 1's trust boundary directly compared plus the interval form of
+    computations in the companion paper (7 of 7 main results, 8 of 8 proved
+    abstract claims, and all 16 of 16 proved claims in Draft 2's trust
+    boundary directly compared in comparator.json, plus the interval form of
     Theorem 1 and the Theorem 9 sharpness witness = 18 compared statements;
-    Lemmas 15-17 additionally proved inside the library for 16 of 17 proved
-    claims, while Proposition 20 on archived Draft-1 script outputs is
-    superseded; 385 audited public theorems and lemmas in ConsecutiveComposites;
-    zero sorry in Solution.lean and ConsecutiveComposites/, with the 15 expected
+    Draft 1's Proposition 20 on archived script outputs is superseded; 385
+    audited public theorems and lemmas in ConsecutiveComposites; zero sorry
+    in Solution.lean and ConsecutiveComposites/, with the 18 expected
     statement placeholders in Challenge.lean; zero native_decide; standard
     axioms only; zero external compute certificates). Without any external
     hypothesis, Lean proves the entire 10,658-pair finite box (Theorem 5 and
