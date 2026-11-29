@@ -490,9 +490,14 @@ status:
     cited sections Chapter C pp. 149-172, Chapter G p. 337, and proofs
     pp. 385-396 read in full; unrelated chapters and 2018 CRC Press print
     edition unchecked) (Proposition 10), small range b <= 500 (Proposition 12),
-    and witnesses [4, 9] and [14, 21] (Lemmas 11 and 13), plus all five Phase-5
-    computational exclusions (exact.c 6 <= k <= 23, geom.c 24 <= k <= 54,
-    count_bound.py 55 <= k <= 99999, size_bound.py l = 4 and odd l >= 5).
+    and witnesses [4, 9] and [14, 21] (Lemmas 11 and 13). Of the five Phase-5
+    exclusions, Lean proves hypothesis-free the cube spans 6 <= k <= 23
+    (formerly exact.c), 24 <= k <= 54 (formerly geom.c), and 55 <= k <= 4199,
+    the fourth-power spans 2185 <= k <= 18499, and the odd-exponent (l >= 5)
+    spans 319 <= k <= 3199; the remaining spans of count_bound.py and
+    size_bound.py (cubes k >= 4200, l = 4 k >= 18500, odd l >= 5 k >= 3200)
+    are excluded by analytic tails that use Dusart 2010 Theorem 6.9 (and, for
+    k >= 100000, explicit Brun-Titchmarsh) from AtomicLiteratureHyp.
     Parameterized solely by AtomicLiteratureHyp (the 7 published analytic and
     Diophantine theorems not yet in Mathlib), Lean proves Proposition 7
     (phase45BaseHyp_of_literature, discharging all five fields (H1)-(H5) of
