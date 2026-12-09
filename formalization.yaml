@@ -15,8 +15,7 @@ project:
     Proposition 7; the remaining 13 compared statements—including the
     10,658-pair finite box, signed-combination packing, the sharp B_3 bound
     in (Z/4Z)^3, the Bajnok (2017) Theorem C.8 counterexample in Z/13Z, and
-    Lemmas 15–17—are hypothesis-free. The square case l = 2 remains open. AI
-    research agents built and directed by Tyler B. Hughes generated and
+    Lemmas 15–17—are hypothesis-free. The square case l = 2 remains open. AI systems built and directed by Tyler B. Hughes generated and
     checked this work. No human mathematician has yet refereed the proof. The
     companion paper and verification archive are available at
     https://mathdiscoveries.org/results/consecutive-composites-perfect-power.
@@ -61,7 +60,7 @@ sources:
       (phase45BaseHyp_of_literature) depend explicitly on AtomicLiteratureHyp
       (7 published analytic/Diophantine theorems not yet in Mathlib) with zero
       external compute certificates; two open conjectures (Conjectures 18 and
-      19) remain open. AI research agents built and directed by Tyler B. Hughes
+      19) remain open. AI systems built and directed by Tyler B. Hughes
       generated and checked this work. No human mathematician has yet refereed
       the proof.
   - title: "The product of consecutive integers is never a power"
@@ -517,9 +516,9 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
+      framework: "AI systems built and directed by Tyler B. Hughes"
       tool_setup: >-
-        AI research agents built and directed by Tyler B. Hughes derived the
+        AI systems built and directed by Tyler B. Hughes derived the
         combinatorial arguments, built the pure-kernel Lean 4 + Mathlib library,
         and checked statement fidelity.
       cost:
@@ -529,7 +528,7 @@ automation:
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    Generated and checked by AI research agents built and directed by Tyler B.
+    Generated and checked by AI systems built and directed by Tyler B.
     Hughes. No human mathematician has yet refereed the proof.
 
 fidelity:
@@ -673,3 +672,5 @@ alignment:
       module: "Challenge"
       status: proved
       note: "No external hypothesis; single-declaration conjunction in PaperLemmasComplete.lean combining lemmaC_cube_count and lemmaC_cube_V."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to P. Erdős, T. N. Shorey, N. Saradha, and A. Mukhopadhyay and cited authors in sources."
