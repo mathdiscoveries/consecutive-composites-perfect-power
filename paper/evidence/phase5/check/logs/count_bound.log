@@ -1,0 +1,20 @@
+V(k) against the definition, spans 4..400: mismatches 0
+largest number of integers coprime to 30030 in w consecutive, w = 0..40, 97, 211, 400, by brute force: mismatches 0
+spans 4..kmax with V(k) <= 2 Dmax(k): 42 largest 54
+  they are: 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 45 46 48 54
+smallest margin V - 2 Dmax on [55, 2000000]: 2 at k = 55
+smallest (V - 2 Dmax)/k for k >= 1000: 0.1491995
+  k=8 V=1 (m1=1) Dmax=2
+  k=9 V=3 (m1=1) Dmax=3
+  k=55 V=30 (m1=2) Dmax=14
+  k=100 V=56 (m1=2) Dmax=24
+  k=1000 V=627 (m1=4) Dmax=197
+  k=10000 V=5795 (m1=6) Dmax=1922
+  k=100000 V=52956 (m1=7) Dmax=16817
+  k=1000000 V=471149 (m1=9) Dmax=152815
+  k=2000000 V=895155 (m1=10) Dmax=298378
+every span 55 <= k <= 2000000 has V > 2 Dmax: True
+
+real	0m43.480s
+user	0m15.405s
+sys	0m0.525s

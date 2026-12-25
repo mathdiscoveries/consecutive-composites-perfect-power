@@ -1,0 +1,3808 @@
+{
+  "schema_version": 2,
+  "paper_title": "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Uniquely 4 * 6 * 8 * 9 = 12^3",
+  "human_referee_status": "unrefereed",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "ConsecutiveComposites",
+    "root_module": "ConsecutiveComposites.Verify",
+    "verify_file": "ConsecutiveComposites/Verify.lean",
+    "axioms_out": "ConsecutiveComposites/axioms.out",
+    "receipt_json": "ConsecutiveComposites/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": false,
+    "closure_hashes": {
+      "ConsecutiveComposites.lean": "b35902cf5a2a73dcb2c95d349dc2135b7a5981ed0a5b04f77659c18fcd727422",
+      "ConsecutiveComposites/BhSharpnessAndBajnok.lean": "a98915fb04d4a0421d51b19c1dd4790a60b3b0e5f82cb6804466775eeb63e458",
+      "ConsecutiveComposites/CollisionAndCountLemmas.lean": "cb73523c7587c8ef9e933663cdfccf44f6d506eb1f29f0046d15a307f4b4841c",
+      "ConsecutiveComposites/DefsAndWitnesses.lean": "d3ef6aaafda269f75093eb8c7e4a2cefb1219d5ef297bb054b08882c86df76a8",
+      "ConsecutiveComposites/LemmaP.lean": "5bf3f0b05022fc091bffb0006831e447904f34fee484e0ce28313414239639ad",
+      "ConsecutiveComposites/PaperLemmasComplete.lean": "a63a5cdad22ed81f9332e9654e792095e3a2111b606cc7295d5b6f91dc5f158c",
+      "ConsecutiveComposites/Phase45Assembly.lean": "640d0c601e9485ea819ea7d688faa96d9badc5dc2754142c74832e2f621a0d1a",
+      "ConsecutiveComposites/Phase5AnalyticTails.lean": "20206269acf35355552bb9a4ec63a0a773269d6d969a7c020e21b82527408e40",
+      "ConsecutiveComposites/Phase5CubeCountDischarge.lean": "16ae9a2ca5149702e72167dbb176f28c142d3be8cd049b80b9eb3827d9222cc2",
+      "ConsecutiveComposites/Phase5CubeExactAndZeroCert.lean": "89aa9ba1cdc63db02e40211ea3530a34d5396745ee4d1feed7526999d09504bf",
+      "ConsecutiveComposites/Phase5CubeGeomDischarge.lean": "b60e67ae2d4e2936844e038e5f85e5c4df87fddd040d79e5029778ba0f420a44",
+      "ConsecutiveComposites/Phase5ExactCertA.lean": "fbef7961a920650f5ac575936427b5193454d9d27b0ef95d50d072769b841f5e",
+      "ConsecutiveComposites/Phase5ExactCertB.lean": "e14f7b3127e5157854189f724b138057343ab93cdf39aaa8a1a418bee1093ba8",
+      "ConsecutiveComposites/Phase5GeomCertA.lean": "640c9d1368ab7d39b5ca51312f26ef8ab1be29bb2afdfcc71c8973aa5b573364",
+      "ConsecutiveComposites/Phase5GeomCertB.lean": "440f5eb5764fab4cd2ab165c051671b9098aafb59e40022848f52b969f2ea4ff",
+      "ConsecutiveComposites/Phase5GeomCertC.lean": "8fea07f92911e299766922289f62ea208d0377d1f7dac035e78379af2600f921",
+      "ConsecutiveComposites/Phase5GeomCertD.lean": "efb5baf1fa35b895b2f36984e4f47075ab92bf382c52512641a173b6432cbaa1",
+      "ConsecutiveComposites/Phase5GeomKernel.lean": "191f76513699b53560602c33acc59a9193b5290910edbd2e342feb577c3e4b43",
+      "ConsecutiveComposites/Phase5LogAndSizeSound.lean": "fea6cf0d88ce0e89c432787eda3fce50660e5d29091bb32c7e24f9928a8c723b",
+      "ConsecutiveComposites/Phase5SizeBoundCerts.lean": "780096748849d9bef40ab5a1000a317cf92ce2845fc62843b0b5b97ecf5de29d",
+      "ConsecutiveComposites/Phase5SizeComp4.lean": "0172bae484cf2f79ba5b72d89bcb31f161e07222c8b08a5860fdd141e4d3af6c",
+      "ConsecutiveComposites/Phase5SizeComp5.lean": "2ffe56f722f1126b17ab91ef5185ea6f672514bd7a8e015a731768d430c815b1",
+      "ConsecutiveComposites/Phase5SizeLogAndPrimes.lean": "6228f8ce85e673ae821c29ef07bac6d686743ff15c56abcfbf16b2b9aed8e30e",
+      "ConsecutiveComposites/Phase5SizeSp30.lean": "3bc358c86e836a9e7c19e1f970be0182d3f503f8eec5641b796a36b0721bfb34",
+      "ConsecutiveComposites/SmallRangeAndExponentBound.lean": "999c77d2ec529f7ccd5b75f2594c532df43443c2032beee74fa52e4b7740a653",
+      "ConsecutiveComposites/SpanExclusionsAndMain.lean": "b6472554d047ae5e616f8ccf1e583b0a5afd0f8659f76698a420107bb8d304cc",
+      "ConsecutiveComposites/Step4PrimeGapChain.lean": "9753e03426ffedf042e76aeb632b333818f9ad2a290a399d0a8bbc7f4d65d20f",
+      "ConsecutiveComposites/TailAndAnalyticBounds.lean": "5cc8d53930ef8960c07a60f09c660e84f433d7cf0ed184b6282cfedfd00d864a",
+      "ConsecutiveComposites/Track6ACertDischarge.lean": "3df957f0b51bc3c4b2af53efe64a45ef421e9377a39d47e87725b3a06318cfa4",
+      "ConsecutiveComposites/Verify.lean": "72fbbaf20e4f9a860be8c4e4c1d5df329e3364eef118c26d9e418d0e589fcca8"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "e2f0dc1c81f689a14081a2390e592b2f8308535e6146b9c47f8fd65d34cbea06",
+      "lakefile_stanzas": "b34f7c82d3fa0b1bba23c49eacb92aeb523996dc888a8c07446271ec2365314c"
+    },
+    "closure_code_signatures": {
+      "ConsecutiveComposites.lean": {
+        "code_sha256": "7d45dcfe39afd4ed7dd861546abdde0b8056e8e4dd0aa85eb4ae482eb19b04ce",
+        "code_lines": 8,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/BhSharpnessAndBajnok.lean": {
+        "code_sha256": "faf60bfaf4e84caa4fa01e589f2333919215434dc3cc351121283a227bd5b3cd",
+        "code_lines": 1002,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            70,
+            false,
+            "decl_doc"
+          ],
+          [
+            107,
+            false,
+            "mod_doc"
+          ],
+          [
+            107,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ],
+          [
+            113,
+            false,
+            "decl_doc"
+          ],
+          [
+            115,
+            false,
+            "decl_doc"
+          ],
+          [
+            117,
+            false,
+            "decl_doc"
+          ],
+          [
+            122,
+            false,
+            "decl_doc"
+          ],
+          [
+            143,
+            false,
+            "decl_doc"
+          ],
+          [
+            161,
+            false,
+            "decl_doc"
+          ],
+          [
+            168,
+            false,
+            "mod_doc"
+          ],
+          [
+            168,
+            false,
+            "decl_doc"
+          ],
+          [
+            195,
+            false,
+            "decl_doc"
+          ],
+          [
+            217,
+            false,
+            "decl_doc"
+          ],
+          [
+            242,
+            false,
+            "decl_doc"
+          ],
+          [
+            272,
+            false,
+            "decl_doc"
+          ],
+          [
+            282,
+            false,
+            "decl_doc"
+          ],
+          [
+            426,
+            false,
+            "decl_doc"
+          ],
+          [
+            521,
+            false,
+            "decl_doc"
+          ],
+          [
+            564,
+            false,
+            "decl_doc"
+          ],
+          [
+            648,
+            false,
+            "decl_doc"
+          ],
+          [
+            725,
+            false,
+            "mod_doc"
+          ],
+          [
+            725,
+            false,
+            "decl_doc"
+          ],
+          [
+            778,
+            false,
+            "decl_doc"
+          ],
+          [
+            817,
+            false,
+            "decl_doc"
+          ],
+          [
+            853,
+            false,
+            "decl_doc"
+          ],
+          [
+            956,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/CollisionAndCountLemmas.lean": {
+        "code_sha256": "00a2ed30cebad61dc9372bcf959631600787eb24f1212caa87e2f3f4371f6eb0",
+        "code_lines": 1832,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            140,
+            false,
+            "mod_doc"
+          ],
+          [
+            140,
+            false,
+            "decl_doc"
+          ],
+          [
+            142,
+            false,
+            "decl_doc"
+          ],
+          [
+            144,
+            false,
+            "decl_doc"
+          ],
+          [
+            169,
+            false,
+            "decl_doc"
+          ],
+          [
+            208,
+            false,
+            "decl_doc"
+          ],
+          [
+            329,
+            false,
+            "decl_doc"
+          ],
+          [
+            356,
+            false,
+            "decl_doc"
+          ],
+          [
+            372,
+            false,
+            "decl_doc"
+          ],
+          [
+            523,
+            false,
+            "decl_doc"
+          ],
+          [
+            728,
+            false,
+            "decl_doc"
+          ],
+          [
+            822,
+            false,
+            "decl_doc"
+          ],
+          [
+            974,
+            false,
+            "mod_doc"
+          ],
+          [
+            974,
+            false,
+            "decl_doc"
+          ],
+          [
+            1013,
+            false,
+            "decl_doc"
+          ],
+          [
+            1101,
+            false,
+            "mod_doc"
+          ],
+          [
+            1101,
+            false,
+            "decl_doc"
+          ],
+          [
+            1104,
+            false,
+            "decl_doc"
+          ],
+          [
+            1141,
+            false,
+            "decl_doc"
+          ],
+          [
+            1254,
+            false,
+            "decl_doc"
+          ],
+          [
+            1568,
+            false,
+            "decl_doc"
+          ],
+          [
+            1605,
+            false,
+            "mod_doc"
+          ],
+          [
+            1689,
+            false,
+            "decl_doc"
+          ],
+          [
+            1761,
+            false,
+            "decl_doc"
+          ],
+          [
+            1814,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/DefsAndWitnesses.lean": {
+        "code_sha256": "a6a0e3734b9149e9504d1c543603bba62ffb10ec35b53b87e60ebed5469501d0",
+        "code_lines": 1042,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            32,
+            false,
+            "decl_doc"
+          ],
+          [
+            37,
+            false,
+            "decl_doc"
+          ],
+          [
+            53,
+            false,
+            "mod_doc"
+          ],
+          [
+            53,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            155,
+            false,
+            "decl_doc"
+          ],
+          [
+            167,
+            false,
+            "decl_doc"
+          ],
+          [
+            185,
+            false,
+            "decl_doc"
+          ],
+          [
+            229,
+            false,
+            "mod_doc"
+          ],
+          [
+            229,
+            false,
+            "decl_doc"
+          ],
+          [
+            235,
+            false,
+            "decl_doc"
+          ],
+          [
+            240,
+            false,
+            "decl_doc"
+          ],
+          [
+            246,
+            false,
+            "decl_doc"
+          ],
+          [
+            252,
+            false,
+            "decl_doc"
+          ],
+          [
+            276,
+            false,
+            "decl_doc"
+          ],
+          [
+            288,
+            false,
+            "decl_doc"
+          ],
+          [
+            296,
+            false,
+            "mod_doc"
+          ],
+          [
+            300,
+            false,
+            "decl_doc"
+          ],
+          [
+            307,
+            false,
+            "decl_doc"
+          ],
+          [
+            311,
+            false,
+            "decl_doc"
+          ],
+          [
+            315,
+            false,
+            "decl_doc"
+          ],
+          [
+            328,
+            false,
+            "decl_doc"
+          ],
+          [
+            337,
+            false,
+            "decl_doc"
+          ],
+          [
+            343,
+            false,
+            "decl_doc"
+          ],
+          [
+            358,
+            false,
+            "decl_doc"
+          ],
+          [
+            362,
+            false,
+            "mod_doc"
+          ],
+          [
+            362,
+            false,
+            "decl_doc"
+          ],
+          [
+            365,
+            false,
+            "decl_doc"
+          ],
+          [
+            366,
+            false,
+            "decl_doc"
+          ],
+          [
+            367,
+            false,
+            "decl_doc"
+          ],
+          [
+            384,
+            false,
+            "decl_doc"
+          ],
+          [
+            395,
+            false,
+            "decl_doc"
+          ],
+          [
+            430,
+            false,
+            "decl_doc"
+          ],
+          [
+            467,
+            false,
+            "decl_doc"
+          ],
+          [
+            476,
+            false,
+            "decl_doc"
+          ],
+          [
+            561,
+            false,
+            "decl_doc"
+          ],
+          [
+            620,
+            false,
+            "decl_doc"
+          ],
+          [
+            625,
+            false,
+            "decl_doc"
+          ],
+          [
+            656,
+            false,
+            "decl_doc"
+          ],
+          [
+            746,
+            false,
+            "decl_doc"
+          ],
+          [
+            828,
+            false,
+            "decl_doc"
+          ],
+          [
+            841,
+            false,
+            "decl_doc"
+          ],
+          [
+            848,
+            false,
+            "decl_doc"
+          ],
+          [
+            862,
+            false,
+            "decl_doc"
+          ],
+          [
+            874,
+            false,
+            "decl_doc"
+          ],
+          [
+            886,
+            false,
+            "decl_doc"
+          ],
+          [
+            897,
+            false,
+            "decl_doc"
+          ],
+          [
+            956,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/LemmaP.lean": {
+        "code_sha256": "fbadb9eee5d3125a36f447680633a6a2e8a92097471959c9678e1814525c6ecb",
+        "code_lines": 2115,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            90,
+            false,
+            "decl_doc"
+          ],
+          [
+            123,
+            false,
+            "mod_doc"
+          ],
+          [
+            123,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            164,
+            false,
+            "mod_doc"
+          ],
+          [
+            164,
+            false,
+            "decl_doc"
+          ],
+          [
+            221,
+            false,
+            "decl_doc"
+          ],
+          [
+            318,
+            false,
+            "decl_doc"
+          ],
+          [
+            525,
+            false,
+            "decl_doc"
+          ],
+          [
+            618,
+            false,
+            "decl_doc"
+          ],
+          [
+            674,
+            false,
+            "mod_doc"
+          ],
+          [
+            674,
+            false,
+            "decl_doc"
+          ],
+          [
+            677,
+            false,
+            "decl_doc"
+          ],
+          [
+            679,
+            false,
+            "decl_doc"
+          ],
+          [
+            681,
+            false,
+            "decl_doc"
+          ],
+          [
+            725,
+            false,
+            "decl_doc"
+          ],
+          [
+            748,
+            false,
+            "decl_doc"
+          ],
+          [
+            769,
+            false,
+            "mod_doc"
+          ],
+          [
+            769,
+            false,
+            "decl_doc"
+          ],
+          [
+            771,
+            false,
+            "decl_doc"
+          ],
+          [
+            773,
+            false,
+            "decl_doc"
+          ],
+          [
+            775,
+            false,
+            "decl_doc"
+          ],
+          [
+            805,
+            false,
+            "decl_doc"
+          ],
+          [
+            834,
+            false,
+            "decl_doc"
+          ],
+          [
+            947,
+            false,
+            "decl_doc"
+          ],
+          [
+            959,
+            false,
+            "decl_doc"
+          ],
+          [
+            986,
+            false,
+            "mod_doc"
+          ],
+          [
+            986,
+            false,
+            "decl_doc"
+          ],
+          [
+            990,
+            false,
+            "decl_doc"
+          ],
+          [
+            994,
+            false,
+            "decl_doc"
+          ],
+          [
+            997,
+            false,
+            "decl_doc"
+          ],
+          [
+            1001,
+            false,
+            "decl_doc"
+          ],
+          [
+            1180,
+            false,
+            "decl_doc"
+          ],
+          [
+            1182,
+            false,
+            "decl_doc"
+          ],
+          [
+            1354,
+            false,
+            "decl_doc"
+          ],
+          [
+            1394,
+            false,
+            "decl_doc"
+          ],
+          [
+            1408,
+            false,
+            "decl_doc"
+          ],
+          [
+            1412,
+            false,
+            "decl_doc"
+          ],
+          [
+            1453,
+            false,
+            "decl_doc"
+          ],
+          [
+            1457,
+            false,
+            "decl_doc"
+          ],
+          [
+            1482,
+            false,
+            "decl_doc"
+          ],
+          [
+            1493,
+            false,
+            "decl_doc"
+          ],
+          [
+            1509,
+            false,
+            "mod_doc"
+          ],
+          [
+            1509,
+            false,
+            "decl_doc"
+          ],
+          [
+            1548,
+            false,
+            "decl_doc"
+          ],
+          [
+            1626,
+            false,
+            "mod_doc"
+          ],
+          [
+            1642,
+            false,
+            "decl_doc"
+          ],
+          [
+            1653,
+            false,
+            "decl_doc"
+          ],
+          [
+            1680,
+            false,
+            "decl_doc"
+          ],
+          [
+            1717,
+            false,
+            "decl_doc"
+          ],
+          [
+            1772,
+            false,
+            "decl_doc"
+          ],
+          [
+            1780,
+            false,
+            "decl_doc"
+          ],
+          [
+            1791,
+            false,
+            "mod_doc"
+          ],
+          [
+            1796,
+            false,
+            "decl_doc"
+          ],
+          [
+            1822,
+            false,
+            "decl_doc"
+          ],
+          [
+            2034,
+            false,
+            "decl_doc"
+          ],
+          [
+            2092,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/PaperLemmasComplete.lean": {
+        "code_sha256": "6b9e7aa0467726fa54277c429e8adda02d65e421c7ab22c1ec5a6d0a1722cec7",
+        "code_lines": 246,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            63,
+            false,
+            "decl_doc"
+          ],
+          [
+            163,
+            false,
+            "decl_doc"
+          ],
+          [
+            227,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase45Assembly.lean": {
+        "code_sha256": "de04a5e3a850a3b66b972166b9d7b8ca220e356657e53c972c81b55728586294",
+        "code_lines": 1774,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            21,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "mod_doc"
+          ],
+          [
+            115,
+            false,
+            "decl_doc"
+          ],
+          [
+            159,
+            false,
+            "decl_doc"
+          ],
+          [
+            202,
+            false,
+            "decl_doc"
+          ],
+          [
+            504,
+            false,
+            "decl_doc"
+          ],
+          [
+            508,
+            false,
+            "mod_doc"
+          ],
+          [
+            508,
+            false,
+            "decl_doc"
+          ],
+          [
+            539,
+            false,
+            "decl_doc"
+          ],
+          [
+            678,
+            false,
+            "decl_doc"
+          ],
+          [
+            858,
+            false,
+            "decl_doc"
+          ],
+          [
+            892,
+            false,
+            "mod_doc"
+          ],
+          [
+            892,
+            false,
+            "decl_doc"
+          ],
+          [
+            903,
+            false,
+            "decl_doc"
+          ],
+          [
+            929,
+            false,
+            "decl_doc"
+          ],
+          [
+            931,
+            false,
+            "decl_doc"
+          ],
+          [
+            1031,
+            false,
+            "decl_doc"
+          ],
+          [
+            1335,
+            false,
+            "decl_doc"
+          ],
+          [
+            1339,
+            false,
+            "decl_doc"
+          ],
+          [
+            1378,
+            false,
+            "decl_doc"
+          ],
+          [
+            1538,
+            false,
+            "decl_doc"
+          ],
+          [
+            1567,
+            false,
+            "decl_doc"
+          ],
+          [
+            1609,
+            false,
+            "mod_doc"
+          ],
+          [
+            1609,
+            false,
+            "decl_doc"
+          ],
+          [
+            1610,
+            false,
+            "decl_doc"
+          ],
+          [
+            1612,
+            false,
+            "decl_doc"
+          ],
+          [
+            1614,
+            false,
+            "decl_doc"
+          ],
+          [
+            1616,
+            false,
+            "decl_doc"
+          ],
+          [
+            1618,
+            false,
+            "decl_doc"
+          ],
+          [
+            1620,
+            false,
+            "mod_doc"
+          ],
+          [
+            1638,
+            false,
+            "decl_doc"
+          ],
+          [
+            1659,
+            false,
+            "decl_doc"
+          ],
+          [
+            1672,
+            false,
+            "decl_doc"
+          ],
+          [
+            1756,
+            false,
+            "decl_doc"
+          ],
+          [
+            1768,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5AnalyticTails.lean": {
+        "code_sha256": "1227add47ae776573d8bfb51e6fe186affc773936194f5fd559cb91afed96e2a",
+        "code_lines": 605,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            63,
+            false,
+            "decl_doc"
+          ],
+          [
+            122,
+            false,
+            "decl_doc"
+          ],
+          [
+            141,
+            false,
+            "mod_doc"
+          ],
+          [
+            195,
+            false,
+            "decl_doc"
+          ],
+          [
+            388,
+            false,
+            "mod_doc"
+          ],
+          [
+            428,
+            false,
+            "mod_doc"
+          ],
+          [
+            447,
+            false,
+            "decl_doc"
+          ],
+          [
+            495,
+            false,
+            "decl_doc"
+          ],
+          [
+            559,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5CubeCountDischarge.lean": {
+        "code_sha256": "8c1129bbb4b24671a35a807deff2d4f813cf8a3a39cfb713cfadc18588689e1e",
+        "code_lines": 873,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ],
+          [
+            49,
+            false,
+            "decl_doc"
+          ],
+          [
+            218,
+            false,
+            "decl_doc"
+          ],
+          [
+            253,
+            false,
+            "decl_doc"
+          ],
+          [
+            260,
+            false,
+            "decl_doc"
+          ],
+          [
+            462,
+            false,
+            "mod_doc"
+          ],
+          [
+            465,
+            false,
+            "decl_doc"
+          ],
+          [
+            517,
+            false,
+            "mod_doc"
+          ],
+          [
+            517,
+            false,
+            "decl_doc"
+          ],
+          [
+            529,
+            false,
+            "decl_doc"
+          ],
+          [
+            568,
+            false,
+            "decl_doc"
+          ],
+          [
+            610,
+            false,
+            "decl_doc"
+          ],
+          [
+            642,
+            false,
+            "decl_doc"
+          ],
+          [
+            797,
+            false,
+            "decl_doc"
+          ],
+          [
+            865,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5CubeExactAndZeroCert.lean": {
+        "code_sha256": "7477afc2e333151369cf2c25daadc1179cad3cce37ad5ae7467c79e3f341c365",
+        "code_lines": 1208,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            209,
+            false,
+            "mod_doc"
+          ],
+          [
+            210,
+            false,
+            "decl_doc"
+          ],
+          [
+            727,
+            false,
+            "mod_doc"
+          ],
+          [
+            785,
+            false,
+            "decl_doc"
+          ],
+          [
+            1045,
+            false,
+            "decl_doc"
+          ],
+          [
+            1067,
+            false,
+            "mod_doc"
+          ],
+          [
+            1067,
+            false,
+            "decl_doc"
+          ],
+          [
+            1084,
+            false,
+            "decl_doc"
+          ],
+          [
+            1093,
+            false,
+            "decl_doc"
+          ],
+          [
+            1187,
+            false,
+            "decl_doc"
+          ],
+          [
+            1198,
+            false,
+            "decl_doc"
+          ],
+          [
+            1202,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5CubeGeomDischarge.lean": {
+        "code_sha256": "4c39c56b1422a4e8033d8a9318b7bc125198352e9df534886de419bebf6646f7",
+        "code_lines": 3146,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            105,
+            false,
+            "decl_doc"
+          ],
+          [
+            119,
+            false,
+            "mod_doc"
+          ],
+          [
+            119,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "decl_doc"
+          ],
+          [
+            343,
+            false,
+            "mod_doc"
+          ],
+          [
+            393,
+            false,
+            "decl_doc"
+          ],
+          [
+            404,
+            false,
+            "decl_doc"
+          ],
+          [
+            498,
+            false,
+            "mod_doc"
+          ],
+          [
+            498,
+            false,
+            "decl_doc"
+          ],
+          [
+            539,
+            false,
+            "decl_doc"
+          ],
+          [
+            633,
+            false,
+            "decl_doc"
+          ],
+          [
+            651,
+            false,
+            "decl_doc"
+          ],
+          [
+            1684,
+            false,
+            "decl_doc"
+          ],
+          [
+            1711,
+            false,
+            "mod_doc"
+          ],
+          [
+            2080,
+            false,
+            "decl_doc"
+          ],
+          [
+            2092,
+            false,
+            "decl_doc"
+          ],
+          [
+            2901,
+            false,
+            "decl_doc"
+          ],
+          [
+            3111,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5ExactCertA.lean": {
+        "code_sha256": "77bd442caee92fffeffd83b3888f548fb135dda5ccc5ea85abc070c04e0e2123",
+        "code_lines": 519,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5ExactCertB.lean": {
+        "code_sha256": "6a805632027ae440a1ab8309627bad62b768acbac1a919948c7effa83bb094f6",
+        "code_lines": 150,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5GeomCertA.lean": {
+        "code_sha256": "83aab9d2ee90a5096e5224bd3b90fb9e04fee37000c653bb57b8c01c8b6eb8cb",
+        "code_lines": 62,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5GeomCertB.lean": {
+        "code_sha256": "c1a599cd06ffd63d9c2218653c6fc22114514d25ccdeea0765afcffdbc3ddd29",
+        "code_lines": 67,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5GeomCertC.lean": {
+        "code_sha256": "5aaed9bced75cb4c32a78cf0ba2c26c8bf32a9043a6bd01251f33439e42f52a9",
+        "code_lines": 53,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5GeomCertD.lean": {
+        "code_sha256": "3d37850b554c01ef335b93e4fde0794d7239a8d59720c17ab6e3ed1937fb78e9",
+        "code_lines": 211,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5GeomKernel.lean": {
+        "code_sha256": "65abf0449486d23693debd39ed53ef3a8300e2de16f0e89593a2a403ba874fa9",
+        "code_lines": 183,
+        "doc_slots": [
+          [
+            1,
+            false,
+            "mod_doc"
+          ],
+          [
+            3,
+            false,
+            "decl_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            136,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5LogAndSizeSound.lean": {
+        "code_sha256": "742344737037453854dd7250511d233b8a9b43542ed128d4449672e65185b639",
+        "code_lines": 1568,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            121,
+            false,
+            "decl_doc"
+          ],
+          [
+            124,
+            false,
+            "decl_doc"
+          ],
+          [
+            181,
+            false,
+            "decl_doc"
+          ],
+          [
+            185,
+            false,
+            "decl_doc"
+          ],
+          [
+            191,
+            false,
+            "decl_doc"
+          ],
+          [
+            241,
+            false,
+            "decl_doc"
+          ],
+          [
+            274,
+            false,
+            "decl_doc"
+          ],
+          [
+            284,
+            false,
+            "decl_doc"
+          ],
+          [
+            486,
+            false,
+            "mod_doc"
+          ],
+          [
+            501,
+            false,
+            "decl_doc"
+          ],
+          [
+            635,
+            false,
+            "mod_doc"
+          ],
+          [
+            635,
+            false,
+            "decl_doc"
+          ],
+          [
+            647,
+            false,
+            "decl_doc"
+          ],
+          [
+            854,
+            false,
+            "mod_doc"
+          ],
+          [
+            854,
+            false,
+            "decl_doc"
+          ],
+          [
+            879,
+            false,
+            "decl_doc"
+          ],
+          [
+            970,
+            false,
+            "decl_doc"
+          ],
+          [
+            1006,
+            false,
+            "decl_doc"
+          ],
+          [
+            1076,
+            false,
+            "mod_doc"
+          ],
+          [
+            1114,
+            false,
+            "decl_doc"
+          ],
+          [
+            1158,
+            false,
+            "decl_doc"
+          ],
+          [
+            1174,
+            false,
+            "decl_doc"
+          ],
+          [
+            1453,
+            false,
+            "mod_doc"
+          ],
+          [
+            1453,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5SizeBoundCerts.lean": {
+        "code_sha256": "5a47470212db38e3f5b29bd80dfee35e1f4f9071f0af8d8733313e0f334667e8",
+        "code_lines": 610,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            575,
+            false,
+            "decl_doc"
+          ],
+          [
+            589,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5SizeComp4.lean": {
+        "code_sha256": "9a61e46fc7f95c3b30ba6a96e378817071f6812a2ce82c074540dc4b3aded951",
+        "code_lines": 558,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5SizeComp5.lean": {
+        "code_sha256": "4690cecc8a192278cc59571c8d62ee78a98ebcb3a5ce54ad4b06ae190994e88d",
+        "code_lines": 499,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5SizeLogAndPrimes.lean": {
+        "code_sha256": "160368b827bdcd84f966068ea96935ec18ddf62bed5efeb186c7974cabb4e459",
+        "code_lines": 677,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            99,
+            false,
+            "mod_doc"
+          ],
+          [
+            131,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Phase5SizeSp30.lean": {
+        "code_sha256": "8a91cb6ee61b279b553d6d638ac685093e2d6d42bb569dbae96bdf2a742faec1",
+        "code_lines": 302,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/SmallRangeAndExponentBound.lean": {
+        "code_sha256": "05ba3cb1fc6c09045140ff09c4d9d7e416d48fbfc1cd55dd0f3ff13b7c484726",
+        "code_lines": 847,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            52,
+            false,
+            "decl_doc"
+          ],
+          [
+            74,
+            false,
+            "decl_doc"
+          ],
+          [
+            140,
+            false,
+            "decl_doc"
+          ],
+          [
+            180,
+            false,
+            "decl_doc"
+          ],
+          [
+            214,
+            false,
+            "decl_doc"
+          ],
+          [
+            252,
+            false,
+            "decl_doc"
+          ],
+          [
+            257,
+            false,
+            "mod_doc"
+          ],
+          [
+            257,
+            false,
+            "decl_doc"
+          ],
+          [
+            270,
+            false,
+            "decl_doc"
+          ],
+          [
+            369,
+            false,
+            "decl_doc"
+          ],
+          [
+            473,
+            false,
+            "decl_doc"
+          ],
+          [
+            558,
+            false,
+            "mod_doc"
+          ],
+          [
+            558,
+            false,
+            "decl_doc"
+          ],
+          [
+            590,
+            false,
+            "mod_doc"
+          ],
+          [
+            590,
+            false,
+            "decl_doc"
+          ],
+          [
+            598,
+            false,
+            "decl_doc"
+          ],
+          [
+            611,
+            false,
+            "decl_doc"
+          ],
+          [
+            640,
+            false,
+            "decl_doc"
+          ],
+          [
+            716,
+            false,
+            "mod_doc"
+          ],
+          [
+            716,
+            false,
+            "decl_doc"
+          ],
+          [
+            722,
+            false,
+            "decl_doc"
+          ],
+          [
+            733,
+            false,
+            "decl_doc"
+          ],
+          [
+            751,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/SpanExclusionsAndMain.lean": {
+        "code_sha256": "3c9e6b462065004f3e62bb51c14bb5f5879958888332518b2a1bb193f793da36",
+        "code_lines": 2441,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            98,
+            false,
+            "mod_doc"
+          ],
+          [
+            122,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "decl_doc"
+          ],
+          [
+            244,
+            false,
+            "decl_doc"
+          ],
+          [
+            247,
+            false,
+            "decl_doc"
+          ],
+          [
+            305,
+            false,
+            "decl_doc"
+          ],
+          [
+            329,
+            false,
+            "mod_doc"
+          ],
+          [
+            378,
+            false,
+            "decl_doc"
+          ],
+          [
+            435,
+            false,
+            "decl_doc"
+          ],
+          [
+            441,
+            false,
+            "decl_doc"
+          ],
+          [
+            510,
+            false,
+            "decl_doc"
+          ],
+          [
+            577,
+            false,
+            "mod_doc"
+          ],
+          [
+            602,
+            false,
+            "decl_doc"
+          ],
+          [
+            642,
+            false,
+            "decl_doc"
+          ],
+          [
+            743,
+            false,
+            "decl_doc"
+          ],
+          [
+            762,
+            false,
+            "decl_doc"
+          ],
+          [
+            774,
+            false,
+            "decl_doc"
+          ],
+          [
+            784,
+            false,
+            "decl_doc"
+          ],
+          [
+            792,
+            false,
+            "decl_doc"
+          ],
+          [
+            805,
+            false,
+            "decl_doc"
+          ],
+          [
+            823,
+            false,
+            "decl_doc"
+          ],
+          [
+            891,
+            false,
+            "decl_doc"
+          ],
+          [
+            967,
+            false,
+            "decl_doc"
+          ],
+          [
+            980,
+            false,
+            "decl_doc"
+          ],
+          [
+            1037,
+            false,
+            "mod_doc"
+          ],
+          [
+            1037,
+            false,
+            "decl_doc"
+          ],
+          [
+            1040,
+            false,
+            "decl_doc"
+          ],
+          [
+            1042,
+            false,
+            "decl_doc"
+          ],
+          [
+            1066,
+            false,
+            "decl_doc"
+          ],
+          [
+            1080,
+            false,
+            "decl_doc"
+          ],
+          [
+            1244,
+            false,
+            "decl_doc"
+          ],
+          [
+            1721,
+            false,
+            "decl_doc"
+          ],
+          [
+            1725,
+            false,
+            "decl_doc"
+          ],
+          [
+            1727,
+            false,
+            "decl_doc"
+          ],
+          [
+            1735,
+            false,
+            "decl_doc"
+          ],
+          [
+            1776,
+            false,
+            "mod_doc"
+          ],
+          [
+            1842,
+            false,
+            "decl_doc"
+          ],
+          [
+            1882,
+            false,
+            "decl_doc"
+          ],
+          [
+            1936,
+            false,
+            "decl_doc"
+          ],
+          [
+            2049,
+            false,
+            "mod_doc"
+          ],
+          [
+            2049,
+            false,
+            "decl_doc"
+          ],
+          [
+            2064,
+            false,
+            "decl_doc"
+          ],
+          [
+            2067,
+            false,
+            "decl_doc"
+          ],
+          [
+            2141,
+            false,
+            "decl_doc"
+          ],
+          [
+            2313,
+            false,
+            "mod_doc"
+          ],
+          [
+            2313,
+            false,
+            "decl_doc"
+          ],
+          [
+            2314,
+            false,
+            "decl_doc"
+          ],
+          [
+            2316,
+            false,
+            "decl_doc"
+          ],
+          [
+            2319,
+            false,
+            "decl_doc"
+          ],
+          [
+            2320,
+            false,
+            "decl_doc"
+          ],
+          [
+            2323,
+            false,
+            "decl_doc"
+          ],
+          [
+            2325,
+            false,
+            "decl_doc"
+          ],
+          [
+            2327,
+            false,
+            "decl_doc"
+          ],
+          [
+            2331,
+            false,
+            "decl_doc"
+          ],
+          [
+            2333,
+            false,
+            "decl_doc"
+          ],
+          [
+            2354,
+            false,
+            "decl_doc"
+          ],
+          [
+            2369,
+            false,
+            "decl_doc"
+          ],
+          [
+            2409,
+            false,
+            "decl_doc"
+          ],
+          [
+            2418,
+            false,
+            "decl_doc"
+          ],
+          [
+            2434,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Step4PrimeGapChain.lean": {
+        "code_sha256": "898ed7c0278957e270d4ebb798853652f842d69f332a02afe6cef33cbcfc1484",
+        "code_lines": 1863,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            1856,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/TailAndAnalyticBounds.lean": {
+        "code_sha256": "7141c2c8aa4f5f7be98a760858a078bdc7837f0cefa23b985bc4c898af907947",
+        "code_lines": 1052,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            107,
+            false,
+            "decl_doc"
+          ],
+          [
+            136,
+            false,
+            "mod_doc"
+          ],
+          [
+            221,
+            false,
+            "decl_doc"
+          ],
+          [
+            337,
+            false,
+            "mod_doc"
+          ],
+          [
+            337,
+            false,
+            "decl_doc"
+          ],
+          [
+            363,
+            false,
+            "decl_doc"
+          ],
+          [
+            371,
+            false,
+            "decl_doc"
+          ],
+          [
+            411,
+            false,
+            "decl_doc"
+          ],
+          [
+            519,
+            false,
+            "decl_doc"
+          ],
+          [
+            544,
+            false,
+            "mod_doc"
+          ],
+          [
+            544,
+            false,
+            "decl_doc"
+          ],
+          [
+            794,
+            false,
+            "mod_doc"
+          ],
+          [
+            833,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Track6ACertDischarge.lean": {
+        "code_sha256": "96ec72f4160c0ec3a862fb199ab96e0a84db8f4c1fdc9b2437804baa2798c3db",
+        "code_lines": 2008,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            64,
+            false,
+            "mod_doc"
+          ],
+          [
+            64,
+            false,
+            "decl_doc"
+          ],
+          [
+            67,
+            false,
+            "decl_doc"
+          ],
+          [
+            200,
+            false,
+            "decl_doc"
+          ],
+          [
+            307,
+            false,
+            "decl_doc"
+          ],
+          [
+            408,
+            false,
+            "decl_doc"
+          ],
+          [
+            552,
+            false,
+            "mod_doc"
+          ],
+          [
+            794,
+            false,
+            "decl_doc"
+          ],
+          [
+            810,
+            false,
+            "decl_doc"
+          ],
+          [
+            842,
+            false,
+            "decl_doc"
+          ],
+          [
+            859,
+            false,
+            "mod_doc"
+          ],
+          [
+            859,
+            false,
+            "decl_doc"
+          ],
+          [
+            878,
+            false,
+            "decl_doc"
+          ],
+          [
+            926,
+            false,
+            "decl_doc"
+          ],
+          [
+            962,
+            false,
+            "decl_doc"
+          ],
+          [
+            982,
+            false,
+            "decl_doc"
+          ],
+          [
+            1117,
+            false,
+            "decl_doc"
+          ],
+          [
+            1168,
+            false,
+            "decl_doc"
+          ],
+          [
+            1255,
+            false,
+            "decl_doc"
+          ],
+          [
+            1496,
+            false,
+            "decl_doc"
+          ],
+          [
+            1517,
+            false,
+            "mod_doc"
+          ],
+          [
+            1878,
+            false,
+            "decl_doc"
+          ],
+          [
+            1889,
+            false,
+            "decl_doc"
+          ],
+          [
+            1932,
+            false,
+            "mod_doc"
+          ],
+          [
+            1932,
+            false,
+            "decl_doc"
+          ],
+          [
+            1943,
+            false,
+            "decl_doc"
+          ],
+          [
+            1970,
+            false,
+            "decl_doc"
+          ],
+          [
+            1973,
+            false,
+            "decl_doc"
+          ],
+          [
+            1978,
+            false,
+            "decl_doc"
+          ],
+          [
+            1985,
+            false,
+            "decl_doc"
+          ],
+          [
+            1990,
+            false,
+            "decl_doc"
+          ],
+          [
+            1995,
+            false,
+            "decl_doc"
+          ],
+          [
+            2001,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ConsecutiveComposites/Verify.lean": {
+        "code_sha256": "60ab4f7aea48612e6a0179a499c94c4b07fbcd8b370c2f0f11c10117d9491ffd",
+        "code_lines": 389,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "ConsecutiveComposites.IsBhSet",
+      "role": "core",
+      "prose_ref": "Section 2, B_h sets",
+      "note": "Multisets of h elements of A with equal sums are equal."
+    },
+    {
+      "name": "ConsecutiveComposites.diffSet",
+      "role": "core",
+      "prose_ref": "Section 2, B_h sets",
+      "note": "The set of differences of two elements of A."
+    },
+    {
+      "name": "ConsecutiveComposites.twoASubA",
+      "role": "core",
+      "prose_ref": "Section 2, B_h sets",
+      "note": "The set of sums of two elements of A minus an element of A."
+    },
+    {
+      "name": "ConsecutiveComposites.classOn",
+      "role": "supporting_index",
+      "prose_ref": "Section 3.4, supporting definition in Lean proof of (H1)-(H5)",
+      "note": "Supporting definition `ConsecutiveComposites.classOn` referenced in the semantic closure of the Lean library statements."
+    },
+    {
+      "name": "ConsecutiveComposites.typeFiber",
+      "role": "supporting_index",
+      "prose_ref": "Section 3.4, supporting definition in Lean proof of (H1)-(H5)",
+      "note": "Supporting definition `ConsecutiveComposites.typeFiber` referenced in the semantic closure of the Lean library statements."
+    },
+    {
+      "name": "ConsecutiveComposites.collisionCount",
+      "role": "supporting_index",
+      "prose_ref": "Section 3.4, supporting definition in Lean proof of (H1)-(H5)",
+      "note": "Supporting definition `ConsecutiveComposites.collisionCount` referenced in the semantic closure of the Lean library statements."
+    },
+    {
+      "name": "ConsecutiveComposites.gamma3",
+      "role": "supporting_index",
+      "prose_ref": "Section 3.4, supporting definition in Lean proof of (H1)-(H5)",
+      "note": "Supporting definition `ConsecutiveComposites.gamma3` referenced in the semantic closure of the Lean library statements."
+    },
+    {
+      "name": "ConsecutiveComposites.IsComposite",
+      "role": "core",
+      "prose_ref": "Section 2, composite integers",
+      "note": "A natural number that is at least four and is not prime."
+    },
+    {
+      "name": "ConsecutiveComposites.compositesFinset",
+      "role": "supporting_index",
+      "prose_ref": "Section 2, composite blocks",
+      "note": "The set of composite integers of a closed interval; used to count them in the interval form of the reduction."
+    },
+    {
+      "name": "ConsecutiveComposites.compositeProd",
+      "role": "core",
+      "prose_ref": "Section 2, the product P(a, b)",
+      "note": "Product of the composite integers of the closed interval."
+    },
+    {
+      "name": "ConsecutiveComposites.IsCompositeBlock",
+      "role": "core",
+      "prose_ref": "Section 2, composite blocks",
+      "note": "Both endpoints are composite and the left endpoint is smaller."
+    },
+    {
+      "name": "ConsecutiveComposites.IsPerfectPower",
+      "role": "core",
+      "prose_ref": "Section 2, perfect powers",
+      "note": "N is an l-th power of some natural number; exponent zero and one are not excluded by the definition."
+    },
+    {
+      "name": "ConsecutiveComposites.primesBelowFinset",
+      "role": "supporting_index",
+      "prose_ref": "Section 2 and Section 3.4, primes below k",
+      "note": "Finset of all primes strictly below k."
+    },
+    {
+      "name": "ConsecutiveComposites.primesBelow",
+      "role": "supporting_index",
+      "prose_ref": "Section 2, exponent classes",
+      "note": "The increasing list of primes below k."
+    },
+    {
+      "name": "ConsecutiveComposites.classMod",
+      "role": "core",
+      "prose_ref": "Section 2, exponent classes",
+      "note": "The vector of prime exponents of n at a list of primes, reduced modulo l."
+    },
+    {
+      "name": "ConsecutiveComposites.posCompWays",
+      "role": "supporting_index",
+      "prose_ref": "Section 2, signed balls",
+      "note": "Number of ordered sums of i positive integers equal to a."
+    },
+    {
+      "name": "ConsecutiveComposites.weakCompWays",
+      "role": "supporting_index",
+      "prose_ref": "Section 2, signed balls",
+      "note": "Number of ordered sums of m non-negative integers equal to b."
+    },
+    {
+      "name": "ConsecutiveComposites.signedCount",
+      "role": "supporting_index",
+      "prose_ref": "Section 2, signed balls",
+      "note": "Number of integer vectors of length N with given sums of positive and of negative entries."
+    },
+    {
+      "name": "ConsecutiveComposites.ballCount",
+      "role": "core",
+      "prose_ref": "Section 2, signed balls",
+      "note": "The size of the signed ball with coordinate sum s."
+    },
+    {
+      "name": "ConsecutiveComposites.beta",
+      "role": "core",
+      "prose_ref": "Section 2, signed balls",
+      "note": "The larger of the two ball sizes with coordinate sum zero and one."
+    },
+    {
+      "name": "ConsecutiveComposites.nuAux",
+      "role": "supporting_index",
+      "prose_ref": "Section 2, the packing value",
+      "note": "Bounded search used to define the packing value."
+    },
+    {
+      "name": "ConsecutiveComposites.nu",
+      "role": "core",
+      "prose_ref": "Section 2, the packing value",
+      "note": "For l at least two, the largest N whose larger ball size is at most l to the power j. For a smaller l no such maximum exists, and the value the bounded search returns is not used."
+    },
+    {
+      "name": "ConsecutiveComposites.AtomicLiteratureHyp",
+      "role": "core",
+      "prose_ref": "Section 1 and Section 3.4, the seven cited literature theorems",
+      "note": "Structure with seven propositional fields bundling the published analytic and Diophantine theorems not yet in Mathlib (Erdos-Selfridge 1975 Thm 1, Bennett 2004 Thm 1.2, Saradha-Shorey one-omitted & 2008 Cor 2, Dusart 2010 Prop 6.8 & Thm 6.9, explicit Brun-Titchmarsh quoted from Heath-Brown 2002 Sec. 3, originally Montgomery-Vaughan 1973). Zero original proof glue and zero external compute certificates are bundled inside."
+    },
+    {
+      "name": "ConsecutiveComposites.IsRoughDeletedPowerWindow",
+      "role": "core",
+      "prose_ref": "Section 2, rough-deleted windows",
+      "note": "T lies strictly inside the window, no member of T has a prime factor below k, and the product of the remaining integers is an l-th power."
+    },
+    {
+      "name": "ConsecutiveComposites.Phase45BaseHyp",
+      "role": "core",
+      "prose_ref": "Definition of hypotheses (H1)-(H5)",
+      "note": "Structure with five propositional fields, one for each hypothesis (H1)-(H5); all five fields are proved inside Lean 4's pure kernel solely from AtomicLiteratureHyp via phase45BaseHyp_of_literature."
+    },
+    {
+      "name": "ConsecutiveComposites.l1BallCount",
+      "role": "supporting_index",
+      "prose_ref": "Section 3.4, Lemma 15(b) (collision bound)",
+      "note": "Closed form sum_{i=0}^J 2^i C(N, i) C(J, i) for the discrete L^1 ball of radius J in Z^N."
+    },
+    {
+      "name": "ConsecutiveComposites.roughCompositesUpTo",
+      "role": "supporting_index",
+      "prose_ref": "Section 3.4, Lemma 16(a) (size-weighted inequality)",
+      "note": "Finset of composite integers at most c having no prime factor in S."
+    }
+  ],
+  "sanity_witnesses": [
+    {
+      "decl": "ConsecutiveComposites.compositeProd_4_9",
+      "expected_equality": "compositeProd 4 9 = 1728",
+      "description": "P(4, 9) = 1728, the cube of 12"
+    },
+    {
+      "decl": "ConsecutiveComposites.compositeProd_14_21",
+      "expected_equality": "compositeProd 14 21 = 25401600",
+      "description": "P(14, 21) = 25401600, the square of 5040"
+    },
+    {
+      "decl": "ConsecutiveComposites.bajnokA_card",
+      "expected_equality": "bajnokA.card = 3",
+      "description": "The set {0, 1, 4} in Z/13Z has 3 elements"
+    },
+    {
+      "decl": "ConsecutiveComposites.bajnokA_twoASubA_card",
+      "expected_equality": "(twoASubA bajnokA).card = 12",
+      "description": "For A = {0, 1, 4} in Z/13Z the set 2A - A has 12 elements"
+    },
+    {
+      "decl": "ConsecutiveComposites.bajnokA_diffSet_card",
+      "expected_equality": "(diffSet bajnokA).card = 7",
+      "description": "For A = {0, 1, 4} in Z/13Z the set A - A has 7 elements"
+    }
+  ],
+  "theorem_signatures": [
+    {
+      "claim_id": "lem_C",
+      "decl": "ConsecutiveComposites.lemmaC_complete",
+      "applicability": "constraint_on_hypothetical",
+      "assumptions_plain": "Cube rough-deleted window with k >= 4, k^3 < a, any finite set S; no external literature hypothesis (proves (C2), (C1), and 2D >= V(k) in a single conjunction).",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "unknown_or_empty",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_W",
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "applicability": "instantiable",
+      "assumptions_plain": "l >= 3, k >= 2, k^l < m, window subset M, S subset of primes below k, collision bound R; no external literature hypothesis (proves eq. (W0), part (a) at full generality, and part (b) in a single conjunction).",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.lemmaW_complete_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_K",
+      "decl": "ConsecutiveComposites.lemmaK_complete",
+      "applicability": "instantiable",
+      "assumptions_plain": "l >= 3, k >= 2, k^l < m, rough window subset M, any finite set S; no external literature hypothesis (proves parts (a), (b), and (c) in a single conjunction).",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.lemmaK_complete_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_upstream",
+      "decl": "ConsecutiveComposites.phase45BaseHyp_of_literature",
+      "applicability": "constraint_on_hypothetical",
+      "assumptions_plain": "AtomicLiteratureHyp (7 published theorems not yet in Mathlib). Derives all five fields (H1)-(H5) of Phase45BaseHyp inside Lean's pure kernel with zero external compute certificates.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "ordinary_type",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_main",
+      "decl": "ConsecutiveComposites.theorem1_unique_composite_power_from_literature",
+      "applicability": "instantiable",
+      "assumptions_plain": "AtomicLiteratureHyp (the 7 atomic published analytic and Diophantine theorems cited in Section 3.4 and not yet in Mathlib), l >= 3, and (a, b) a composite block. Zero external compute certificates.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.theorem1_unique_composite_power_from_literature_nonvacuous",
+      "witness_kind": "domain_example",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_reduction",
+      "decl": "ConsecutiveComposites.theorem5_unique_composite_power_from_phase45",
+      "applicability": "instantiable",
+      "assumptions_plain": "The structure Phase45BaseHyp (hypotheses (H1)-(H5)), l >= 3, and (a, b) a composite block. Proved from AtomicLiteratureHyp by phase45BaseHyp_of_literature.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45_nonvacuous",
+      "witness_kind": "domain_example",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_interval",
+      "decl": "ConsecutiveComposites.theorem5_interval_endpoints_from_phase45",
+      "applicability": "instantiable",
+      "assumptions_plain": "The structure Phase45BaseHyp (hypotheses (H1)-(H5)), 2 <= u <= v, and at least two composites in [u, v]. Proved from AtomicLiteratureHyp by phase45BaseHyp_of_literature.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45_nonvacuous",
+      "witness_kind": "domain_example",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_box",
+      "decl": "ConsecutiveComposites.theoremG_unconditional",
+      "applicability": "instantiable",
+      "assumptions_plain": "Either q = 4 and 5 <= k <= 2184, or q prime with 5 <= q <= 109 and 5 <= k <= 318; and k^q < m.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.theoremG_unconditional_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_blocks",
+      "decl": "ConsecutiveComposites.theorem4_unconditional",
+      "applicability": "instantiable",
+      "assumptions_plain": "(a, b) a composite block, k = b - a + 1, (q, k) in the box of Theorem 5, and k^q < a.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.theorem4_unconditional_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_packing",
+      "decl": "ConsecutiveComposites.lemmaP_packing_bound",
+      "applicability": "instantiable",
+      "assumptions_plain": "l >= 3, k >= 2, k^l < m; every x in M lies in [m, m + k - 1] and has l dividing v_p(x) for primes p >= k; F is a subset of M with l dividing v_p(x) for x in F and primes p < k outside S.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.lemmaP_packing_bound_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_sharp",
+      "decl": "ConsecutiveComposites.b3Set_zmod4_cube_card_le_four",
+      "applicability": "instantiable",
+      "assumptions_plain": "A is a B_3 set in (Z/4Z)^3.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_bajnok",
+      "decl": "ConsecutiveComposites.bajnok_thm_C8_refuted",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: a closed existence statement.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_witness",
+      "decl": "ConsecutiveComposites.witness_4_9_cube",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: a closed statement.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_square",
+      "decl": "ConsecutiveComposites.witness_14_21_square",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: a closed statement.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_small",
+      "decl": "ConsecutiveComposites.unique_composite_power_le_500",
+      "applicability": "instantiable",
+      "assumptions_plain": "b <= 500, l >= 3, and (a, b) a composite block.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.unique_composite_power_le_500_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_S",
+      "decl": "ConsecutiveComposites.lemmaS_distinct_class_sums",
+      "applicability": "instantiable",
+      "assumptions_plain": "l >= 3, k >= 2, k^l < m; every x in M lies in [m, m + k - 1] and has l dividing v_p(x) for primes p >= k; 1 <= h <= l - 1; A and B are multisets of h elements of M with equal class sums.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "ConsecutiveComposites.AtomicLiteratureHyp",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "nat_sub (`- 1`) inside `ConsecutiveComposites.AtomicLiteratureHyp`",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The upper end a + k - 1 of a block of k consecutive integers. No truncation: each field that uses it assumes a at least one and k at least two."
+    },
+    {
+      "decl": "ConsecutiveComposites.AtomicLiteratureHyp",
+      "trap": "real_log_rpow",
+      "operand_key": "^ c",
+      "guarded_obligation": "real_log_rpow (`^ c`) inside `ConsecutiveComposites.AtomicLiteratureHyp`",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number power in the equation of Bennett, with natural base and exponent; not a real power or a logarithm."
+    },
+    {
+      "decl": "ConsecutiveComposites.AtomicLiteratureHyp",
+      "trap": "real_log_rpow",
+      "operand_key": "^ l",
+      "guarded_obligation": "real_log_rpow (`^ l`) inside `ConsecutiveComposites.AtomicLiteratureHyp`",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number power in the equation of Bennett, with natural base and exponent; not a real power or a logarithm."
+    },
+    {
+      "decl": "ConsecutiveComposites.AtomicLiteratureHyp",
+      "trap": "real_div",
+      "operand_key": "(25 * (Real.log x) ^ 2)",
+      "guarded_obligation": "real_div (`(25 * (Real.log x) ^ 2)`) inside `ConsecutiveComposites.AtomicLiteratureHyp`",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The denominator is positive: the field assumes x at least 3800000, so log x is positive."
+    },
+    {
+      "decl": "ConsecutiveComposites.AtomicLiteratureHyp",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.log",
+      "guarded_obligation": "real_log_rpow (`Real.log`) inside `ConsecutiveComposites.AtomicLiteratureHyp`",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every argument exceeds one: x is at least 3800000, k at least 200 and y at least two in the fields concerned."
+    },
+    {
+      "decl": "ConsecutiveComposites.AtomicLiteratureHyp",
+      "trap": "real_div",
+      "operand_key": "Real.log",
+      "guarded_obligation": "real_div (`Real.log`) inside `ConsecutiveComposites.AtomicLiteratureHyp`",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The denominators log k and log y are positive: the fields assume k at least 200 and y at least two."
+    },
+    {
+      "decl": "ConsecutiveComposites.IsRoughDeletedPowerWindow",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "The upper end m + k - 2 of the range that contains T.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation when m + k is at least two, which the convention of the paper gives: a window has k at least two. When m + k is below two the truncated end is zero, the range that starts just above m is empty, and T is empty."
+    },
+    {
+      "decl": "ConsecutiveComposites.IsRoughDeletedPowerWindow",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "The upper end m + k - 1 of the window.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation when m + k is at least one, which the convention of the paper gives: a window has k at least two. When m and k are both zero the truncated end is zero and the window holds only zero."
+    },
+    {
+      "decl": "ConsecutiveComposites.Phase45BaseHyp",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "guarded_obligation": "The span b - a + 1 of a composite block in three of the five fields: once in the first, once in the third and twice in the fourth.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: each field quantifies over composite blocks, which have a below b by definition."
+    },
+    {
+      "decl": "ConsecutiveComposites.bajnok_thm_C8_refuted",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "Closed numerals: the subtraction is twenty-six minus two.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: both operands are numerals and the left one is larger."
+    },
+    {
+      "decl": "ConsecutiveComposites.ballCount",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "The index pairs run over the values from zero to l - 1.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The range starts at zero by design; the filter keeps the pairs whose sum is at most l - 1, so no admissible pair is left out."
+    },
+    {
+      "decl": "ConsecutiveComposites.ballCount",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "The bound l - 1 on the sum of the index pair.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation when l is at least one, the range in which the paper uses the ball count. When l is zero the index range is empty and the count is zero, whatever the truncated bound."
+    },
+    {
+      "decl": "ConsecutiveComposites.collisionCount",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "The fiber size minus one, summed over every type, including empty fibers.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Intentional truncation. The sum runs over all O-types, so an empty fiber gives 0 - 1 = 0 in the natural numbers. This implements the positive part max(n_tau - 1, 0) used in the manuscript, so R counts collisions exactly. Signed subtraction would give a different value (for example -2 for fiber sizes 1, 0, 0), and is not intended. In Lemma 15(a) the term is multiplied by n_tau, so both readings agree even when n_tau = 0."
+    },
+    {
+      "decl": "ConsecutiveComposites.diffSet",
+      "trap": "nat_sub",
+      "operand_key": "- p.2",
+      "guarded_obligation": "Subtraction of two elements of an additive commutative group.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The source-level scan flags the minus sign; the operation is group subtraction, not truncated subtraction of natural numbers."
+    },
+    {
+      "decl": "ConsecutiveComposites.gamma3",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "k - 1 inside gamma3 p k at its uses with k >= 4 and p a prime below k.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The definition takes unrestricted naturals. Every use (cube_nonzero_count_le_gamma3 and the Lemma 17 bound in lemmaC_complete, via primesBelowFinset k) has k >= 4 and p prime with p < k, so k - 1 >= 3 and no truncation occurs."
+    },
+    {
+      "decl": "ConsecutiveComposites.gamma3",
+      "trap": "nat_div",
+      "operand_key": "/ p",
+      "guarded_obligation": "(k - 1) / p inside gamma3 p k at its uses with k >= 4 and p a prime below k.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Floor division is the intended operation (the manuscript writes floor((k - 1)/p)). At every use p is prime, so p >= 2 and the denominator is never zero."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaP_packing_bound",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "The window upper end m + k - 1 with k at least two.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: the hypothesis on k makes m + k positive, so the natural-number subtraction is the ordinary one."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaS_distinct_class_sums",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "The window upper end m + k - 1 and the bound l - 1 on h, with k at least two and l at least three.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: the hypotheses on k and l make both left operands positive, so each natural-number subtraction is the ordinary one."
+    },
+    {
+      "decl": "ConsecutiveComposites.posCompWays",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "The arguments a - 1 and i - 1 of the binomial coefficient.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: the definition reaches this branch only when a and i are both non-zero."
+    },
+    {
+      "decl": "ConsecutiveComposites.primesBelowFinset",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "finset_range (`Finset.range`) inside `ConsecutiveComposites.primesBelowFinset`",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The range holds the integers from zero to k - 1 by design; the filter keeps the primes strictly below k."
+    },
+    {
+      "decl": "ConsecutiveComposites.signedCount",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "The number i of positive entries runs from zero to N.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The range has N + 1 terms by design, so i takes every value from zero to N."
+    },
+    {
+      "decl": "ConsecutiveComposites.signedCount",
+      "trap": "nat_sub",
+      "operand_key": "- i",
+      "guarded_obligation": "The number N - i of entries that are not positive.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: i runs over the range with N + 1 terms, so i is at most N."
+    },
+    {
+      "decl": "ConsecutiveComposites.theorem4_unconditional",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "guarded_obligation": "The span b - a + 1 of a composite block, where a is below b.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: a composite block has a below b by definition, so b - a is the ordinary difference."
+    },
+    {
+      "decl": "ConsecutiveComposites.twoASubA",
+      "trap": "nat_sub",
+      "operand_key": "- p.2",
+      "guarded_obligation": "Subtraction of two elements of an additive commutative group.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The source-level scan flags the minus sign; the operation is group subtraction, not truncated subtraction of natural numbers."
+    },
+    {
+      "decl": "ConsecutiveComposites.weakCompWays",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "The argument m + b - 1 of the binomial coefficient.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: the definition reaches this branch only when m and b are both non-zero."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaC_complete",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Window upper end a + k - 1 in natural numbers and B = (3^(|S|+1) - 1) / 2.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: k is at least four and 3^(|S|+1) is at least three, so every left operand exceeds one."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaC_complete",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (S.card + 1)",
+      "guarded_obligation": "Natural-number power 3^(S.card + 1) scanned as an exponent operator.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number exponentiation on base three, not real rpow; always an odd integer at least three."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaC_complete",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "guarded_obligation": "Exact integer division of the even natural numbers 3^(|S|+1) - 1 and 3^(|S'|+1) + 1 by two.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Exact division with zero remainder because every power of three is odd."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaC_complete",
+      "trap": "nat_sub",
+      "operand_key": "- n0",
+      "guarded_obligation": "Integer subtraction - n0^2 in the inequalities (C2) and (C1).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Signed subtraction in Z (not truncated natural subtraction); negative right-hand sides are preserved as stated in Lemma 17."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaC_complete",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (S'.card + 1)",
+      "guarded_obligation": "Natural-number power 3^(S'.card + 1) inside the universal bound for V(k).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number exponentiation on base three, not real rpow; always an odd integer at least three."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaK_complete",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Window upper end m + k - 1, fiber decrement |F_tau| - 1, J = (l - 1) / 2, and l^|S| - 1.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation in m + k - 1, l - 1 and in the power of l minus one, because k is at least two, l at least three and the power at least one. For an empty fiber |F_tau| - 1 truncates to zero; the factor |F_tau| is then zero, so the product is zero in either reading."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaK_complete",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "guarded_obligation": "Floor division J = (l - 1) / 2.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches the paper definition J = floor((l - 1) / 2) exactly."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaK_complete",
+      "trap": "real_log_rpow",
+      "operand_key": "^ S.card",
+      "guarded_obligation": "Natural-number powers l^S.card and 3^S.card.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number exponentiation on positive integer bases, not real rpow."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaK_complete",
+      "trap": "nat_div",
+      "operand_key": "/ (2 * J)",
+      "guarded_obligation": "Floor division (l^|S| - 1) / (2 * J).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches the paper bound floor((l^j - 1) / (2 * J)) exactly, with positive divisor because l is at least three."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "Window upper end m + k - 1, factorial argument k - 1, exponent S.card - 1, and upper bound on s.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: k is at least two, and the third conjunct explicitly requires S.card to be at least one."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "nat_sub",
+      "operand_key": "- O.card",
+      "guarded_obligation": "Natural subtraction M.card - O.card in t = M.card - O.card - R.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches the paper definition t = max(0, k - D - |O| - R) verbatim."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "nat_sub",
+      "operand_key": "- R",
+      "guarded_obligation": "Natural subtraction (M.card - O.card) - R in t.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Matches the paper definition t = max(0, k - D - |O| - R) verbatim."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((k - 1).factorial.factorization p)",
+      "guarded_obligation": "Natural-number prime power p^(v_p((k-1)!)).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number exponentiation on prime bases p in O, not real rpow."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.log",
+      "guarded_obligation": "Real.log applied to positive integers u, p, g, k and to 1 / delta.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every argument is strictly positive (positive u, primes p, rough composites g, k at least two, and positive delta because every p in S is prime)."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "nat_sub",
+      "operand_key": "- M.card",
+      "guarded_obligation": "Natural subtraction k - M.card representing D = k - |M| in part (b).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: M is a subset of [m, m + k - 1], so M.card is at most k."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (S.card - 1)",
+      "guarded_obligation": "Natural-number power 2^(S.card - 1) = E in part (b).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number exponentiation on base two with S.card at least one."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "real_div",
+      "operand_key": "(p : ℝ)",
+      "guarded_obligation": "Division 1 / p over primes p in S.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every p in S is prime (S subset of primesBelowFinset k), so p is at least two and non-zero."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "real_div",
+      "operand_key": "δ",
+      "guarded_obligation": "Division 1 / delta in eta = log(1 / delta).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "delta = prod_{p in S} (1 - 1/p) is strictly positive because every p in S is at least two."
+    },
+    {
+      "decl": "ConsecutiveComposites.lemmaW_complete",
+      "trap": "real_div",
+      "operand_key": "((p : ℝ) - 1)",
+      "guarded_obligation": "Division log p / (p - 1) over primes p in S.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Every p in S is prime, so p - 1 is at least one and strictly positive."
+    },
+    {
+      "decl": "ConsecutiveComposites.instDecidablePredIsComposite",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidablePredIsComposite",
+      "guarded_obligation": "Standard DecidablePred instance for IsComposite in DefsAndWitnesses.lean.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Computable decidability instance agreeing definitionally with IsComposite (n at least four and not prime); does not alter any mathematical statement."
+    },
+    {
+      "decl": "ConsecutiveComposites.instDecidableIsCompositeBlock",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableIsCompositeBlock",
+      "guarded_obligation": "Standard Decidable instance for IsCompositeBlock in DefsAndWitnesses.lean.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Computable decidability instance agreeing definitionally with IsComposite a and IsComposite b and a < b; does not alter any mathematical statement."
+    },
+    {
+      "decl": "ConsecutiveComposites.l1BallCount",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "guarded_obligation": "Sum index i runs over Finset.range (J + 1), covering every integer from zero through J.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "By design, the range covers zero through J inclusive, matching the finite L1 ball count formula."
+    },
+    {
+      "decl": "ConsecutiveComposites.l1BallCount",
+      "trap": "classical_choose",
+      "operand_key": "Classical.choose",
+      "guarded_obligation": "Source-level scan flags the substring choose inside Nat.choose (binomial coefficient).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "This is the computable binomial coefficient Nat.choose, not Classical.choose."
+    }
+  ],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "thm_main",
+      "tex_label": "thm:main",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "assuming the seven cited published results, for a composite block (a, b) and l >= 3, P(a, b) is a perfect l-th power exactly when a = 4, b = 9 and l = 3",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.theorem1_unique_composite_power_from_literature",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; conditional solely on AtomicLiteratureHyp (the 7 published analytic and Diophantine theorems cited in Section 3.4 and not yet in Mathlib), with zero external compute certificates and zero unformalized original proof glue; no human referee yet.",
+      "artifact_ids": [],
+      "external_hypothesis": "seven published theorems",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The seven published theorems (Erdős and Selfridge 1975, Theorem 1; Bennett 2004, Theorem 1.2; Saradha and Shorey, two results; Dusart 2010, Proposition 6.8 and Theorem 6.9; the explicit Brun-Titchmarsh bound of Montgomery and Vaughan 1973) have no proof in Mathlib v4.35.0. The Lean theorem takes them as one explicit premise and proves everything else."
+    },
+    {
+      "id": "thm_reduction",
+      "tex_label": "thm:reduction",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "assuming (H1)-(H5), for a composite block (a, b) and l >= 3, P(a, b) is a perfect l-th power exactly when a = 4, b = 9 and l = 3",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.theorem5_unique_composite_power_from_phase45",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; conditional on the five fields of Phase45BaseHyp (which phase45BaseHyp_of_literature proves from AtomicLiteratureHyp); (a, b) is a composite block and l >= 3.",
+      "artifact_ids": [],
+      "external_hypothesis": "H1 to H5, which rest on seven published theorems",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The Lean theorem takes (H1)-(H5) as an explicit premise and proves everything else. (H1)-(H5) are themselves derived in Lean from seven published theorems that have no proof in Mathlib v4.35.0."
+    },
+    {
+      "id": "cor_interval",
+      "tex_label": "cor:interval",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "assuming (H1)-(H5), for 2 <= u <= v with at least two composites in [u, v], P(u, v) is a perfect l-th power with l >= 3 exactly when u is 2, 3 or 4, v = 9 and l = 3",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.theorem5_interval_endpoints_from_phase45",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; conditional on Phase45BaseHyp (and theorem1_interval_endpoints_from_literature derives the same interval characterization solely from AtomicLiteratureHyp).",
+      "artifact_ids": [],
+      "external_hypothesis": "H1 to H5, which rest on seven published theorems",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The Lean theorem takes (H1)-(H5) as an explicit premise and proves everything else. (H1)-(H5) are themselves derived in Lean from seven published theorems that have no proof in Mathlib v4.35.0."
+    },
+    {
+      "id": "thm_box",
+      "tex_label": "thm:box",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "for q = 4 and 5 <= k <= 2184, or q prime with 5 <= q <= 109 and 5 <= k <= 318, and m > k^q, no rough-deleted window (m, k, T) has a perfect q-th power product",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.theoremG_unconditional",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; no hypothesis beyond the stated ranges.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_blocks",
+      "tex_label": "cor:blocks",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "for (q, k) in the finite box, a composite block of span k with a > k^q has no perfect q-th power product",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.theorem4_unconditional",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; no hypothesis beyond the stated ranges.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_upstream",
+      "tex_label": "prop:upstream",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "assuming the seven cited published results, hypotheses (H1)-(H5) are true",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.phase45BaseHyp_of_literature",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; conditional solely on AtomicLiteratureHyp (7 published theorems not yet in Mathlib), discharging all five hypotheses (H1)-(H5) and all five Phase-5 computations inside Lean's pure kernel with zero external compute certificates; no human referee yet.",
+      "artifact_ids": [],
+      "external_hypothesis": "seven published theorems",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The seven published theorems (Erdős and Selfridge 1975, Theorem 1; Bennett 2004, Theorem 1.2; Saradha and Shorey, two results; Dusart 2010, Proposition 6.8 and Theorem 6.9; the explicit Brun-Titchmarsh bound of Montgomery and Vaughan 1973) have no proof in Mathlib v4.35.0. The Lean theorem takes them as one explicit premise and proves everything else."
+    },
+    {
+      "id": "thm_packing",
+      "tex_label": "thm:packing",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "for l >= 3, k >= 2, m > k^l, a subset F of a rough window set M whose classes are supported on S has |F| <= nu_l(|S|)",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.lemmaP_packing_bound",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; hypotheses as stated in the theorem.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_sharp",
+      "tex_label": "thm:sharp",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "every B_3 set A in (Z/4Z)^3 has |A| <= 4",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.b3Set_zmod4_cube_card_le_four",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; no hypothesis beyond the B_3 property.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_bajnok",
+      "tex_label": "prop:bajnok",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "some B_3 set A in Z/13Z has |2A - A| + |A - A| > 13 and |A|^3 > 2 * 13 - 2",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.bajnok_thm_C8_refuted",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; closed existence statement.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_witness",
+      "tex_label": "lem:witness",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "(4, 9) is a composite block, P(4, 9) = 12^3, and P(4, 9) is not a perfect l-th power for any l >= 4",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.witness_4_9_cube",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; closed statement.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_small",
+      "tex_label": "prop:small",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "for a composite block with b <= 500 and l >= 3, P(a, b) is a perfect l-th power exactly when a = 4, b = 9 and l = 3",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.unique_composite_power_le_500",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; kernel computation over the stated range.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_square",
+      "tex_label": "lem:square",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "(14, 21) is a composite block, P(14, 21) = 5040^2, and P(14, 21) is not a perfect l-th power for any l >= 3",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.witness_14_21_square",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; closed statement.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_S",
+      "tex_label": "lem:S",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "for l >= 3, k >= 2, m > k^l and 1 <= h <= l - 1, two multisets of h elements of a rough window set M with the same class sum are equal",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.lemmaS_distinct_class_sums",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib; hypotheses as stated in the lemma.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_K",
+      "tex_label": "lem:K",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "for l >= 3, collision bounds (a), (b), (c) for the types of the members of a power block with a > k^l",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.lemmaK_complete",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib (lemmaK_complete in PaperLemmasComplete.lean proves parts (a), (b), and (c) in a single conjunction from lemmaK_a, lemmaK_a_collisions, lemmaK_b, and lemmaK_c).",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_W",
+      "tex_label": "lem:W",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "for l >= 3, the size-weighted inequality and its forms (a) and (b) for a power block with a > k^l",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.lemmaW_complete",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel with Mathlib (lemmaW_complete in PaperLemmasComplete.lean proves eq. (W0), part (a) at full generality via lemmaW_a, and part (b) via lemmaW_b_analytic in a single conjunction).",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_C",
+      "tex_label": "lem:C",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "for k >= 4, the count inequalities for a cube block with a > k^3, and 2D >= V(k)",
+      "tier": "lean_kernel",
+      "lean_decl": "ConsecutiveComposites.lemmaC_complete",
+      "partial_lean_decl": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "open_problem": "ConsecutiveCompositesChallenge.CubeRoughWindowConjecture",
+      "assumptions": "Lean 4 kernel with Mathlib (lemmaC_complete in PaperLemmasComplete.lean proves (C2), (C1), and 2D >= V(k) in a single conjunction from lemmaC_cube_count and lemmaC_cube_V).",
+      "artifact_ids": []
+    },
+    {
+      "id": "conj_squares",
+      "tex_label": "conj:squares",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "(14, 21) is the only composite block whose product is a perfect square",
+      "tier": "open",
+      "lean_decl": "",
+      "partial_lean_decl": "",
+      "assumptions": "Open; neither proved nor formalized.",
+      "artifact_ids": []
+    },
+    {
+      "id": "conj_rough",
+      "tex_label": "conj:rough",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "no rough-deleted window with l >= 3, k >= 2, m > k^l has a perfect l-th power product",
+      "tier": "open",
+      "lean_decl": "",
+      "partial_lean_decl": "",
+      "assumptions": "Open; proved in Lean only on the finite box.",
+      "artifact_ids": []
+    }
+  ]
+}

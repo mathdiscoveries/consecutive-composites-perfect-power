@@ -1,0 +1,32 @@
+class all l >= 3 (budget of l = 4): spans 4..300000 not excluded: 2179, largest 2184; report says count 2179, largest 2184: OK
+   every span 2185 <= k <= 300000 is excluded: True
+   smallest excluded span: 2178 ; not excluded spans above 250: 251 252 253 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 294 295 296 297 298 299 300 301 302 303 304 305 306 307 308 309 310 311 312 313 314 315 316 317 318 319 320 321 322 323 324 325 326 327 328 329 330 331 332 333 334 335 336 337 338 339 340 341 342 343 344 345 346 347 348 349 350
+   k=2185: best margin 5.2651 (m1=4), = 0.000313 k log k
+   k=2187: best margin 1.3357 (m1=4), = 0.000079 k log k
+   k=10000: best margin 1368.3617 (m1=4), = 0.014857 k log k
+   k=100000: best margin 53985.6153 (m1=6), = 0.046891 k log k
+   k=300000: best margin 197466.7061 (m1=6), = 0.052192 k log k
+class odd l >= 5 (budget of l = 5): spans 4..300000 not excluded: 293, largest 318; report says count 293, largest 318: OK
+   every span 319 <= k <= 300000 is excluded: True
+   smallest excluded span: 257 ; not excluded spans above 250: 251 252 253 254 255 256 258 259 260 261 262 264 265 267 268 270 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 294 295 296 297 298 299 315 318
+   k=319: best margin 1.9418 (m1=4), = 0.001056 k log k
+   k=321: best margin 10.5967 (m1=4), = 0.005720 k log k
+   k=2185: best margin 1207.7413 (m1=5), = 0.071884 k log k
+   k=2187: best margin 1204.0380 (m1=5), = 0.071589 k log k
+   k=10000: best margin 7344.4239 (m1=7), = 0.079741 k log k
+   k=100000: best margin 121578.8837 (m1=9), = 0.105602 k log k
+   k=300000: best margin 411177.5934 (m1=10), = 0.108678 k log k
+class l = 3: spans 4..300000 not excluded: 274, largest 320; report says count None, largest 320: OK
+   every span 321 <= k <= 300000 is excluded: True
+   smallest excluded span: 211 ; not excluded spans above 250: 252 253 255 273 275 276 278 279 280 282 283 284 285 286 287 288 289 291 292 294 295 297 314 315 316 318 319 320
+   k=321: best margin 6.7333 (m1=3), = 0.003634 k log k
+   k=2185: best margin 805.3837 (m1=5), = 0.047936 k log k
+   k=2187: best margin 801.6473 (m1=5), = 0.047664 k log k
+   k=10000: best margin 5203.4903 (m1=6), = 0.056496 k log k
+   k=100000: best margin 91153.4516 (m1=7), = 0.079175 k log k
+   k=300000: best margin 320514.7853 (m1=8), = 0.084715 k log k
+ALL OK
+
+real	0m27.813s
+user	0m3.624s
+sys	0m0.464s

@@ -1,0 +1,3 @@
+HIT m=4 n=9 members=4 expgcd=3
+HIT m=14 n=21 members=6 expgcd=2
+DONE brute N=10000000 pairs=210976052 no_single_exponent=22 hits=2

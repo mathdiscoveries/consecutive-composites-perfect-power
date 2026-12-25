@@ -1,0 +1,8 @@
+Lemma 1, 22 <= n <= 62, integers with no prime in (n/3, n/2]: []
+3-smooth a, a+1 with a <= 10^6: a in [1, 2, 3, 8]
+5-smooth a, a+1, a+2 with a <= 10^6: a in [1, 2, 3, 4, 8]
+spans 2 <= k <= 199 with neither bound: [3, 5]
+largest M(k), 2 <= k <= 199 (M, k): (1904, 11)
+largest gap after a prime p < 2010760 (gap, p): (148, 2010733)
+primes p < 2010760 with gap g >= 101 and p < 50 g: []
+failures: []

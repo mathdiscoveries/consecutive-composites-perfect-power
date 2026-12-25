@@ -1,0 +1,809 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "witness_identities",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d_star_319",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "signed_ball_example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_exact_tiling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "corp1_example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z4_cube_b3_witness",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bajnok_counterexample",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h1_step2_doubled_prime_trap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h1_step4_gap_contradiction",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h1_step4_log_200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h1_step5_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h1_step6_exhaustion_2102",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "brute_pairs_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h4_exponent_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "span24_example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tail_and_shorey_constants",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_example_inputs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_artifact_counts",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "box_k4_max",
+      "note": "input_param:fourth-power box upper span",
+      "raw": "2184"
+    },
+    {
+      "key": "box_kprime_max",
+      "note": "input_param:prime-exponent box upper span",
+      "raw": "318"
+    },
+    {
+      "key": "brute_limit",
+      "note": "input_param:archived brute.c limit",
+      "raw": "10000000"
+    },
+    {
+      "key": "corp1_k_ex",
+      "note": "input_param:worked example span",
+      "raw": "124"
+    },
+    {
+      "key": "step2_upper",
+      "note": "input_param:3 * Dusart Prop 6.8 cutoff 3,800,000",
+      "raw": "11400000"
+    },
+    {
+      "key": "step4_p_limit",
+      "note": "input_param:Dusart cutoff",
+      "raw": "3800000"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "box_table_q4": "$q = 4$ & $5 \\le k \\le 5$ & $1$ & packing on $2$ primes & \\texttt{no\\_rough\\_deleted\\_power\\_span\\_5} \\\\\n$q = 4$ & $6 \\le k \\le 6$ & $1$ & active-set count & \\texttt{lemmaX\\_infeasible\\_four\\_6} \\\\\n$q = 4$ & $7 \\le k \\le 7$ & $1$ & active-set count & \\texttt{lemmaX\\_infeasible\\_ge\\_four\\_7} \\\\\n$q = 4$ & $8 \\le k \\le 8$ & $1$ & residue sieve & \\texttt{lemmaX\\_infeasible\\_four\\_8} \\\\\n$q = 4$ & $9 \\le k \\le 25$ & $17$ & certificate & \\texttt{lemmaX\\_infeasible\\_ge\\_four\\_9\\_to\\_25} \\\\\n$q = 4$ & $26 \\le k \\le 85$ & $60$ & certificate & \\texttt{lemmaX\\_infeasible\\_four\\_26\\_to\\_85} \\\\\n$q = 4$ & $86 \\le k \\le 1307$ & $1222$ & Corollary P1 & \\texttt{corP1\\_excludes\\_four\\_86\\_to\\_1307} \\\\\n$q = 4$ & $1308 \\le k \\le 2184$ & $877$ & Lemma C4 & \\texttt{corC4\\_excludes\\_four\\_1308\\_to\\_2184} \\\\",
+    "box_table_qp": "$5 \\le q \\le 109$ & $5 \\le k \\le 5$ & $27$ & packing on $2$ primes & \\texttt{no\\_rough\\_deleted\\_power\\_span\\_5} \\\\\n$5 \\le q \\le 109$ & $6 \\le k \\le 6$ & $27$ & residue sieve & \\texttt{lemmaX\\_infeasible\\_primes\\_6} \\\\\n$5 \\le q \\le 109$ & $7 \\le k \\le 7$ & $27$ & active-set count & \\texttt{lemmaX\\_infeasible\\_ge\\_four\\_7} \\\\\n$5 \\le q \\le 13$ & $8 \\le k \\le 8$ & $4$ & residue sieve & \\texttt{lemmaX\\_infeasible\\_primes\\_5\\_to\\_13\\_8} \\\\\n$17 \\le q \\le 109$ & $8 \\le k \\le 8$ & $23$ & certificate & \\texttt{lemmaX\\_infeasible\\_primes\\_17\\_to\\_109\\_8} \\\\\n$5 \\le q \\le 109$ & $9 \\le k \\le 25$ & $459$ & certificate & \\texttt{lemmaX\\_infeasible\\_ge\\_four\\_9\\_to\\_25} \\\\\n$5 \\le q \\le 109$ & $26 \\le k \\le 318$ & $7911$ & Corollary P1 & \\texttt{corP1\\_excludes\\_all\\_primes\\_26\\_to\\_318} \\\\",
+    "nu_table": "$4$ & $1$ & $2$ & $3$ & $5$ & $8$ & $12$ & $20$ & $32$ & $51$ & $80$ & $128$ \\\\\n$5$ & $1$ & $2$ & $3$ & $4$ & $7$ & $10$ & $16$ & $24$ & $35$ & $53$ & $79$ \\\\\n$7$ & $1$ & $2$ & $3$ & $4$ & $6$ & $9$ & $12$ & $17$ & $24$ & $34$ & $46$ \\\\\n$11$ & $1$ & $2$ & $3$ & $4$ & $6$ & $8$ & $10$ & $13$ & $17$ & $22$ & $28$ \\\\\n$13$ & $1$ & $2$ & $3$ & $4$ & $6$ & $7$ & $10$ & $13$ & $16$ & $20$ & $25$ \\\\\n$109$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $8$ & $9$ & $11$ & $12$ & $14$ \\\\"
+  },
+  "values": {
+    "blocks_le_2102": {
+      "auxiliary": false,
+      "key": "blocks_le_2102",
+      "note": "composite blocks b <= 2102",
+      "ratio": null,
+      "raw": "1590436",
+      "tex": "1{,}590{,}436",
+      "word": null
+    },
+    "blocks_le_500": {
+      "auxiliary": false,
+      "key": "blocks_le_500",
+      "note": "composite blocks b <= 500",
+      "ratio": null,
+      "raw": "81406",
+      "tex": "81{,}406",
+      "word": "eighty-one thousand four hundred six"
+    },
+    "box1_fake_n": {
+      "auxiliary": false,
+      "key": "box1_fake_n",
+      "note": "2^3 * 101 ignored by primes <= 100",
+      "ratio": null,
+      "raw": "808",
+      "tex": "808",
+      "word": "eight hundred eight"
+    },
+    "box_k4_count": {
+      "auxiliary": false,
+      "key": "box_k4_count",
+      "note": "spans 5..2184 for q=4",
+      "ratio": null,
+      "raw": "2180",
+      "tex": "2180",
+      "word": "two thousand one hundred eighty"
+    },
+    "box_k4_max": {
+      "auxiliary": false,
+      "key": "box_k4_max",
+      "note": "input_param:fourth-power box upper span",
+      "ratio": null,
+      "raw": "2184",
+      "tex": "2184",
+      "word": "two thousand one hundred eighty-four"
+    },
+    "box_kprime_count": {
+      "auxiliary": false,
+      "key": "box_kprime_count",
+      "note": "spans 5..318 for prime q",
+      "ratio": null,
+      "raw": "314",
+      "tex": "314",
+      "word": "three hundred fourteen"
+    },
+    "box_kprime_max": {
+      "auxiliary": false,
+      "key": "box_kprime_max",
+      "note": "input_param:prime-exponent box upper span",
+      "ratio": null,
+      "raw": "318",
+      "tex": "318",
+      "word": "three hundred eighteen"
+    },
+    "box_prime_pairs": {
+      "auxiliary": false,
+      "key": "box_prime_pairs",
+      "note": "27 * 314",
+      "ratio": null,
+      "raw": "8478",
+      "tex": "8478",
+      "word": "eight thousand four hundred seventy-eight"
+    },
+    "box_q_17_109_count": {
+      "auxiliary": false,
+      "key": "box_q_17_109_count",
+      "note": "primes in [17,109]",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "box_q_5_13_count": {
+      "auxiliary": false,
+      "key": "box_q_5_13_count",
+      "note": "primes in [5,13]",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "box_q_max": {
+      "auxiliary": false,
+      "key": "box_q_max",
+      "note": "largest prime exponent in Theorem box",
+      "ratio": null,
+      "raw": "109",
+      "tex": "109",
+      "word": "one hundred nine"
+    },
+    "box_q_prime_count": {
+      "auxiliary": false,
+      "key": "box_q_prime_count",
+      "note": "primes in [5,109]",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "box_total_pairs": {
+      "auxiliary": false,
+      "key": "box_total_pairs",
+      "note": "2180 + 8478",
+      "ratio": null,
+      "raw": "10658",
+      "tex": "10{,}658",
+      "word": "ten thousand six hundred fifty-eight"
+    },
+    "brute_limit": {
+      "auxiliary": false,
+      "key": "brute_limit",
+      "note": "input_param:archived brute.c limit",
+      "ratio": null,
+      "raw": "10000000",
+      "tex": "10{,}000{,}000",
+      "word": null
+    },
+    "brute_total_pairs": {
+      "auxiliary": false,
+      "key": "brute_total_pairs",
+      "note": "C(composites <= 10^7, 2)",
+      "ratio": null,
+      "raw": "43575028620490",
+      "tex": "43{,}575{,}028{,}620{,}490",
+      "word": null
+    },
+    "comps_le_2102": {
+      "auxiliary": false,
+      "key": "comps_le_2102",
+      "note": "composites <= 2102",
+      "ratio": null,
+      "raw": "1784",
+      "tex": "1784",
+      "word": "one thousand seven hundred eighty-four"
+    },
+    "comps_le_500": {
+      "auxiliary": false,
+      "key": "comps_le_500",
+      "note": "composites <= 500",
+      "ratio": null,
+      "raw": "404",
+      "tex": "404",
+      "word": "four hundred four"
+    },
+    "corp1_h_ex": {
+      "auxiliary": false,
+      "key": "corp1_h_ex",
+      "note": "even elements in span 124",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "corp1_k_ex": {
+      "auxiliary": false,
+      "key": "corp1_k_ex",
+      "note": "input_param:worked example span",
+      "ratio": null,
+      "raw": "124",
+      "tex": "124",
+      "word": "one hundred twenty-four"
+    },
+    "corp1_lhs_ex": {
+      "auxiliary": false,
+      "key": "corp1_lhs_ex",
+      "note": "even-element Corollary P1 LHS at k=124, j=5",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "cube_prod": {
+      "auxiliary": false,
+      "key": "cube_prod",
+      "note": "4*6*8*9",
+      "ratio": null,
+      "raw": "1728",
+      "tex": "1728",
+      "word": "one thousand seven hundred twenty-eight"
+    },
+    "cube_root": {
+      "auxiliary": false,
+      "key": "cube_root",
+      "note": "cube root of 1728",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "d_star_319": {
+      "auxiliary": false,
+      "key": "d_star_319",
+      "note": "D*(319), equal to the bound for D in the first Lean interval",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "four_pow_5": {
+      "auxiliary": false,
+      "key": "four_pow_5",
+      "note": "4^5",
+      "ratio": null,
+      "raw": "1024",
+      "tex": "1024",
+      "word": "one thousand twenty-four"
+    },
+    "lean_binder_examples": {
+      "auxiliary": false,
+      "key": "lean_binder_examples",
+      "note": "Lean example inputs that satisfy every hypothesis",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "lean_domain_examples": {
+      "auxiliary": false,
+      "key": "lean_domain_examples",
+      "note": "Lean example inputs that leave out the assumed results",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "lean_external_artifacts": {
+      "auxiliary": false,
+      "key": "lean_external_artifacts",
+      "note": "external compute certificates in trust-boundary.json",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "lean_main_conditional": {
+      "auxiliary": false,
+      "key": "lean_main_conditional",
+      "note": "count of main results proved in Lean given published results",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "lean_main_proved": {
+      "auxiliary": false,
+      "key": "lean_main_proved",
+      "note": "count of main results proved in Lean with no assumed result",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "lean_main_ratio": {
+      "auxiliary": false,
+      "key": "lean_main_ratio",
+      "note": "main results proved in Lean with no assumed result",
+      "ratio": "4 of 7",
+      "raw": "4/7",
+      "tex": "4 of 7",
+      "word": null
+    },
+    "lean_main_total": {
+      "auxiliary": false,
+      "key": "lean_main_total",
+      "note": "total main results in trust-boundary.json",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "lean_public_theorems": {
+      "auxiliary": false,
+      "key": "lean_public_theorems",
+      "note": "declarations in axioms-draft2.out",
+      "ratio": null,
+      "raw": "385",
+      "tex": "385",
+      "word": "three hundred eighty-five"
+    },
+    "lean_source_files": {
+      "auxiliary": false,
+      "key": "lean_source_files",
+      "note": "source files in VerifyDraft2 closure",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "lean_std_axiom_theorems": {
+      "auxiliary": false,
+      "key": "lean_std_axiom_theorems",
+      "note": "standard-axiom declarations",
+      "ratio": null,
+      "raw": "377",
+      "tex": "377",
+      "word": "three hundred seventy-seven"
+    },
+    "lean_zero_axiom_theorems": {
+      "auxiliary": false,
+      "key": "lean_zero_axiom_theorems",
+      "note": "zero-axiom declarations",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "lk_12": {
+      "auxiliary": false,
+      "key": "lk_12",
+      "note": "L(12)",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "lk_14": {
+      "auxiliary": false,
+      "key": "lk_14",
+      "note": "L(14)",
+      "ratio": null,
+      "raw": "59",
+      "tex": "59",
+      "word": "fifty-nine"
+    },
+    "lk_7": {
+      "auxiliary": false,
+      "key": "lk_7",
+      "note": "L(7)",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "max_lk": {
+      "auxiliary": false,
+      "key": "max_lk",
+      "note": "max L(k) over 7 <= k <= 2184",
+      "ratio": null,
+      "raw": "110",
+      "tex": "110",
+      "word": "one hundred ten"
+    },
+    "n_30_1": {
+      "auxiliary": false,
+      "key": "n_30_1",
+      "note": "N(30, 1)",
+      "ratio": null,
+      "raw": "-13",
+      "tex": "-13",
+      "word": "minus thirteen"
+    },
+    "n_8_0": {
+      "auxiliary": false,
+      "key": "n_8_0",
+      "note": "N(8, 0)",
+      "ratio": null,
+      "raw": "-5",
+      "tex": "-5",
+      "word": "minus five"
+    },
+    "nu_4_3": {
+      "auxiliary": false,
+      "key": "nu_4_3",
+      "note": "nu_4(3)",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "nu_4_5": {
+      "auxiliary": false,
+      "key": "nu_4_5",
+      "note": "nu_4(5)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "primorial_11": {
+      "auxiliary": false,
+      "key": "primorial_11",
+      "note": "2*3*5*7*11",
+      "ratio": null,
+      "raw": "2310",
+      "tex": "2310",
+      "word": "two thousand three hundred ten"
+    },
+    "primorial_13": {
+      "auxiliary": false,
+      "key": "primorial_13",
+      "note": "2*3*5*7*11*13",
+      "ratio": null,
+      "raw": "30030",
+      "tex": "30{,}030",
+      "word": "thirty thousand thirty"
+    },
+    "primorial_7": {
+      "auxiliary": false,
+      "key": "primorial_7",
+      "note": "2*3*5*7",
+      "ratio": null,
+      "raw": "210",
+      "tex": "210",
+      "word": "two hundred ten"
+    },
+    "shorey_den": {
+      "auxiliary": false,
+      "key": "shorey_den",
+      "note": "denominator of Shorey theta at ell=3",
+      "ratio": null,
+      "raw": "56",
+      "tex": "56",
+      "word": "fifty-six"
+    },
+    "shorey_num": {
+      "auxiliary": false,
+      "key": "shorey_num",
+      "note": "numerator of Shorey theta at ell=3",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "span24_B": {
+      "auxiliary": false,
+      "key": "span24_B",
+      "note": "(3^3 - 1)/2",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "span24_H": {
+      "auxiliary": false,
+      "key": "span24_H",
+      "note": "H at span 24, j=2",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "span24_nplus": {
+      "auxiliary": false,
+      "key": "span24_nplus",
+      "note": "n+ at span 24, j=2",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "span24_rhs_signed": {
+      "auxiliary": false,
+      "key": "span24_rhs_signed",
+      "note": "signed RHS at span 24",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "span24_rhs_trunc": {
+      "auxiliary": false,
+      "key": "span24_rhs_trunc",
+      "note": "truncated RHS at span 24",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "span24_two_k": {
+      "auxiliary": false,
+      "key": "span24_two_k",
+      "note": "2*24",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "span24_u": {
+      "auxiliary": false,
+      "key": "span24_u",
+      "note": "inner uncovered positions at span 24",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "square_prod": {
+      "auxiliary": false,
+      "key": "square_prod",
+      "note": "14*15*16*18*20*21",
+      "ratio": null,
+      "raw": "25401600",
+      "tex": "25{,}401{,}600",
+      "word": null
+    },
+    "square_root": {
+      "auxiliary": false,
+      "key": "square_root",
+      "note": "sqrt of 25,401,600",
+      "ratio": null,
+      "raw": "5040",
+      "tex": "5040",
+      "word": "five thousand forty"
+    },
+    "step2_upper": {
+      "auxiliary": false,
+      "key": "step2_upper",
+      "note": "input_param:3 * Dusart Prop 6.8 cutoff 3,800,000",
+      "ratio": null,
+      "raw": "11400000",
+      "tex": "11{,}400{,}000",
+      "word": null
+    },
+    "step4_dusart_denom": {
+      "auxiliary": false,
+      "key": "step4_dusart_denom",
+      "note": "25 * 15^2",
+      "ratio": null,
+      "raw": "5625",
+      "tex": "5625",
+      "word": "five thousand six hundred twenty-five"
+    },
+    "step4_e_bound": {
+      "auxiliary": false,
+      "key": "step4_e_bound",
+      "note": "ceil(exp(500/99))",
+      "ratio": null,
+      "raw": "157",
+      "tex": "157",
+      "word": "one hundred fifty-seven"
+    },
+    "step4_max_g": {
+      "auxiliary": false,
+      "key": "step4_max_g",
+      "note": "max gap g below 3.8M",
+      "ratio": null,
+      "raw": "148",
+      "tex": "148",
+      "word": "one hundred forty-eight"
+    },
+    "step4_min_p": {
+      "auxiliary": false,
+      "key": "step4_min_p",
+      "note": "min p^- with gap >= 101 below 3.8M",
+      "ratio": null,
+      "raw": "370261",
+      "tex": "370{,}261",
+      "word": "three hundred seventy thousand two hundred sixty-one"
+    },
+    "step4_p_limit": {
+      "auxiliary": false,
+      "key": "step4_p_limit",
+      "note": "input_param:Dusart cutoff",
+      "ratio": null,
+      "raw": "3800000",
+      "tex": "3{,}800{,}000",
+      "word": null
+    },
+    "step4_slope_g": {
+      "auxiliary": false,
+      "key": "step4_slope_g",
+      "note": "158",
+      "ratio": null,
+      "raw": "158",
+      "tex": "158",
+      "word": "one hundred fifty-eight"
+    },
+    "step4_slope_half": {
+      "auxiliary": false,
+      "key": "step4_slope_half",
+      "note": "79",
+      "ratio": null,
+      "raw": "79",
+      "tex": "79",
+      "word": "seventy-nine"
+    },
+    "step4_two_e": {
+      "auxiliary": false,
+      "key": "step4_two_e",
+      "note": "2 * 157",
+      "ratio": null,
+      "raw": "314",
+      "tex": "314",
+      "word": "three hundred fourteen"
+    },
+    "step5_argmax_k": {
+      "auxiliary": false,
+      "key": "step5_argmax_k",
+      "note": "span attaining max a in Step 5",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "step5_max_a": {
+      "auxiliary": false,
+      "key": "step5_max_a",
+      "note": "max start a in Step 5",
+      "ratio": null,
+      "raw": "1904",
+      "tex": "1904",
+      "word": "one thousand nine hundred four"
+    },
+    "step5_max_b": {
+      "auxiliary": false,
+      "key": "step5_max_b",
+      "note": "best_a + 198",
+      "ratio": null,
+      "raw": "2102",
+      "tex": "2102",
+      "word": "two thousand one hundred two"
+    },
+    "tail_E": {
+      "auxiliary": false,
+      "key": "tail_E",
+      "note": "2^5 = 32",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "tail_R": {
+      "auxiliary": false,
+      "key": "tail_R",
+      "note": "(4^6 - 2)/2 = 2047",
+      "ratio": null,
+      "raw": "2047",
+      "tex": "2047",
+      "word": "two thousand forty-seven"
+    },
+    "tail_delta_den": {
+      "auxiliary": false,
+      "key": "tail_delta_den",
+      "note": "denominator of prod_{p<=13}(1-1/p)",
+      "ratio": null,
+      "raw": "1001",
+      "tex": "1001",
+      "word": "one thousand one"
+    },
+    "tail_delta_num": {
+      "auxiliary": false,
+      "key": "tail_delta_num",
+      "note": "numerator of prod_{p<=13}(1-1/p)",
+      "ratio": null,
+      "raw": "192",
+      "tex": "192",
+      "word": "one hundred ninety-two"
+    },
+    "v0_3_ell5": {
+      "auxiliary": false,
+      "key": "v0_3_ell5",
+      "note": "|V_0(3)| at ell=5",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "v1_15_ell4": {
+      "auxiliary": false,
+      "key": "v1_15_ell4",
+      "note": "|V_1(15)| at ell=4",
+      "ratio": null,
+      "raw": "1590",
+      "tex": "1590",
+      "word": "one thousand five hundred ninety"
+    }
+  }
+}

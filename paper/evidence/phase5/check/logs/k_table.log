@@ -1,0 +1,24 @@
+ball(N, J) formula equals the direct count for N <= 6, J <= 5
+m1= 0 R3=0 R4=0 max_odd_l>=5=0 at l=5 report=0 tail=0 cap4=0 OK
+m1= 1 R3=1 R4=1 max_odd_l>=5=1 at l=5 report=1 tail=1 cap4=1 OK
+m1= 2 R3=4 R4=7 max_odd_l>=5=6 at l=5 report=6 tail=4 cap4=7 OK
+m1= 3 R3=13 R4=31 max_odd_l>=5=14 at l=5 report=14 tail=8 cap4=31 OK
+m1= 4 R3=40 R4=127 max_odd_l>=5=34 at l=5 report=34 tail=12 cap4=127 OK
+m1= 5 R3=121 R4=511 max_odd_l>=5=78 at l=5 report=78 tail=18 cap4=511 OK
+m1= 6 R3=364 R4=2047 max_odd_l>=5=174 at l=5 report=174 tail=24 cap4=2047 OK
+m1= 7 R3=1093 R4=8191 max_odd_l>=5=394 at l=5 report=394 tail=30 cap4=8191 OK
+m1= 8 R3=3280 R4=32767 max_odd_l>=5=882 at l=5 report=882 tail=36 cap4=32767 OK
+m1= 9 R3=9841 R4=131071 max_odd_l>=5=1974 at l=5 report=1974 tail=44 cap4=131071 OK
+m1=10 R3=29524 R4=524287 max_odd_l>=5=4418 at l=5 report=4418 tail=50 cap4=524287 OK
+m1=11 R3=88573 R4=2097151 max_odd_l>=5=9880 at l=5 report=9880 tail=60 cap4=2097151 OK
+m1=12 R3=265720 R4=8388607 max_odd_l>=5=22096 at l=5 report=22096 tail=68 cap4=8388607 OK
+m1=13 R3=797161 R4=33554431 max_odd_l>=5=49408 at l=5 report=49408 tail=78 cap4=33554431 OK
+m1=14 R3=2391484 R4=134217727 max_odd_l>=5=110484 at l=5 report=110484 tail=88 cap4=134217727 OK
+m1=15 R3=7174453 R4=536870911 max_odd_l>=5=247050 at l=5 report=247050 tail=98 cap4=536870911 OK
+m1=16 R3=21523360 R4=2147483647 max_odd_l>=5=552426 at l=5 report=552426 tail=108 cap4=2147483647 OK
+m1=17 R3=64570081 R4=8589934591 max_odd_l>=5=1235262 at l=5 report=1235262 tail=120 cap4=8589934591 OK
+ALL OK
+
+real	0m6.653s
+user	0m0.404s
+sys	0m0.037s

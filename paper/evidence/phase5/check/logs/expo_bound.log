@@ -1,0 +1,18 @@
+k=4: L = None (None: Lemma Q gives no bound)
+k=5: L = None (None: Lemma Q gives no bound)
+k=6: L = None (None: Lemma Q gives no bound)
+spans 7 .. 2184 with no L(k): []
+largest L(k): 110 at spans [8, 9]
+L(7), L(8), L(9), L(10) = 18 110 110 18
+max L on spans 10..30: 60
+L at the multiples of 100, 318 and 2184 : [9, 10, 11, 12, 13, 14, 15, 16]
+  L(100), L(318), L(2184) = 9 11 16
+spans 9.. 2184 where (a) excludes l = 4: [] count 0
+pairs (k, q), q prime >= 5, q < L(k), not excluded by (a): 510 for spans 7 .. 318 ; 478 for spans 9 .. 318
+  q = 5: 310 spans; q = 7: 64 spans, largest 285 ; q >= 11: 104 pairs on spans [9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 25] largest q 109 at spans [9]
+C(114,5) = 146803272 > 110^4 = 146410000 : True ; C(113,5) = 140364532 < 109^4 = 141158161 : True
+ALL OK
+
+real	2m28.687s
+user	0m12.557s
+sys	0m0.367s

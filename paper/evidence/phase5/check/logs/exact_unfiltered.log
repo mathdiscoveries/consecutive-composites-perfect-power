@@ -1,0 +1,26 @@
+2026-11-21T06:07:23Z
+k 4 primes 2 source all vectors 6 passE1 6 nodes 14 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 5 primes 2 source all vectors 6 passE1 5 nodes 15 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 6 primes 3 source all vectors 30 passE1 30 nodes 146 patterns_E1E2 24 patterns_E3 0 INFEASIBLE discards 7:22 31:2
+k 7 primes 3 source all vectors 30 passE1 24 nodes 78 patterns_E1E2 4 patterns_E3 0 INFEASIBLE discards 7:4
+k 8 primes 4 source all vectors 210 passE1 210 nodes 706 patterns_E1E2 112 patterns_E3 0 INFEASIBLE discards 13:108 19:4
+k 9 primes 4 source all vectors 210 passE1 195 nodes 587 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 10 primes 4 source all vectors 210 passE1 210 nodes 608 patterns_E1E2 16 patterns_E3 0 INFEASIBLE discards 13:16
+k 11 primes 4 source all vectors 210 passE1 190 nodes 468 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 12 primes 5 source all vectors 2310 passE1 2310 nodes 6476 patterns_E1E2 72 patterns_E3 0 INFEASIBLE discards 13:72
+k 13 primes 5 source all vectors 2310 passE1 2040 nodes 5018 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 14 primes 6 source all vectors 30030 passE1 30030 nodes 72678 patterns_E1E2 96 patterns_E3 0 INFEASIBLE discards 19:96
+k 15 primes 6 source all vectors 30030 passE1 28248 nodes 62688 patterns_E1E2 32 patterns_E3 0 INFEASIBLE discards 19:32
+k 16 primes 6 source all vectors 30030 passE1 30030 nodes 62326 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 17 primes 6 source all vectors 30030 passE1 28545 nodes 50053 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 18 primes 7 source all vectors 510510 passE1 510510 nodes 901826 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 19 primes 7 source all vectors 510510 passE1 465960 nodes 831140 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 20 primes 8 source all vectors 9699690 passE1 9699690 nodes 18006590 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 21 primes 8 source all vectors 9699690 passE1 9194790 nodes 15381296 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 22 primes 8 source all vectors 9699690 passE1 9699690 nodes 14678916 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+k 23 primes 8 source all vectors 9699690 passE1 9278940 nodes 13239796 patterns_E1E2 0 patterns_E3 0 INFEASIBLE discards
+2026-11-21T06:09:12Z
+
+real	1m50.046s
+user	0m52.293s
+sys	0m0.761s
