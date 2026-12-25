@@ -473,6 +473,16 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Related monograph by N. Saradha (S. Natarajan) logged in prior-work search (paywalled full text unread; bibliographic metadata and snippet consulted); surveys Erdős–Selfridge and Saradha–Shorey perfect-power problems including omitted-term products."
+  - title: "Squares in products from a block of consecutive integers"
+    authors:
+      - "R. Balasubramanian"
+      - "T. N. Shorey"
+    id: "https://doi.org/10.4064/aa-65-3-213-220"
+    type: paper
+    location: "Acta Arith. 65 (1993), 213-220"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read (pp. 213-220). Theorem 1 bounds k for squares with m > k^2 when few of the k integers are omitted, and sharpens Theorem 2 of Shorey 1987. It bears on the open square question (Conjecture 18); no compared theorem depends on it."
 
 related_formalizations: []
 

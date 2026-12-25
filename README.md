@@ -67,6 +67,7 @@ lake build Challenge Solution
 - **N. Saradha**, *"More variants of Erdős–Selfridge superelliptic curves and their rational points"* (`https://doi.org/10.1007/s13226-019-0328-5`) — Related background work logged in prior-work search (Indian J. Pure Appl. Math. (2019); paywalled full text unread, bibliographic metadata and snippet consulted); studies superelliptic curves with omitted indices.
 - **M. A. Bennett**, *"Powers from products of terms in progressions with gaps"* (`https://doi.org/10.4064/aa220811-13-9`) — Related background work logged in prior-work search (Acta Arith. (2023), Zbl 1564.11031; paywalled full text unread, zbMATH metadata and abstract consulted); treats one omitted term for 5 <= k <= 8 rather than arbitrary-span composite blocks.
 - **N. Saradha (S. Natarajan)**, *"Perfect Powers — An Ode to Erdős"* (`https://doi.org/10.1007/978-981-96-2599-4`) — Related monograph logged in prior-work search (Springer, 2025; paywalled full text unread, bibliographic metadata and snippet consulted); surveys Erdős–Selfridge and Saradha–Shorey perfect-power problems including omitted-term products.
+- **R. Balasubramanian, T. N. Shorey** (1993), *"Squares in products from a block of consecutive integers"* ([https://doi.org/10.4064/aa-65-3-213-220](https://doi.org/10.4064/aa-65-3-213-220))
 
 ## Provenance & Review Status
 
