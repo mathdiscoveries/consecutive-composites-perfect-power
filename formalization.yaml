@@ -45,14 +45,14 @@ sources:
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      The companion paper (version 2). It states and proves in writing every
+      The companion paper. It states and proves in writing every
       compared statement of this package, and this formalization proves
       4 of 7 main results (Theorem 5, Theorem 8, Theorem 9, Proposition 10)
       with no assumed result and the other 3 conditionally (Theorem 3 on
       (H1)-(H5); Theorem 1 and Proposition 7 on seven published theorems);
-      5 of the 8 proved abstract claims take no assumed result and 3 are
+      4 of the 7 proved abstract claims take no assumed result and 3 are
       conditional
-      (all 16 proved claims in version 2's trust boundary directly compared in
+      (all 16 proved claims in the paper's trust boundary directly compared in
       comparator.json, plus the interval form combining Corollary 4 and
       Proposition 7, the Theorem 9 sharpness witness, and the named
       Proposition 10 set bajnokA = {0, 1, 4}, giving 19 compared
@@ -460,10 +460,29 @@ sources:
       - "M. A. Bennett"
     id: "https://doi.org/10.4064/aa220811-13-9"
     type: "paper"
-    location: "Acta Arith. (2023), Zbl 1564.11031"
+    location: "Acta Arith. 210 (2023), 205-222, Zbl 1564.11031"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Related background work logged in prior-work search (paywalled full text unread; zbMATH metadata and abstract consulted); treats one omitted term for 5 <= k <= 8 rather than arbitrary-span composite blocks."
+  - title: "Squares in products from a block of consecutive integers"
+    authors:
+      - "R. Balasubramanian"
+      - "T. N. Shorey"
+    id: "https://doi.org/10.4064/aa-65-3-213-220"
+    type: "paper"
+    location: "Acta Arith. 65 (1993), 213-220"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Full text read (pp. 213-220). Theorem 1 bounds k for squares with m > k^2 when few of the k integers are omitted, and sharpens Theorem 2 of Shorey 1987. It bears on the open square question (Conjecture 18); no compared theorem depends on it."
+  - title: "Perfect powers and products of long arithmetic progressions"
+    authors:
+      - "M. Liu"
+    id: "https://doi.org/10.5281/zenodo.25227708"
+    type: "paper"
+    location: "Unrefereed preprint, version 1 (15 December 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Pages 1-4 and 27-29 read, other proofs not checked. Theorem 6 bounds from below, for large k, the number of terms to omit from k consecutive integers to leave a perfect power. No compared theorem depends on it."
   - title: "Perfect Powers — An Ode to Erdős"
     authors:
       - "Saradha Natarajan"
@@ -473,16 +492,43 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Related monograph by N. Saradha (S. Natarajan) logged in prior-work search (paywalled full text unread; bibliographic metadata and snippet consulted); surveys Erdős–Selfridge and Saradha–Shorey perfect-power problems including omitted-term products."
-  - title: "Squares in products from a block of consecutive integers"
+  - title: "A conjecture of Erdos, supersingular primes and short character sums"
     authors:
-      - "R. Balasubramanian"
-      - "T. N. Shorey"
-    id: "https://doi.org/10.4064/aa-65-3-213-220"
+      - "Michael A. Bennett"
+      - "Samir Siksek"
+    id: "arXiv:1709.01022"
     type: paper
-    location: "Acta Arith. 65 (1993), 213-220"
+    location: "https://arxiv.org/abs/1709.01022"
     relationship: background
     author_endorsement: not-contacted
-    note: "Full text read (pp. 213-220). Theorem 1 bounds k for squares with m > k^2 when few of the k integers are omitted, and sharpens Theorem 2 of Shorey 1987. It bears on the open square question (Conjecture 18); no compared theorem depends on it."
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Products of consecutive integers with unusual anatomy"
+    authors:
+      - "Terence Tao"
+    id: "arXiv:2603.27990"
+    type: paper
+    location: "https://arxiv.org/abs/2603.27990"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Perfect powers with small exponents from products of terms in progression"
+    authors:
+      - "Kyle Pratt"
+    id: "arXiv:2611.33008"
+    type: paper
+    location: "https://arxiv.org/abs/2611.33008"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "A conjecture of Erdős on products of terms in arithmetic progression"
+    authors:
+      - "Shisong Xu"
+    id: "arXiv:2612.26206"
+    type: paper
+    location: "https://arxiv.org/abs/2612.26206"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
@@ -490,8 +536,8 @@ status:
   scope: >-
     Pure-kernel formalization of all original mathematical proofs and
     computations in the companion paper (4 of 7 main results with no
-    assumed result and 3 conditionally; 5 and 3 of the 8 proved abstract
-    claims; 12 and 4 of the 16 proved claims in version 2's trust
+    assumed result and 3 conditionally; 4 and 3 of the 7 proved abstract
+    claims; 12 and 4 of the 16 proved claims in the paper's trust
     boundary, all 16 directly compared in comparator.json, plus the interval form of
     Theorem 1, the Theorem 9 sharpness witness, and the named Proposition 10
     set bajnokA = {0, 1, 4} = 19 compared statements;
@@ -536,25 +582,30 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
+    7 abstract claims are proved (3 of them conditionally); the eighth,
+    Conjecture 18 on squares, is open. Until December 25, 2026 the comment at
+    the top of Challenge.lean wrongly counted 8 proved abstract claims; only
+    that comment was changed.
     This package compares 19 statements in comparator.json covering all 7
-    main results (3 of them conditional), all 8 proved abstract claims (3
+    main results (3 of them conditional), all 7 proved abstract claims (3
     conditional), and all 16 proved claims (4 conditional: Theorems 1 and 3,
-    Corollary 4, and Proposition 7) in version 2's trust boundary (including Lemmas 15, 16, and 17 via
+    Corollary 4, and Proposition 7) in the paper's trust boundary (including Lemmas 15, 16, and 17 via
     lemmaK_complete, lemmaW_complete, and lemmaC_complete in
     PaperLemmasComplete.lean, plus the interval form of Theorem 1 combining
-    Corollary 4 and Proposition 7 and the explicit 4-element sharpness witness
-    b3Set_zmod4_cube_witness_four for Theorem 9; extending version 1's 5-of-7 /
+    Corollary 4 and Proposition 7, the explicit 4-element sharpness witness
+    b3Set_zmod4_cube_witness_four for Theorem 9, and the named Proposition 10
+    witness bajnokA_refutes_thm_C8; extending version 1's 5-of-7 /
     193-theorem Lean release). Version 1's Proposition 20 (recording stdout
     matches of 10 external C/Python scripts) is superseded and removed from
     version 2's trust boundary because every mathematical computation needed for

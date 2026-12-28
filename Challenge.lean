@@ -22,11 +22,11 @@ composite integers in `[a, b]`, composite blocks (`a < b`, both endpoints compos
 `l`-th powers, interior-rough-deleted windows, prime-exponent classes `classMod`, signed
 combination balls `ballCount` / `beta` / `nu`, `B_h`-sets, the five upstream reductions
 `Phase45BaseHyp`, and the 7-theorem published literature interface `AtomicLiteratureHyp`, together
-with 19 compared statements covering all 7 of 7 main results and all 8 of 8 proved abstract claims
-of the companion paper (all 16 proved claims in the companion paper Draft 2 trust boundary directly
-compared, plus the interval form of Theorem 1 combining Corollary 4 and Proposition 7 and the
-explicit 4-element sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9, and the named
-Proposition 10 counterexample `bajnokA = {0, 1, 4} ⊆ ZMod 13` with its facts).
+with 19 compared statements covering all 7 of 7 main results and all 7 of 7 proved abstract claims
+(3 of them conditional) of the companion paper (all 16 proved claims in the companion paper Draft 2
+trust boundary directly compared, plus the interval form of Theorem 1 combining Corollary 4 and
+Proposition 7 and the explicit 4-element sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9, and
+the named Proposition 10 counterexample `bajnokA = {0, 1, 4} ⊆ ZMod 13` with its facts).
 
 Scope, stated plainly:
 
