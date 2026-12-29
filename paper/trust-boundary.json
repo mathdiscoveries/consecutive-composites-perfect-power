@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Uniquely 4 * 6 * 8 * 9 = 12^3",
+  "paper_title": "Products of Consecutive Composite Integers as Perfect $\\ell$-th Powers ($\\ell \\ge 3$): Uniquely $4 \\cdot 6 \\cdot 8 \\cdot 9 = 12^3$",
   "human_referee_status": "unrefereed",
   "lean": {
     "enabled": true,
@@ -17,31 +17,31 @@
       "ConsecutiveComposites.lean": "b35902cf5a2a73dcb2c95d349dc2135b7a5981ed0a5b04f77659c18fcd727422",
       "ConsecutiveComposites/BhSharpnessAndBajnok.lean": "a98915fb04d4a0421d51b19c1dd4790a60b3b0e5f82cb6804466775eeb63e458",
       "ConsecutiveComposites/CollisionAndCountLemmas.lean": "cb73523c7587c8ef9e933663cdfccf44f6d506eb1f29f0046d15a307f4b4841c",
-      "ConsecutiveComposites/DefsAndWitnesses.lean": "d3ef6aaafda269f75093eb8c7e4a2cefb1219d5ef297bb054b08882c86df76a8",
+      "ConsecutiveComposites/DefsAndWitnesses.lean": "0abaf20cdb8ba4e5c7de1cf6d0ba20de61ac0c3a3a6e028bf2401742b40af0f4",
       "ConsecutiveComposites/LemmaP.lean": "5bf3f0b05022fc091bffb0006831e447904f34fee484e0ce28313414239639ad",
       "ConsecutiveComposites/PaperLemmasComplete.lean": "a63a5cdad22ed81f9332e9654e792095e3a2111b606cc7295d5b6f91dc5f158c",
-      "ConsecutiveComposites/Phase45Assembly.lean": "640d0c601e9485ea819ea7d688faa96d9badc5dc2754142c74832e2f621a0d1a",
-      "ConsecutiveComposites/Phase5AnalyticTails.lean": "20206269acf35355552bb9a4ec63a0a773269d6d969a7c020e21b82527408e40",
-      "ConsecutiveComposites/Phase5CubeCountDischarge.lean": "16ae9a2ca5149702e72167dbb176f28c142d3be8cd049b80b9eb3827d9222cc2",
-      "ConsecutiveComposites/Phase5CubeExactAndZeroCert.lean": "89aa9ba1cdc63db02e40211ea3530a34d5396745ee4d1feed7526999d09504bf",
-      "ConsecutiveComposites/Phase5CubeGeomDischarge.lean": "b60e67ae2d4e2936844e038e5f85e5c4df87fddd040d79e5029778ba0f420a44",
-      "ConsecutiveComposites/Phase5ExactCertA.lean": "fbef7961a920650f5ac575936427b5193454d9d27b0ef95d50d072769b841f5e",
-      "ConsecutiveComposites/Phase5ExactCertB.lean": "e14f7b3127e5157854189f724b138057343ab93cdf39aaa8a1a418bee1093ba8",
+      "ConsecutiveComposites/Phase45Assembly.lean": "17974b96f9f9ffc4a0c9acf15d3dd7f178af7d19c64b673b676788996355bed8",
+      "ConsecutiveComposites/Phase5AnalyticTails.lean": "0d820445cb290889630d6cdebe9064f0bdc2a25933d351e9cb97a8fdf83637bd",
+      "ConsecutiveComposites/Phase5CubeCountDischarge.lean": "37323a16eb489a5cfb7fe7259a9302e32f34b855e0a8e78132a3e7618424874d",
+      "ConsecutiveComposites/Phase5CubeExactAndZeroCert.lean": "9932f963e8eed5ef72a8a07751d6924fd09e6b8df446022f717365a2050638cb",
+      "ConsecutiveComposites/Phase5CubeGeomDischarge.lean": "cada9258d85e37d942d66aafd61dc953567a2d804888c50f5772c14d6f9b41fb",
+      "ConsecutiveComposites/Phase5ExactCertA.lean": "c2740e5c49d577530a41a9f36ea1b8d41a0316132899631eed8a6400b10ffc9b",
+      "ConsecutiveComposites/Phase5ExactCertB.lean": "7440b1f3c30438e70c92792419a0e243a28b80244192be0b2c1867108507489f",
       "ConsecutiveComposites/Phase5GeomCertA.lean": "640c9d1368ab7d39b5ca51312f26ef8ab1be29bb2afdfcc71c8973aa5b573364",
       "ConsecutiveComposites/Phase5GeomCertB.lean": "440f5eb5764fab4cd2ab165c051671b9098aafb59e40022848f52b969f2ea4ff",
       "ConsecutiveComposites/Phase5GeomCertC.lean": "8fea07f92911e299766922289f62ea208d0377d1f7dac035e78379af2600f921",
       "ConsecutiveComposites/Phase5GeomCertD.lean": "efb5baf1fa35b895b2f36984e4f47075ab92bf382c52512641a173b6432cbaa1",
       "ConsecutiveComposites/Phase5GeomKernel.lean": "191f76513699b53560602c33acc59a9193b5290910edbd2e342feb577c3e4b43",
-      "ConsecutiveComposites/Phase5LogAndSizeSound.lean": "fea6cf0d88ce0e89c432787eda3fce50660e5d29091bb32c7e24f9928a8c723b",
-      "ConsecutiveComposites/Phase5SizeBoundCerts.lean": "780096748849d9bef40ab5a1000a317cf92ce2845fc62843b0b5b97ecf5de29d",
+      "ConsecutiveComposites/Phase5LogAndSizeSound.lean": "299fe9c98455b11b70414a96e4ab81a52531513d2715bb2e7564e3af37ca2e93",
+      "ConsecutiveComposites/Phase5SizeBoundCerts.lean": "853383b4b720fd30a02bb0eaef8fc3e372d64d9a952fea3bbc0ba378f9f4d207",
       "ConsecutiveComposites/Phase5SizeComp4.lean": "0172bae484cf2f79ba5b72d89bcb31f161e07222c8b08a5860fdd141e4d3af6c",
       "ConsecutiveComposites/Phase5SizeComp5.lean": "2ffe56f722f1126b17ab91ef5185ea6f672514bd7a8e015a731768d430c815b1",
       "ConsecutiveComposites/Phase5SizeLogAndPrimes.lean": "6228f8ce85e673ae821c29ef07bac6d686743ff15c56abcfbf16b2b9aed8e30e",
       "ConsecutiveComposites/Phase5SizeSp30.lean": "3bc358c86e836a9e7c19e1f970be0182d3f503f8eec5641b796a36b0721bfb34",
       "ConsecutiveComposites/SmallRangeAndExponentBound.lean": "999c77d2ec529f7ccd5b75f2594c532df43443c2032beee74fa52e4b7740a653",
-      "ConsecutiveComposites/SpanExclusionsAndMain.lean": "b6472554d047ae5e616f8ccf1e583b0a5afd0f8659f76698a420107bb8d304cc",
+      "ConsecutiveComposites/SpanExclusionsAndMain.lean": "b85923653428c66d8f89d610a7efdc91b3035185a7ba229c62efb04289c06714",
       "ConsecutiveComposites/Step4PrimeGapChain.lean": "9753e03426ffedf042e76aeb632b333818f9ad2a290a399d0a8bbc7f4d65d20f",
-      "ConsecutiveComposites/TailAndAnalyticBounds.lean": "5cc8d53930ef8960c07a60f09c660e84f433d7cf0ed184b6282cfedfd00d864a",
+      "ConsecutiveComposites/TailAndAnalyticBounds.lean": "aa713fa71da27214ed9bef5393a799bbc337ab96a90982b7015d6156dbe26cc2",
       "ConsecutiveComposites/Track6ACertDischarge.lean": "3df957f0b51bc3c4b2af53efe64a45ef421e9377a39d47e87725b3a06318cfa4",
       "ConsecutiveComposites/Verify.lean": "72fbbaf20e4f9a860be8c4e4c1d5df329e3364eef118c26d9e418d0e589fcca8"
     },
@@ -363,28 +363,18 @@
         "unclosed_string": false
       },
       "ConsecutiveComposites/DefsAndWitnesses.lean": {
-        "code_sha256": "a6a0e3734b9149e9504d1c543603bba62ffb10ec35b53b87e60ebed5469501d0",
-        "code_lines": 1042,
+        "code_sha256": "3c422e6f1646b48181664078dfa98b4f01ad6c68207a2e36ae69e472342db7bf",
+        "code_lines": 1066,
         "doc_slots": [
           [
-            6,
+            30,
             false,
             "mod_doc"
           ],
           [
-            8,
+            32,
             false,
             "mod_doc"
-          ],
-          [
-            8,
-            false,
-            "decl_doc"
-          ],
-          [
-            12,
-            false,
-            "decl_doc"
           ],
           [
             32,
@@ -392,72 +382,77 @@
             "decl_doc"
           ],
           [
-            37,
+            36,
             false,
             "decl_doc"
           ],
           [
-            53,
+            56,
+            false,
+            "decl_doc"
+          ],
+          [
+            61,
+            false,
+            "decl_doc"
+          ],
+          [
+            77,
             false,
             "mod_doc"
           ],
           [
-            53,
+            77,
             false,
             "decl_doc"
           ],
           [
-            55,
+            79,
             false,
             "decl_doc"
           ],
           [
-            60,
+            84,
             false,
             "decl_doc"
           ],
           [
-            155,
+            179,
             false,
             "decl_doc"
           ],
           [
-            167,
+            191,
             false,
             "decl_doc"
           ],
           [
-            185,
+            209,
             false,
             "decl_doc"
           ],
           [
-            229,
+            253,
             false,
             "mod_doc"
           ],
           [
-            229,
+            253,
             false,
             "decl_doc"
           ],
           [
-            235,
+            259,
             false,
             "decl_doc"
           ],
           [
-            240,
+            264,
             false,
             "decl_doc"
           ],
           [
-            246,
-            false,
-            "decl_doc"
-          ],
-          [
-            252,
+            270,
             false,
             "decl_doc"
           ],
@@ -467,72 +462,47 @@
             "decl_doc"
           ],
           [
-            288,
-            false,
-            "decl_doc"
-          ],
-          [
-            296,
-            false,
-            "mod_doc"
-          ],
-          [
             300,
             false,
             "decl_doc"
           ],
           [
-            307,
+            312,
             false,
             "decl_doc"
           ],
           [
-            311,
-            false,
-            "decl_doc"
-          ],
-          [
-            315,
-            false,
-            "decl_doc"
-          ],
-          [
-            328,
-            false,
-            "decl_doc"
-          ],
-          [
-            337,
-            false,
-            "decl_doc"
-          ],
-          [
-            343,
-            false,
-            "decl_doc"
-          ],
-          [
-            358,
-            false,
-            "decl_doc"
-          ],
-          [
-            362,
+            320,
             false,
             "mod_doc"
           ],
           [
-            362,
+            324,
             false,
             "decl_doc"
           ],
           [
-            365,
+            331,
             false,
             "decl_doc"
           ],
           [
-            366,
+            335,
+            false,
+            "decl_doc"
+          ],
+          [
+            339,
+            false,
+            "decl_doc"
+          ],
+          [
+            352,
+            false,
+            "decl_doc"
+          ],
+          [
+            361,
             false,
             "decl_doc"
           ],
@@ -542,77 +512,97 @@
             "decl_doc"
           ],
           [
-            384,
+            382,
             false,
             "decl_doc"
           ],
           [
-            395,
+            386,
+            false,
+            "mod_doc"
+          ],
+          [
+            386,
             false,
             "decl_doc"
           ],
           [
-            430,
+            389,
             false,
             "decl_doc"
           ],
           [
-            467,
+            390,
             false,
             "decl_doc"
           ],
           [
-            476,
+            391,
             false,
             "decl_doc"
           ],
           [
-            561,
+            408,
             false,
             "decl_doc"
           ],
           [
-            620,
+            419,
             false,
             "decl_doc"
           ],
           [
-            625,
+            454,
             false,
             "decl_doc"
           ],
           [
-            656,
+            491,
             false,
             "decl_doc"
           ],
           [
-            746,
+            500,
             false,
             "decl_doc"
           ],
           [
-            828,
+            585,
             false,
             "decl_doc"
           ],
           [
-            841,
+            644,
             false,
             "decl_doc"
           ],
           [
-            848,
+            649,
             false,
             "decl_doc"
           ],
           [
-            862,
+            680,
             false,
             "decl_doc"
           ],
           [
-            874,
+            770,
+            false,
+            "decl_doc"
+          ],
+          [
+            852,
+            false,
+            "decl_doc"
+          ],
+          [
+            865,
+            false,
+            "decl_doc"
+          ],
+          [
+            872,
             false,
             "decl_doc"
           ],
@@ -622,12 +612,22 @@
             "decl_doc"
           ],
           [
-            897,
+            898,
             false,
             "decl_doc"
           ],
           [
-            956,
+            910,
+            false,
+            "decl_doc"
+          ],
+          [
+            921,
+            false,
+            "decl_doc"
+          ],
+          [
+            980,
             false,
             "decl_doc"
           ]
@@ -1738,146 +1738,146 @@
         "unclosed_string": false
       },
       "ConsecutiveComposites/Phase5LogAndSizeSound.lean": {
-        "code_sha256": "742344737037453854dd7250511d233b8a9b43542ed128d4449672e65185b639",
-        "code_lines": 1568,
+        "code_sha256": "10fa9ba15e856e9ed6689946ae3c8e1149856a76e72cb3a8c5d95deb54fb9c6b",
+        "code_lines": 1569,
         "doc_slots": [
           [
-            2,
+            3,
             false,
             "mod_doc"
           ],
           [
-            4,
+            5,
             false,
             "mod_doc"
           ],
           [
-            57,
+            58,
             false,
             "decl_doc"
           ],
           [
-            60,
+            61,
             false,
             "decl_doc"
           ],
           [
-            121,
+            122,
             false,
             "decl_doc"
           ],
           [
-            124,
+            125,
             false,
             "decl_doc"
           ],
           [
-            181,
+            182,
             false,
             "decl_doc"
           ],
           [
-            185,
+            186,
             false,
             "decl_doc"
           ],
           [
-            191,
+            192,
             false,
             "decl_doc"
           ],
           [
-            241,
+            242,
             false,
             "decl_doc"
           ],
           [
-            274,
+            275,
             false,
             "decl_doc"
           ],
           [
-            284,
+            285,
             false,
             "decl_doc"
           ],
           [
-            486,
+            487,
             false,
             "mod_doc"
           ],
           [
-            501,
+            502,
             false,
             "decl_doc"
           ],
           [
-            635,
+            636,
             false,
             "mod_doc"
           ],
           [
-            635,
+            636,
             false,
             "decl_doc"
           ],
           [
-            647,
+            648,
             false,
             "decl_doc"
           ],
           [
-            854,
+            855,
             false,
             "mod_doc"
           ],
           [
-            854,
+            855,
             false,
             "decl_doc"
           ],
           [
-            879,
+            880,
             false,
             "decl_doc"
           ],
           [
-            970,
+            971,
             false,
             "decl_doc"
           ],
           [
-            1006,
+            1007,
             false,
             "decl_doc"
           ],
           [
-            1076,
+            1077,
             false,
             "mod_doc"
           ],
           [
-            1114,
+            1115,
             false,
             "decl_doc"
           ],
           [
-            1158,
+            1159,
             false,
             "decl_doc"
           ],
           [
-            1174,
+            1175,
             false,
             "decl_doc"
           ],
           [
-            1453,
+            1454,
             false,
             "mod_doc"
           ],
           [
-            1453,
+            1454,
             false,
             "decl_doc"
           ]
