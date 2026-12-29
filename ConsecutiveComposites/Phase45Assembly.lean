@@ -28,8 +28,8 @@ Everything else is now **100% pure-kernel Lean 4**:
 - **All of `eq:nosmall` (`k ≤ 5`) and `(H5)` (span 4 fourth power)** — **ZERO external compute certificates**!
 - **All of `(H4)` exponent bound (`q ≤ 109`) & lower span bound (`k ≥ 9`)** — **ZERO external compute certificates**!
 - **All of Tail Theorem (`k ≥ 100,000`)** (`tail.py` + `j = 6` budget eliminated completely)!
-- **Soundness proofs for all Phase-5 certificates** (`cubeExact_sound`, `cubeGeom_sound`,
-  `inner_primes_le_sieve`, `lemmaW_a_sound`) — ZERO unformalized original proof glue!
+- **Soundness proofs for the Phase-5 certificates** (`cubeExact_sound`, `cubeGeom_sound`,
+  `inner_primes_le_sieve`, `cubeCount_excludes_sound`, `sizeBound_excludes_sound`).
 -/
 
 @[expose] public section
@@ -1774,7 +1774,7 @@ theorem sizeBound_excludes_sound {a b l k : ℕ} (hl : 3 ≤ l) (hblk : IsCompos
   have hU_card' : (k - T.card) - ((primesBelowFinset k \ S).card + R_ub) ≤ U.card := by omega
   exact hexcl T.card hD_30030 hD_sieve U hU_card' hU_pos hU_cop hU_dvd
 
-/-! ## 5. Superseded Phase-5 Certificate Interface (All 5 Fields Discharged in `Phase5CubeExactAndZeroCert.lean`) -/
+/-! ## 5. Superseded Phase-5 certificate interface bypassed in `Phase5CubeExactAndZeroCert.lean` -/
 
 /-- **Deprecated / superseded interface** (retained only for archival compatibility with intermediate
 staging): the compared proofs bypass `IrreducibleComputeCertHyp` via pure-kernel finite computations

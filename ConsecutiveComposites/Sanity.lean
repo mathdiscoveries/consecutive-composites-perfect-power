@@ -6,25 +6,30 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 
-public import Solution
-public import Mathlib.Tactic
+public import Challenge
+public import ConsecutiveComposites
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Hypothesis-Satisfiability Witnesses, the Conditional Receipt, and Definition Tests
 
 This file checks the trusted definition surface of `Challenge.lean` from the outside:
 
-1. **Hypothesis-satisfiability witnesses.** For every compared theorem whose hypotheses remain after the
-   cited `AtomicLiteratureHyp` / `Phase45BaseHyp` binders are taken on citation, a theorem
-   `<name>_nonvacuous : ∃ b₁ … bₙ, True` exhibits explicit values satisfying all of its
-   hypotheses (composite blocks `[4, 9]`, `[8, 9]`, `[626, 630]`, the cube window `{27}` with
-   `l = 3, k = 2`, the singleton `B_3`-set `{0}`).
+1. **Hypothesis-satisfiability witnesses.** After setting aside `AtomicLiteratureHyp` and
+   `Phase45BaseHyp`, the `_nonvacuous` theorems give examples for each compared statement
+   with remaining hypotheses except `lemmaC_complete`, covered by the equivalence below.
+   Examples include the composite blocks `[4, 9]`, `[8, 9]`, `[626, 630]`, the subset
+   `M = {27}` of the interval `[27, 28]` with `l = 3, k = 2`, and the singleton `B_3`-set `{0}`.
 2. **Conditional receipt.** The hypotheses of `lemmaC_complete` (a rough-deleted cube window
    with `k ≥ 4`, `a > k ^ 3`) are satisfiable exactly when the registered open problem
    `CubeRoughWindowConjecture` fails; `lemmaC_complete_conditional` proves that equivalence.
-3. **Definition tests.** Every definition of `Challenge.lean` gets at least one affirmative and
-   one negative kernel-checked test, chosen to catch off-by-one interval ends, strict versus
-   non-strict prime cutoffs, the modulus of exponent classes, and argument order.
+3. **Definition tests.** Selected definitions in `Challenge.lean` have positive and negative
+   tests, chosen to catch off-by-one interval ends, strict versus non-strict prime cutoffs,
+   the modulus of exponent classes, and argument order. For `CubeRoughWindowConjecture`,
+   this file proves only the conditional equivalence above.
 
 Every theorem here is proved from the definitions and Mathlib alone; no compared theorem of
 `Challenge.lean` is used.

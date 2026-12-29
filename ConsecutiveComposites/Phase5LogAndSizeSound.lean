@@ -1,6 +1,7 @@
 module
 
 public import ConsecutiveComposites.Phase5CubeCountDischarge
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.

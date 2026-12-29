@@ -10,7 +10,31 @@ public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Finset.Sort
-public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SimpRw
+public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Tactic.Zify
 
 /-!
 # Consecutive Composites Multiplying to Perfect Powers: Definitions, Witnesses & `b ≤ 500` Theorem

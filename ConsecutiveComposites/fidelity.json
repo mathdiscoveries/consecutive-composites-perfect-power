@@ -1,353 +1,239 @@
 {
   "schema_version": 2,
-  "target": "ConsecutiveComposites",
-  "spec_module": "Challenge",
-  "sources_sha256": "4e8d3e3093a88f368ca1c1feabca165e9e2dad5506be8526066f79d8ed74fe82",
-  "verdict": "PASS",
-  "blocking_reds": 0,
+  "discipline": "pure-math",
+  "sources_sha256": "03a896032b73863b4ee4f1c1f59a0c3d2c13c88f971a77390e85ede774519599",
+  "scope": {
+    "axiom_reports": 385,
+    "specification_definitions": 38,
+    "compared_theorems": 19,
+    "supporting": 12,
+    "note": "ConsecutiveComposites/Verify.lean runs #print axioms on 385 declarations; the 19 statements compared in Challenge.lean have names of their own, and no query names one. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The comparator supplies the specification and theorem counts. The supporting count follows the Supporting Claims section of the source ledger."
+  },
   "claims": [
     {
-      "claim_id": "claim_0",
-      "informal_statement": "The literature hypothesis AtomicLiteratureHyp implies the reduction hypothesis (H1)–(H5).",
-      "lean_theorem": "ConsecutiveCompositesChallenge.phase45BaseHyp_of_literature",
-      "fidelity": "exact",
-      "justification": "The implication supplies every field, including both span bounds and the exponent ceiling in the prime case. Its sole input is the cited literature bundle.",
-      "lean_statement_sha256": "46ee1622d434dbce856ac25ab21350bc4b270e28620feb33ca48a16826824638"
-    },
-    {
-      "claim_id": "claim_1",
+      "claim_id": "thm_main",
+      "is_main": true,
       "informal_statement": "Assume the literature hypothesis AtomicLiteratureHyp. Let (a, b) be a composite block and let l ≥ 3. Then P(a, b) is a perfect l-th power if and only if a = 4, b = 9 and l = 3.",
       "lean_theorem": "ConsecutiveCompositesChallenge.theorem1_unique_composite_power_from_literature",
-      "fidelity": "exact",
-      "justification": "The strict block guard rules out equal endpoints. Lean quantifies over every admissible exponent and includes the reverse implication. The residual witness uses (4,9,3).",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem1_unique_composite_power_from_literature_nonvacuous",
-      "lean_statement_sha256": "1cadb9c04b3d6f2887930b82b193736d20e2d007eb13e7eda69e0cfbac352852"
-    },
-    {
-      "claim_id": "claim_2",
-      "informal_statement": "Assume the literature hypothesis AtomicLiteratureHyp. Let 2 ≤ u ≤ v be natural numbers such that the interval [u, v] contains at least two composite integers, and let l be a natural number. Then P(u, v) is a perfect l-th power with l ≥ 3 if and only if u is 2, 3 or 4, v = 9 and l = 3.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.theorem1_interval_endpoints_from_literature",
-      "fidelity": "exact",
-      "justification": "The cardinality guard counts distinct composites, independently of endpoint primality. The exponent bound is inside the biconditional. The residual witness uses (8,9,3).",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem1_interval_endpoints_from_literature_nonvacuous",
-      "lean_statement_sha256": "37ee433035df48cb42e1d91d1f386c3c81201f67e5e490ab55a39646b8442cd9"
-    },
-    {
-      "claim_id": "claim_3",
-      "informal_statement": "Assume the reduction hypothesis (H1)–(H5). Let (a, b) be a composite block and let l ≥ 3. Then P(a, b) is a perfect l-th power if and only if a = 4, b = 9 and l = 3.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45",
-      "fidelity": "exact",
-      "justification": "The source assumes exactly the five fields here. Both directions use the closed filtered product and natural bases. The residual witness uses (4,9,3).",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45_nonvacuous",
-      "lean_statement_sha256": "ab659d61254cf011baeec288e88fc226b0682daad035e53c4feefb9c903f9c5b"
-    },
-    {
-      "claim_id": "claim_4",
-      "informal_statement": "Assume the reduction hypothesis (H1)–(H5). Let 2 ≤ u ≤ v be natural numbers such that the interval [u, v] contains at least two composite integers, and let l be a natural number. Then P(u, v) is a perfect l-th power with l ≥ 3 if and only if u is 2, 3 or 4, v = 9 and l = 3.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45",
-      "fidelity": "exact",
-      "justification": "Both endpoint guards and the count of at least two are explicit. Exponents below three make both sides false. The residual witness uses (8,9,3).",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45_nonvacuous",
-      "lean_statement_sha256": "e7e0efa75d2e9df74ecdd7fac9b03cb8f340423f8ebbbbd925a9a45df508e3c1"
-    },
-    {
-      "claim_id": "claim_5",
-      "informal_statement": "Let (a, b) be a composite block with b ≤ 500 and let l ≥ 3. Then P(a, b) is a perfect l-th power if and only if a = 4, b = 9 and l = 3.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.unique_composite_power_le_500",
-      "fidelity": "exact",
-      "justification": "The inclusive upper bound is on b. There is no upper bound on l or cited assumption. The Sanity witness takes (4,9,3).",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.unique_composite_power_le_500_nonvacuous",
-      "lean_statement_sha256": "73f79af68a67dcae50889b5824d21187acff8a9b54823118c71e5a39769166e1"
-    },
-    {
-      "claim_id": "claim_6",
-      "informal_statement": "Let q and k satisfy either q = 4 and 5 ≤ k ≤ 2184, or q prime with 5 ≤ q ≤ 109 and 5 ≤ k ≤ 318. Let m > k^q and let T be a finite set of natural numbers. Then (m, k, T) is not a rough-deleted q-th power window: if every t in T satisfies m + 1 ≤ t ≤ m + k ∸ 2 and has no prime factor below k, then the product of the integers x with m ≤ x ≤ m + k ∸ 1 and x not in T is not a perfect q-th power.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.theoremG_unconditional",
-      "fidelity": "exact",
-      "justification": "Negating the conjunction yields the stated exclusion for all allowed deletions, including the empty set. At q = 4, k = 5, m = 626 and T empty the parameter bounds and deletion conditions hold.",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theoremG_unconditional_nonvacuous",
-      "lean_statement_sha256": "4b1e653c4f5d173520dff02c271226ab53739f4735cfae97104bdd77311a695f"
-    },
-    {
-      "claim_id": "claim_7",
-      "informal_statement": "Let (a, b) be a composite block of span k = b - a + 1, and let q and k satisfy either q = 4 and 5 ≤ k ≤ 2184, or q prime with 5 ≤ q ≤ 109 and 5 ≤ k ≤ 318. If a > k^q, then P(a, b) is not a perfect q-th power.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.theorem4_unconditional",
-      "fidelity": "exact",
-      "justification": "The span is inclusive and the threshold is strict. The block [626,630] has span five and starts one above 5⁴.",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem4_unconditional_nonvacuous",
-      "lean_statement_sha256": "62c61c489a337d91a51e18a52da958ab9bceddf9bd5be43a1b5ae176130e9f1d"
-    },
-    {
-      "claim_id": "claim_8",
-      "informal_statement": "Let l ≥ 3, k ≥ 2 and m > k^l. Let M be a rough window set for l, k, m, let S be a finite set of natural numbers and let F ⊆ M be such that l divides v_p(x) for every x in F and every prime p < k with p not in S. Then |F| ≤ ν_l(|S|).",
-      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaP_packing_bound",
-      "fidelity": "exact",
-      "justification": "The small-prime condition concerns F and the large-prime condition concerns M. The closed form chooses the positive positions, then distributes both totals. Unit vectors force beta(l,n) ≥ n, so the search fuel suffices. Sanity takes M = F = {27}, l = 3, k = 2 and S empty.",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.lemmaP_packing_bound_nonvacuous",
-      "lean_statement_sha256": "95210d8dd4d136cf60e5bde2479c40ef40f22263e98e324d7a4508e5c39bdf95"
-    },
-    {
-      "claim_id": "claim_9",
-      "informal_statement": "Let l ≥ 3, k ≥ 2 and m > k^l, let M be a rough window set for l, k, m, and let 1 ≤ h ≤ l - 1. If two multisets A and B of h elements of M have the same class sum modulo l with respect to the primes below k, then A = B.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums",
-      "fidelity": "exact",
-      "justification": "Each multiset carries its multiplicities. The ordered coordinate list contains every prime strictly below k. Sanity takes h = 1, l = 3, k = 2 and both multisets equal to the singleton 27.",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums_nonvacuous",
-      "lean_statement_sha256": "d19346b12b2b9367a2e0dc9582651c74dc8c55086a39db780365f96f37699f83"
-    },
-    {
-      "claim_id": "claim_10",
-      "informal_statement": "Every B_3 set A ⊆ (Z/4Z)^3 satisfies |A| ≤ 4.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four",
-      "fidelity": "exact",
-      "justification": "Fin 3 indexes three coordinates of ZMod 4. The property uses multisets of exactly three elements. The singleton consisting of the zero vector satisfies it.",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four_nonvacuous",
-      "lean_statement_sha256": "efb880befe65a0ae9dae9e42fc7ad84e7a3b2978df817af7bfa7ca120c2ea680"
-    },
-    {
-      "claim_id": "claim_11",
-      "informal_statement": "The set {0, e_0, e_1, e_2} ⊆ (Z/4Z)^3 is a B_3 set with exactly 4 elements.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_witness_four",
-      "fidelity": "exact",
-      "justification": "The four functions are the zero function and the indicators of coordinates 0, 1 and 2. Both cardinality and the multiset property occur in the closed statement.",
-      "lean_statement_sha256": "1a039cd7e35d6bff3238582ae2ff7a538ea06e3a09cc84df934bd289493e51a4"
-    },
-    {
-      "claim_id": "claim_12",
-      "informal_statement": "The pair (4, 9) is a composite block, P(4, 9) = 12^3, and P(4, 9) is not a perfect l-th power for any l ≥ 4.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.witness_4_9_cube",
-      "fidelity": "exact",
-      "justification": "The product is 4·6·8·9 = 1728. Block membership, equality and the entire higher-exponent exclusion are conjuncts of a ground theorem.",
-      "lean_statement_sha256": "973414386562367633b0ae5e62ccb7ce2d6f5751308a8f4112f600d1cead219e"
-    },
-    {
-      "claim_id": "claim_13",
-      "informal_statement": "The pair (14, 21) is a composite block, P(14, 21) = 5040^2, and P(14, 21) is not a perfect l-th power for any l ≥ 3.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.witness_14_21_square",
-      "fidelity": "exact",
-      "justification": "The product includes 14, 15, 16, 18, 20 and 21. The exclusion starts at three and leaves the exhibited square. All three assertions are unconditional.",
-      "lean_statement_sha256": "30951a24be3b409b3a11765caf5fefbb4a6dd6823170ac53a9f731aed2caa65c"
-    },
-    {
-      "claim_id": "claim_14",
-      "informal_statement": "There is a B_3 set A ⊆ Z/13Z with |2A - A| + |A - A| > 13 and |A|^3 > 2 · 13 - 2.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted",
-      "fidelity": "exact",
-      "justification": "One existential set satisfies both strict comparisons and the multiset condition. The images deduplicate results within each set before their sizes are added. The library supplies the set directly.",
-      "lean_statement_sha256": "2f52487bf57bb3907bd76d1b4248d4f6edafc9d585a19296985de7a2990f0c31"
-    },
-    {
-      "claim_id": "claim_15",
-      "informal_statement": "Let l ≥ 3, k ≥ 2 and m > k^l, let M be a rough window set for l, k, m, let S be a finite set of natural numbers, let O be the set of primes below k that are not in S, and put J = ⌊(l - 1)/2⌋. With types taken over O: (a) J · Σ_τ n_τ (n_τ ∸ 1) ≤ l^{|S|} ∸ 1, and the collision count satisfies R(M, O) ≤ ⌊(l^{|S|} ∸ 1)/(2J)⌋; (b) there is a largest natural number N with B(J, N) ≤ l^{|S|}, and R(M, O) ≤ 2N for it; (c) if l = 3, then n_0 (n_0 + 1) + Σ_{τ ≠ 0} n_τ n_{-τ} ≤ 2 · 3^{|S|}, the sum being over all non-zero types τ.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaK_complete",
-      "fidelity": "exact",
-      "justification": "Membership and universal domination give a genuine maximum. The zero type is excluded only in the paired sum. The modulus is nonzero by l ≥ 3. Sanity takes l = 3, k = 2, m = 27, M = {27} and S empty.",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.lemmaK_complete_nonvacuous",
-      "lean_statement_sha256": "3f20e8dcc115c8495fd7ad0af0c68640ca569767fd55a911695e12171baa366d"
-    },
-    {
-      "claim_id": "claim_16",
-      "informal_statement": "Let l ≥ 3, k ≥ 2 and m > k^l, let S be a set of primes below k, let O be the set of primes below k that are not in S, let M be a finite set of integers x with m ≤ x ≤ m + k ∸ 1, and let R be a natural number with R(M, O) ≤ R. Put t = |M| ∸ |O| ∸ R and E = Σ_{p ∈ O} v_p((k - 1)!) log p. Then: (W0) there is a set U of exactly t positive integers, none divisible by a prime outside O, whose product divides Π_{p ∈ O} p^{v_p((k - 1)!)}, with Σ_{u ∈ U} log u ≤ E; (a) for every natural number g ≥ k with 1 + |O| + |G(S, g)| ≤ t, we have Σ_{p ∈ O} log p + Σ_{n ∈ G(S, g)} log n ≤ E; (b) if |S| ≥ 1 and s = (k ∸ |M|) + |O| + R + 2^{|S| - 1} satisfies s ≤ k - 1, then with δ = Π_{p ∈ S} (1 - 1/p), η = log(1/δ), λ = Σ_{p ∈ S} log p / (p - 1) and θ = Σ_{p ∈ S} log p, we have k (η + λ) ≤ s (log k + η) + (|S| - 1/2) log k + 1 + λ + θ.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaW_complete",
-      "fidelity": "exact",
-      "justification": "The exact cardinality, support, divisibility and log estimate concern one U. Both further clauses carry their own guards. Positivity follows from the prime domains. Sanity takes M = {27}, k = 2, l = 3, m = 27, S empty and R = 0.",
-      "nonvacuous_witness": "ConsecutiveCompositesChallenge.lemmaW_complete_nonvacuous",
-      "lean_statement_sha256": "103dcdd372f04c47a1eb230602848c130ae0ae57fc56894ca5c45110694267ca"
-    },
-    {
-      "claim_id": "claim_17",
-      "informal_statement": "Let k ≥ 4 and a > k^3, let T be a finite set such that (a, k, T) is a rough-deleted cube window, and let S be a finite set of natural numbers. Let M be the set of integers x with a ≤ x ≤ a + k ∸ 1 and x not in T, let O be the set of primes below k that are not in S, take types over O modulo 3, let n_0 be the number of elements of M of type 0, let n_1 be the number of elements of M whose type has exactly one non-zero entry, let O+ be the set of p in O such that some x in M has v_p(x) not divisible by 3, let H = Σ_{p ∈ O} |{x ∈ M : v_p(x) not divisible by 3}| and let B = ⌊(3^{|S| + 1} - 1)/2⌋. Then, in the integers, (C2) n_1 ≤ |O+| + B - n_0²; (C1) 2|M| ≤ H + |O+| + B + 2 n_0 - n_0²; and for every finite set S' of natural numbers, with O' the set of primes below k not in S', 2k - Σ_{p ∈ O'} γ_3(p, k) - |O'| - ⌊(3^{|S'| + 1} + 1)/2⌋ ≤ 2|T|.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaC_complete",
-      "fidelity": "exact",
-      "justification": "Support and occupancy use residue classes modulo three. The outer differences are integral, and the final estimate independently quantifies S′. The seven residual binders are inhabited exactly when the registered cube-window conjecture fails.",
-      "nonvacuity_class": "conditional-on-open-problem",
-      "conditional_witness": "ConsecutiveCompositesChallenge.lemmaC_complete_conditional",
-      "open_problem": "ConsecutiveCompositesChallenge.CubeRoughWindowConjecture",
-      "lean_statement_sha256": "7b640c3fae959d85964f05e63e3c66d85f1ddfb0e11ef1663e990fbb48b93de5"
-    },
-    {
-      "claim_id": "claim_18",
-      "informal_statement": "The set A = {0, 1, 4} ⊆ Z/13Z (Lean: `bajnokA`) is a B_3 set with |A| = 3, |2A - A| = 12 and |A - A| = 7; A - A ⊆ 2A - A; |2A - A| + |A - A| > 13; and |A|^3 > 2 · 13 - 2.",
-      "lean_theorem": "ConsecutiveCompositesChallenge.bajnokA_refutes_thm_C8",
+      "lean_statement_sha256": "1cadb9c04b3d6f2887930b82b193736d20e2d007eb13e7eda69e0cfbac352852",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "justification": "Lean proves this only under AtomicLiteratureHyp (hLit), the conjunction of Erdős–Selfridge (1975, Theorem 1), Bennett (2004, Theorem 1.2), Saradha–Shorey on one omitted term and on two omitted terms (2008, Corollary 2), Dusart (2010, Proposition 6.8 and Theorem 6.9) and the explicit Montgomery–Vaughan Brun–Titchmarsh bound quoted by Heath-Brown. The block predicate requires composite endpoints in strict order. The product includes every composite in the closed interval. For every ℓ ≥ 3 the biconditional singles out precisely (4,9,3), including the reverse implication.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem1_unique_composite_power_from_literature_nonvacuous"
+    },
+    {
+      "claim_id": "thm_main_interval",
+      "is_main": true,
+      "informal_statement": "Assume the literature hypothesis AtomicLiteratureHyp. Let 2 ≤ u ≤ v be natural numbers such that the interval [u, v] contains at least two composite integers, and let l be a natural number. Then P(u, v) is a perfect l-th power with l ≥ 3 if and only if u is 2, 3 or 4, v = 9 and l = 3.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.theorem1_interval_endpoints_from_literature",
+      "lean_statement_sha256": "37ee433035df48cb42e1d91d1f386c3c81201f67e5e490ab55a39646b8442cd9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Lean proves this only under AtomicLiteratureHyp (hLit), the conjunction of Erdős–Selfridge (1975, Theorem 1), Bennett (2004, Theorem 1.2), Saradha–Shorey on one omitted term and on two omitted terms (2008, Corollary 2), Dusart (2010, Proposition 6.8 and Theorem 6.9) and the explicit Montgomery–Vaughan Brun–Titchmarsh bound quoted by Heath-Brown. The hypotheses are 2 ≤ u ≤ v and at least two distinct composites. Lean quantifies over every natural ℓ and puts ℓ ≥ 3 inside the left conjunction. The right side allows precisely u ∈ {2,3,4}, v = 9 and ℓ = 3.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem1_interval_endpoints_from_literature_nonvacuous"
+    },
+    {
+      "claim_id": "thm_reduction",
+      "is_main": true,
+      "informal_statement": "Assume the reduction hypothesis (H1)–(H5). Let (a, b) be a composite block and let l ≥ 3. Then P(a, b) is a perfect l-th power if and only if a = 4, b = 9 and l = 3.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45",
+      "lean_statement_sha256": "ab659d61254cf011baeec288e88fc226b0682daad035e53c4feefb9c903f9c5b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Lean proves this only under Phase45BaseHyp (h45), the conjunction of (H1)–(H5) derived under AtomicLiteratureHyp by phase45BaseHyp_of_literature. For a composite block and ℓ ≥ 3 the reduction gives both directions with the exceptional endpoints and exponent together. The proof supplies track6ACertHyp_proved internally.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45_nonvacuous"
+    },
+    {
+      "claim_id": "cor_interval",
+      "is_main": true,
+      "informal_statement": "Assume the reduction hypothesis (H1)–(H5). Let 2 ≤ u ≤ v be natural numbers such that the interval [u, v] contains at least two composite integers, and let l be a natural number. Then P(u, v) is a perfect l-th power with l ≥ 3 if and only if u is 2, 3 or 4, v = 9 and l = 3.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45",
+      "lean_statement_sha256": "e7e0efa75d2e9df74ecdd7fac9b03cb8f340423f8ebbbbd925a9a45df508e3c1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Lean proves this only under Phase45BaseHyp (h45), the conjunction of (H1)–(H5) derived under AtomicLiteratureHyp by phase45BaseHyp_of_literature. The reduction retains both endpoint guards and the cardinality condition. For arbitrary natural ℓ the power assertion is conjoined with ℓ ≥ 3 inside the equivalence. Only the three listed left endpoints with v = 9 and ℓ = 3 qualify.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45_nonvacuous"
+    },
+    {
+      "claim_id": "thm_box",
+      "is_main": true,
+      "informal_statement": "Let q and k satisfy either q = 4 and 5 ≤ k ≤ 2184, or q prime with 5 ≤ q ≤ 109 and 5 ≤ k ≤ 318. Let m > k^q and let T be a finite set of natural numbers. Then (m, k, T) is not a rough-deleted q-th power window: if every t in T satisfies m + 1 ≤ t ≤ m + k ∸ 2 and has no prime factor below k, then the product of the integers x with m ≤ x ≤ m + k ∸ 1 and x not in T is not a perfect q-th power.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.theoremG_unconditional",
+      "lean_statement_sha256": "4b1e653c4f5d173520dff02c271226ab53739f4735cfae97104bdd77311a695f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Both inclusive ranges and the strict m > k^q agree. Negating the full window predicate excludes a power for every permitted interior deletion, including the empty set. Deleted terms may be composite. The finite checks do not bound m.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theoremG_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "cor_blocks",
+      "is_main": true,
+      "informal_statement": "Let (a, b) be a composite block of span k = b - a + 1, and let q and k satisfy either q = 4 and 5 ≤ k ≤ 2184, or q prime with 5 ≤ q ≤ 109 and 5 ≤ k ≤ 318. If a > k^q, then P(a, b) is not a perfect q-th power.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.theorem4_unconditional",
+      "lean_statement_sha256": "62c61c489a337d91a51e18a52da958ab9bceddf9bd5be43a1b5ae176130e9f1d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The endpoint order makes k the full interval length. The same two ranges apply with k^q < a. Deleting the interior primes leaves exactly the composite product, so theorem4_no_q_power_block applies with the internally proved certificate.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.theorem4_unconditional_nonvacuous"
+    },
+    {
+      "claim_id": "prop_upstream",
+      "is_main": true,
+      "informal_statement": "The literature hypothesis AtomicLiteratureHyp implies the reduction hypothesis (H1)–(H5).",
+      "lean_theorem": "ConsecutiveCompositesChallenge.phase45BaseHyp_of_literature",
+      "lean_statement_sha256": "46ee1622d434dbce856ac25ab21350bc4b270e28620feb33ca48a16826824638",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Lean proves this only under AtomicLiteratureHyp (hLit), the conjunction of Erdős–Selfridge (1975, Theorem 1), Bennett (2004, Theorem 1.2), Saradha–Shorey on one omitted term and on two omitted terms (2008, Corollary 2), Dusart (2010, Proposition 6.8 and Theorem 6.9) and the explicit Montgomery–Vaughan Brun–Titchmarsh bound quoted by Heath-Brown. The result constructs every field of Phase45BaseHyp. These give the strict start bound away from (4,9), the cube endpoints, the span cap 2184 for fourth powers, the prime bounds 9 ≤ k ≤ 318 and q ≤ 109, and the span-four exclusion. There is no further certificate premise.",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "claim_id": "thm_packing",
       "is_main": false,
-      "justification": "Closed statement about the named set {0, 1, 4} of ZMod 13. It keeps every conjunct of claim_14 for the named set and adds the sizes 3, 12, 7 and the inclusion A - A ⊆ 2A - A. Solution.lean proves it from the decided library lemmas of BhSharpnessAndBajnok.lean.",
-      "lean_statement_sha256": "4457139ac8212e2dc3f3f8c270e18b5560628efaec62a79e0319890f4fcade4d"
-    }
-  ],
-  "footgun_signoffs": [
-    {
-      "kind": "division_operator",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp",
-      "justification": "The three analytic fields divide in the reals. Their thresholds x ≥ 3,800,000, k ≥ 200 and y ≥ 2 make 25(log x)², log k and log y strictly positive."
+      "informal_statement": "Let l ≥ 3, k ≥ 2 and m > k^l. Let M be a rough window set for l, k, m, let S be a finite set of natural numbers and let F ⊆ M be such that l divides v_p(x) for every x in F and every prime p < k with p not in S. Then |F| ≤ ν_l(|S|).",
+      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaP_packing_bound",
+      "lean_statement_sha256": "95210d8dd4d136cf60e5bde2479c40ef40f22263e98e324d7a4508e5c39bdf95",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Lean imposes large-prime divisibility on M and vanishing off S at small primes on F ⊆ M. The bound uses all of |S|, even for arbitrary finite S. signedBallFin_card_eq_ballCount and le_nu_iff identify the bounded computation with the maximum allowed by both signed slices.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.lemmaP_packing_bound_nonvacuous"
     },
     {
-      "kind": "junk_value_api",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp",
-      "justification": "Each real logarithm is taken at x ≥ 3,800,000, a natural k ≥ 200 cast to the reals, or a natural y ≥ 2 cast to the reals. All lie in the ordinary positive domain."
+      "claim_id": "lem_S",
+      "is_main": false,
+      "informal_statement": "Let l ≥ 3, k ≥ 2 and m > k^l, let M be a rough window set for l, k, m, and let 1 ≤ h ≤ l - 1. If two multisets A and B of h elements of M have the same class sum modulo l with respect to the primes below k, then A = B.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums",
+      "lean_statement_sha256": "d19346b12b2b9367a2e0dc9582651c74dc8c55086a39db780365f96f37699f83",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Each multiset has exactly h entries in M, with repetition permitted and 1 ≤ h ≤ ℓ − 1. The map uses all primes strictly below k in increasing order. Equality of coordinate sums in ZMod ℓ implies equality including multiplicities, under the stated window and divisibility hypotheses.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums_nonvacuous"
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp",
-      "justification": "In the full and omitted-term products a ≥ 1 and k ≥ 2, strengthened to k ≥ 4 for omissions. Thus a+k−1 gives the ordinary last point of the inclusive interval."
+      "claim_id": "thm_sharp",
+      "is_main": false,
+      "informal_statement": "Every B_3 set A ⊆ (Z/4Z)^3 satisfies |A| ≤ 4.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four",
+      "lean_statement_sha256": "efb880befe65a0ae9dae9e42fc7ad84e7a3b2978df817af7bfa7ca120c2ea680",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Fin 3 → ZMod 4 is the entire coordinate group. IsBhSet 3 tests all size-three multisets with multiplicities. Every subset is finite, so the cardinality bound four covers the full stated domain.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four_nonvacuous"
     },
     {
-      "kind": "division_operator",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.mk",
-      "justification": "The constructor carries the field constraints. The three analytic fields divide in the reals. Their thresholds x ≥ 3,800,000, k ≥ 200 and y ≥ 2 make 25(log x)², log k and log y strictly positive."
+      "claim_id": "thm_sharp_witness",
+      "is_main": false,
+      "informal_statement": "The set {0, e_0, e_1, e_2} ⊆ (Z/4Z)^3 is a B_3 set with exactly 4 elements.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_witness_four",
+      "lean_statement_sha256": "1a039cd7e35d6bff3238582ae2ff7a538ea06e3a09cc84df934bd289493e51a4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "zmod4CubeB3Witness consists of the zero function and the three coordinate indicators. Lean proves both the size-three multiset sum property and cardinality four for this set.",
+      "witness_coverage": "inapplicable"
     },
     {
-      "kind": "junk_value_api",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.mk",
-      "justification": "The constructor carries the field constraints. Each real logarithm is taken at x ≥ 3,800,000, a natural k ≥ 200 cast to the reals, or a natural y ≥ 2 cast to the reals. All lie in the ordinary positive domain."
+      "claim_id": "lem_witness",
+      "is_main": false,
+      "informal_statement": "The pair (4, 9) is a composite block, P(4, 9) = 12^3, and P(4, 9) is not a perfect l-th power for any l ≥ 4.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.witness_4_9_cube",
+      "lean_statement_sha256": "973414386562367633b0ae5e62ccb7ce2d6f5751308a8f4112f600d1cead219e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Lean gives the block predicate, the product equality 4·6·8·9 = 12³ and the universal exclusion starting at ℓ = 4. The exponent of 3 in the product is three.",
+      "witness_coverage": "inapplicable"
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.mk",
-      "justification": "The constructor carries the field constraints. In the full and omitted-term products a ≥ 1 and k ≥ 2, strengthened to k ≥ 4 for omissions. Thus a+k−1 gives the ordinary last point of the inclusive interval."
+      "claim_id": "lem_square",
+      "is_main": false,
+      "informal_statement": "The pair (14, 21) is a composite block, P(14, 21) = 5040^2, and P(14, 21) is not a perfect l-th power for any l ≥ 3.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.witness_14_21_square",
+      "lean_statement_sha256": "30951a24be3b409b3a11765caf5fefbb4a6dd6823170ac53a9f731aed2caa65c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The endpoints are composite and ordered. The product skips 17 and 19 and equals 5040². Its exponent of 5 is two, and the quantified exclusion begins at ℓ = 3. This makes no general claim about squares.",
+      "witness_coverage": "inapplicable"
     },
     {
-      "kind": "division_operator",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.rec",
-      "justification": "The recursor repeats the field constraints. The three analytic fields divide in the reals. Their thresholds x ≥ 3,800,000, k ≥ 200 and y ≥ 2 make 25(log x)², log k and log y strictly positive."
+      "claim_id": "prop_small",
+      "is_main": false,
+      "informal_statement": "Let (a, b) be a composite block with b ≤ 500 and let l ≥ 3. Then P(a, b) is a perfect l-th power if and only if a = 4, b = 9 and l = 3.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.unique_composite_power_le_500",
+      "lean_statement_sha256": "73f79af68a67dcae50889b5824d21187acff8a9b54823118c71e5a39769166e1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The upper bound b ≤ 500 is inclusive. The block equivalence covers every ℓ ≥ 3 without an exponent cutoff or a literature premise and identifies exactly (4,9,3).",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.unique_composite_power_le_500_nonvacuous"
     },
     {
-      "kind": "junk_value_api",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.rec",
-      "justification": "The recursor repeats the field constraints. Each real logarithm is taken at x ≥ 3,800,000, a natural k ≥ 200 cast to the reals, or a natural y ≥ 2 cast to the reals. All lie in the ordinary positive domain."
+      "claim_id": "prop_bajnok",
+      "is_main": false,
+      "informal_statement": "There is a B_3 set A ⊆ Z/13Z with |2A - A| + |A - A| > 13 and |A|^3 > 2 · 13 - 2.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted",
+      "lean_statement_sha256": "2f52487bf57bb3907bd76d1b4248d4f6edafc9d585a19296985de7a2990f0c31",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "A single existential witness in ZMod 13 satisfies the multiset condition and both strict inequalities. The sum of the two cardinalities counts the overlap in both terms. The library proof instantiates the existential with bajnokA.",
+      "witness_coverage": "inapplicable"
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.rec",
-      "justification": "The recursor repeats the field constraints. In the full and omitted-term products a ≥ 1 and k ≥ 2, strengthened to k ≥ 4 for omissions. Thus a+k−1 gives the ordinary last point of the inclusive interval."
+      "claim_id": "prop_bajnok_witness",
+      "is_main": false,
+      "informal_statement": "The set A = {0, 1, 4} ⊆ Z/13Z (Lean: `bajnokA`) is a B_3 set with |A| = 3, |2A - A| = 12 and |A - A| = 7; A - A ⊆ 2A - A; |2A - A| + |A - A| > 13; and |A|^3 > 2 · 13 - 2. This is the witness behind prop_bajnok, which asserts only that such a set exists.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.bajnokA_refutes_thm_C8",
+      "lean_statement_sha256": "4457139ac8212e2dc3f3f8c270e18b5560628efaec62a79e0319890f4fcade4d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The named set is literally {0,1,4} in ZMod 13. Lean proves the B₃ property, the sizes 3, 12 and 7, and inclusion of A − A in 2A − A. The two strict comparisons reduce to 19 > 13 and 27 > 24.",
+      "witness_coverage": "inapplicable"
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.IsRoughDeletedPowerWindow",
-      "justification": "The source explicitly permits truncated (m+k)∸2 and (m+k)∸1. At k ≤ 2 the deletion interval is empty. At m = k = 0 the full interval is {0}. Each compared use has k ≥ 4, so both endpoints are exact there."
+      "claim_id": "lem_K",
+      "is_main": false,
+      "informal_statement": "Let l ≥ 3, k ≥ 2 and m > k^l, let M be a rough window set for l, k, m, let S be a finite set of natural numbers, let O be the set of primes below k that are not in S, and put J = ⌊(l - 1)/2⌋. With types taken over O: (a) J · Σ_τ n_τ (n_τ ∸ 1) ≤ l^{|S|} ∸ 1, and the collision count satisfies R(M, O) ≤ ⌊(l^{|S|} ∸ 1)/(2J)⌋; (b) there is a largest natural number N with B(J, N) ≤ l^{|S|}, and R(M, O) ≤ 2N for it; (c) if l = 3, then n_0 (n_0 + 1) + Σ_{τ ≠ 0} n_τ n_{-τ} ≤ 2 · 3^{|S|}, the sum being over all non-zero types τ.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaK_complete",
+      "lean_statement_sha256": "3f20e8dcc115c8495fd7ad0af0c68640ca569767fd55a911695e12171baa366d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For arbitrary finite S the theorem uses all types on the complementary primes. It gives the weighted ordered-pair estimate, the floor bound on excess multiplicities, and a global maximum N with the bound 2N for that same N. At ℓ = 3 the zero term is separate and both signs occur in the remaining sum. ℓ ≥ 3 supplies NeZero.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.lemmaK_complete_nonvacuous"
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.Phase45BaseHyp",
-      "justification": "Every field using b−a+1 assumes a composite block, which includes a < b. This is exactly its inclusive span."
+      "claim_id": "lem_W",
+      "is_main": false,
+      "informal_statement": "Let l ≥ 3, k ≥ 2 and m > k^l, let S be a set of primes below k, let O be the set of primes below k that are not in S, let M be a finite set of integers x with m ≤ x ≤ m + k ∸ 1, and let R be a natural number with R(M, O) ≤ R. Put t = |M| ∸ |O| ∸ R and E = Σ_{p ∈ O} v_p((k - 1)!) log p. Then: (W0) there is a set U of exactly t positive integers, none divisible by a prime outside O, whose product divides Π_{p ∈ O} p^{v_p((k - 1)!)}, with Σ_{u ∈ U} log u ≤ E; (a) for every natural number g ≥ k with 1 + |O| + |G(S, g)| ≤ t, we have Σ_{p ∈ O} log p + Σ_{n ∈ G(S, g)} log n ≤ E; (b) if |S| ≥ 1 and s = (k ∸ |M|) + |O| + R + 2^{|S| - 1} satisfies s ≤ k - 1, then with δ = Π_{p ∈ S} (1 - 1/p), η = log(1/δ), λ = Σ_{p ∈ S} log p / (p - 1) and θ = Σ_{p ∈ S} log p, we have k (η + λ) ≤ s (log k + η) + (|S| - 1/2) log k + 1 + λ + θ.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaW_complete",
+      "lean_statement_sha256": "103dcdd372f04c47a1eb230602848c130ae0ae57fc56894ca5c45110694267ca",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Only S is restricted to small primes. M is any subset of the window with the stated collision bound. Lean supplies exactly t positive representatives with prime support, divisibility and log bounds, quantifies over every eligible g, and retains both guards and all coefficients of the real inequality, including 1/2. ℓ ≥ 3 supplies NeZero.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ConsecutiveCompositesChallenge.lemmaW_complete_nonvacuous"
     },
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.Phase45BaseHyp.mk",
-      "justification": "The constructor carries the field constraints. Every field using b−a+1 assumes a composite block, which includes a < b. This is exactly its inclusive span."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.Phase45BaseHyp.rec",
-      "justification": "The recursor repeats the field constraints. Every field using b−a+1 assumes a composite block, which includes a < b. This is exactly its inclusive span."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted",
-      "justification": "The literal natural subtraction 26−2 equals 24. Differences of group elements in the set images take place modulo 13."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.ballCount",
-      "justification": "Only the radius uses l∸1. The ledger specifies l ≥ 2, and at l = 0 the index ranges would be empty. Both positive and negative totals are cast to integers before their signed difference is compared with s."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.collisionCount",
-      "justification": "A fiber of size zero contributes zero, a singleton contributes zero, and a larger fiber contributes exactly its size minus one, as required by the sum over all types."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "ConsecutiveCompositesChallenge.gamma3",
-      "justification": "The input p in the ledger and in the summation is prime, so p ≥ 2. Natural division computes the specified floor. The unrestricted implementation's value for divisor zero is outside the source domain."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.gamma3",
-      "justification": "The source assumes k ≥ 1, and the cube theorem assumes k ≥ 4. Hence k−1 is exact. The exceptional branch returns the quotient itself, reducing the usual quotient-plus-one by one even if the quotient is zero."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaC_complete",
-      "justification": "The two halves are natural quotients by two before casting to integers. Both numerators are even since each power of three is odd. The quotient inside γ uses a positive prime and may round down as specified."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaC_complete",
-      "justification": "The interval end is exact at k ≥ 4, and 3^(|S|+1) is at least three. All three outer inequalities perform their indicated differences in the integers, preserving negative values."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaK_complete",
-      "justification": "Both J = ⌊(l−1)/2⌋ and the collision quotient are natural floors. From l ≥ 3 one gets J ≥ 1, so 2J is positive even at the smallest exponent."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaK_complete",
-      "justification": "The bounds on k and l guard the interval end and l−1. The power l^|S| is positive even at empty S. The deliberate saturation for size-zero fibers implements the stated collision count."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaP_packing_bound",
-      "justification": "The window guard k ≥ 2 ensures that m+k−1 is the ordinary upper endpoint. Empty M forces empty F. The singleton Sanity instance also exercises the nonempty case."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums",
-      "justification": "The bounds k ≥ 2 and l ≥ 3 make m+k−1 and l−1 exact. The positive lower bound on h excludes empty multisets."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaW_complete",
-      "justification": "Each p in S is prime, so p ≥ 2 and p−1 > 0. The product δ of positive factors 1−1/p is positive. The half in the final coefficient is real division by two."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaW_complete",
-      "justification": "The logs apply to positive members of U, primes at least two, composites at least four, k ≥ 2, and the positive reciprocal of δ. A permitted unit in U contributes log 1 = 0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.lemmaW_complete",
-      "justification": "The window has k elements and contains M, so k−|M| is exact. The window end and factorial use k ≥ 2. The last implication guards |S|−1 by |S| ≥ 1. The two saturating subtractions in t intentionally permit t = 0 even for large R."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.posCompWays",
-      "justification": "The binomial branch can be reached only for a ≥ 1 and i ≥ 1. Its two decrements are exact. The separate zero cases give one empty composition only when both arguments vanish."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.signedCount",
-      "justification": "The summation index satisfies 0 ≤ i ≤ N. Thus N−i counts precisely the remaining coordinates, including the zero-coordinate boundary at i = N."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.theorem4_unconditional",
-      "justification": "The composite block premise implies b > a, making k = b−a+1 the actual number of integers from a through b."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.weakCompWays",
-      "justification": "The binomial branch requires m,b > 0, so m+b−1 is exact. For zero parts the earlier branches give one list at total zero and none at positive total."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "ConsecutiveCompositesChallenge.bajnokA_refutes_thm_C8",
-      "justification": "Challenge.lean:429. The only subtraction is the closed numeral 2 * 13 - 2 = 24, with no truncation since 26 ≥ 2."
-    }
-  ],
-  "external_hypotheses": [
-    {
-      "name": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp",
-      "class": "external_literature_not_in_mathlib",
-      "citation": "Erdős–Selfridge (1975), Theorem 1. Bennett (2004), Theorem 1.2. Saradha–Shorey (2001, 2003, and 2008 p. 650), one omitted term, and (2008), Corollary 2, two omitted terms. Dusart (2010), Proposition 6.8 and Theorem 6.9. Montgomery–Vaughan (1973), explicit Brun–Titchmarsh as quoted in Heath-Brown (2002), Section 3."
-    },
-    {
-      "name": "ConsecutiveCompositesChallenge.Phase45BaseHyp",
-      "class": "external_literature_not_in_mathlib",
-      "citation": "Products of consecutive composites that are perfect powers, Proposition 7, reductions (H1)–(H5). Assumed by the two reduction forms and derived from the seven literature fields by phase45BaseHyp_of_literature."
+      "claim_id": "lem_C",
+      "is_main": false,
+      "informal_statement": "Let k ≥ 4 and a > k^3, let T be a finite set such that (a, k, T) is a rough-deleted cube window, and let S be a finite set of natural numbers. Let M be the set of integers x with a ≤ x ≤ a + k ∸ 1 and x not in T, let O be the set of primes below k that are not in S, take types over O modulo 3, let n_0 be the number of elements of M of type 0, let n_1 be the number of elements of M whose type has exactly one non-zero entry, let O+ be the set of p in O such that some x in M has v_p(x) not divisible by 3, let H = Σ_{p ∈ O} |{x ∈ M : v_p(x) not divisible by 3}| and let B = ⌊(3^{|S| + 1} - 1)/2⌋. Then, in the integers, (C2) n_1 ≤ |O+| + B - n_0²; (C1) 2|M| ≤ H + |O+| + B + 2 n_0 - n_0²; and for every finite set S' of natural numbers, with O' the set of primes below k not in S', 2k - Σ_{p ∈ O'} γ_3(p, k) - |O'| - ⌊(3^{|S'| + 1} + 1)/2⌋ ≤ 2|T|.",
+      "lean_theorem": "ConsecutiveCompositesChallenge.lemmaC_complete",
+      "lean_statement_sha256": "7b640c3fae959d85964f05e63e3c66d85f1ddfb0e11ef1663e990fbb48b93de5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For the assumed cube window, Lean counts the zero and support-one types, active primes and incidences as stated. Both signed inequalities use the minus-one numerator for B. The last inequality uses an independent S′ and the plus-one numerator. A premise witness is exactly a counterexample to CubeRoughWindowConjecture after forgetting S. Conversely S = ∅ suffices. The equivalence establishes no example.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "",
+      "nonvacuity_class": "conditional-on-open-problem",
+      "conditional_witness": "ConsecutiveCompositesChallenge.lemmaC_complete_conditional",
+      "open_problem": "ConsecutiveCompositesChallenge.CubeRoughWindowConjecture"
     }
   ],
   "open_problems": [
@@ -355,9 +241,184 @@
       "lean_def": "ConsecutiveCompositesChallenge.CubeRoughWindowConjecture",
       "source_quote": "for all natural numbers a, k with k ≥ 4 and a > k^3 and every finite set T of natural numbers, (a, k, T) is not a rough-deleted cube window.",
       "lean_statement_sha256": "8598a4ea4079686d57bfd5fe64723358b15c11a7f64efefc6ae80d6c28600dcb",
-      "open_citation": "Products of consecutive composites that are perfect powers, conjecture “Rough-deleted windows of every span”, cube specialization with span at least four, identified as open in the companion claims ledger under Open Problems."
+      "open_citation": "The informal claim ledger, Open Problems, conj_rough (line 66), identifies the companion manuscript’s conjecture “Rough-deleted windows of every span” and specifies the ℓ = 3, k ≥ 4 case. It states “The general case of rough-deleted cube windows for k ≥ 55 remains open.”"
     }
   ],
-  "scope": "All 19 informal mathematical claims (7 Main Claims, 12 Supporting Claims) in the informal claim ledger paired against Challenge.lean, Solution.lean, the ConsecutiveComposites pure-kernel Lean 4 library, Sanity.lean (12 non-vacuity witnesses, 1 conditional open-problem receipt, 68 positive and negative definition tests across all 27 non-exempt definitions), the fidelity packet (19 theorems, 31 definitions, 28 kernel footguns plus 4 static structure-header counterparts), the two cited hypothesis structures (AtomicLiteratureHyp and Phase45BaseHyp), the registered open problem (CubeRoughWindowConjecture).",
-  "out_of_scope_note": "Outside the frozen Challenge.lean Spec lie: (1) Notation-section claims that the closed-form ballCount equals |V_s(N)| and that nuAux stops at max {N : beta_l(N) <= l^j} (proved internally in ConsecutiveComposites/LemmaP.lean rather than stated as Spec theorems); (2) bibliographic provenance and Mathlib-external proofs of the seven published theorems in AtomicLiteratureHyp; (3) the general open conjecture conj:rough (for all l >= 3, k >= 2), while its l = 3, k >= 4 case CubeRoughWindowConjecture is defined only as a Prop and neither proved nor refuted anywhere in the codebase, and the conditional equivalence for lem_C lives in Sanity.lean (lemmaC_complete_conditional); and (4) manuscript content in the companion manuscript outside the informal claim ledger (Conjecture conj:squares on (14, 21), Table 1 nu_table_verified, the b <= 2102 exhaustive count, and empirical cross-checks)."
+  "footgun_signoffs": [
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp",
+      "kind": "division_operator",
+      "justification": "The divisions are real. The bounds x ≥ 3800000, k ≥ 200 and y ≥ 2 make 25(log x)², log k and log y positive."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp",
+      "kind": "junk_value_api",
+      "justification": "Every argument of Real.log in the Dusart and Brun–Titchmarsh fields exceeds one by the explicit range in that field."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp",
+      "kind": "nat_truncating_sub",
+      "justification": "The full interval starts at a ≥ 1 with k ≥ 2. The omission fields have k ≥ 4. Thus a + k − 1 gives the actual last integer."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.mk",
+      "kind": "division_operator",
+      "justification": "The constructor takes the stated fields with their range assumptions. The divisions are real. The bounds x ≥ 3800000, k ≥ 200 and y ≥ 2 make 25(log x)², log k and log y positive."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.mk",
+      "kind": "junk_value_api",
+      "justification": "The constructor takes the stated fields with their range assumptions. Every argument of Real.log in the Dusart and Brun–Titchmarsh fields exceeds one by the explicit range in that field."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.mk",
+      "kind": "nat_truncating_sub",
+      "justification": "The constructor takes the stated fields with their range assumptions. The full interval starts at a ≥ 1 with k ≥ 2. The omission fields have k ≥ 4. Thus a + k − 1 gives the actual last integer."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.rec",
+      "kind": "division_operator",
+      "justification": "The recursor repeats the field types and their guards. The divisions are real. The bounds x ≥ 3800000, k ≥ 200 and y ≥ 2 make 25(log x)², log k and log y positive."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.rec",
+      "kind": "junk_value_api",
+      "justification": "The recursor repeats the field types and their guards. Every argument of Real.log in the Dusart and Brun–Titchmarsh fields exceeds one by the explicit range in that field."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp.rec",
+      "kind": "nat_truncating_sub",
+      "justification": "The recursor repeats the field types and their guards. The full interval starts at a ≥ 1 with k ≥ 2. The omission fields have k ≥ 4. Thus a + k − 1 gives the actual last integer."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.IsRoughDeletedPowerWindow",
+      "kind": "nat_truncating_sub",
+      "justification": "The definition uses the stated truncations (m + k) ∸ 2 and (m + k) ∸ 1 for unrestricted natural inputs. Every claimed application has k ≥ 2, so the deletions are interior and the full interval has length k."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.Phase45BaseHyp",
+      "kind": "nat_truncating_sub",
+      "justification": "In each field using b − a + 1, IsCompositeBlock entails a < b. The natural difference is exact and the span includes both endpoints."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.Phase45BaseHyp.mk",
+      "kind": "nat_truncating_sub",
+      "justification": "The constructor takes the stated fields with their range assumptions. In each field using b − a + 1, IsCompositeBlock entails a < b. The natural difference is exact and the span includes both endpoints."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.Phase45BaseHyp.rec",
+      "kind": "nat_truncating_sub",
+      "justification": "The recursor repeats the field types and their guards. In each field using b − a + 1, IsCompositeBlock entails a < b. The natural difference is exact and the span includes both endpoints."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.bajnokA_refutes_thm_C8",
+      "kind": "nat_truncating_sub",
+      "justification": "The cardinality comparison uses 2·13 ∸ 2 = 24. The differences of elements in the named set are taken in ZMod 13."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted",
+      "kind": "nat_truncating_sub",
+      "justification": "The existential compares |A|³ to the natural constant 26 − 2 = 24, with no underflow. Subtraction in the two set images is modular."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.ballCount",
+      "kind": "nat_truncating_sub",
+      "justification": "The radius is ℓ ∸ 1, as in the ledger. In its stated domain ℓ ≥ 2 this is ordinary subtraction. Both coordinates are cast to integers before testing A − B = s."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.collisionCount",
+      "kind": "nat_truncating_sub",
+      "justification": "The intended excess is max(nτ − 1, 0). In particular an empty fiber contributes zero, as does a singleton."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.gamma3",
+      "kind": "division_operator",
+      "justification": "The function accepts any natural p, with quotient zero at p = 0. The written formula concerns primes and lemmaC_complete sums over primes p ≥ 2, so division gives the required floor."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.gamma3",
+      "kind": "nat_truncating_sub",
+      "justification": "The definition allows k = 0 and uses k ∸ 1. The source specifies k ≥ 1 and the cube inequality has k ≥ 4. The correction returns the quotient directly when applicable."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaC_complete",
+      "kind": "division_operator",
+      "justification": "Both half terms divide naturals by two before the integer cast. The powers of three are odd, so subtracting or adding one gives even numerators with the respective signs in the source."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaC_complete",
+      "kind": "nat_truncating_sub",
+      "justification": "The endpoint uses k ≥ 4 and 3^(|S|+1) ≥ 1 protects the numerator of B. Counts are cast before subtracting n₀² or the costs in the last inequality, preserving negative integer values."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaK_complete",
+      "kind": "division_operator",
+      "justification": "Natural division gives J = ⌊(ℓ − 1)/2⌋ ≥ 1 for ℓ ≥ 3, hence 2J is positive and the second quotient is the specified floor."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaK_complete",
+      "kind": "nat_truncating_sub",
+      "justification": "The bounds k ≥ 2, ℓ ≥ 3 and ℓ^|S| ≥ 1 protect the endpoint, radius and capacity. The subtraction from each fiber size deliberately gives zero on empty fibers."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaP_packing_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Since k ≥ 2, m + k − 1 is the ordinary upper endpoint, including when M or F is empty."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums",
+      "kind": "nat_truncating_sub",
+      "justification": "The bounds k ≥ 2 and ℓ ≥ 3 prevent underflow in the interval endpoint and the upper bound ℓ − 1 on h."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaW_complete",
+      "kind": "division_operator",
+      "justification": "Each p in S is prime, so p and p − 1 are positive. The product δ has positive factors and 1/δ is defined with a nonzero denominator. All these fractions and 1/2 are real."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaW_complete",
+      "kind": "junk_value_api",
+      "justification": "Log arguments are positive by the condition on U, primality in O and S, the lower bound 4 on G, k ≥ 2 and positivity of 1/δ. A representative equal to one gives log 1 = 0."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.lemmaW_complete",
+      "kind": "nat_truncating_sub",
+      "justification": "Both subtractions in t truncate as written. The interval has k entries, so |M| ≤ k. The nonempty S guard protects |S| − 1 and k ≥ 2 protects k − 1 and the endpoint. The half is subtracted in the reals."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.posCompWays",
+      "kind": "nat_truncating_sub",
+      "justification": "The zero total and zero part count are handled separately. Only the branch with a,i ≥ 1 evaluates the binomial formula with a − 1 and i − 1."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.signedCount",
+      "kind": "nat_truncating_sub",
+      "justification": "The index i runs through 0,…,N. Hence N − i is the exact number of remaining coordinates, including zero at i = N."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.theorem4_unconditional",
+      "kind": "nat_truncating_sub",
+      "justification": "The ordered composite endpoints give a < b, so b − a + 1 is the full span without truncation."
+    },
+    {
+      "declaration": "ConsecutiveCompositesChallenge.weakCompWays",
+      "kind": "nat_truncating_sub",
+      "justification": "The zero sum gives one choice even for zero slots. With positive b, zero slots give no choices. The branch using m + b − 1 has both m and b positive."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [
+    {
+      "citation": "Erdős–Selfridge (1975), Theorem 1. Bennett (2004), Theorem 1.2. Saradha–Shorey (2001, 2003, and 2008 p. 650), one omitted term, and (2008), Corollary 2, two omitted terms. Dusart (2010), Proposition 6.8 and Theorem 6.9. Montgomery–Vaughan (1973), explicit Brun–Titchmarsh as quoted in Heath-Brown (2002), Section 3.",
+      "class": "external_literature_not_in_mathlib",
+      "name": "ConsecutiveCompositesChallenge.AtomicLiteratureHyp"
+    },
+    {
+      "citation": "Products of consecutive composites that are perfect powers, Proposition 7, reductions (H1)–(H5). Assumed by the two reduction forms and derived from the seven literature fields by phase45BaseHyp_of_literature.",
+      "class": "external_literature_not_in_mathlib",
+      "name": "ConsecutiveCompositesChallenge.Phase45BaseHyp"
+    }
+  ],
+  "shipped_source_files": 33
 }

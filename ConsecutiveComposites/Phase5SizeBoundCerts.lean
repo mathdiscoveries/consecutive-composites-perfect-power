@@ -11,11 +11,11 @@ Authors: Tyler B. Hughes
 
 # Phase-5 Pure-Kernel `SizeBound` Interval Certificates (`Phase5SizeBoundCerts.lean`)
 
-100% pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard 3 axioms only) discharging ALL of
-`size_bound.py`:
-- **ALL odd `l ≥ 5`, `k ≥ 319`** (`odd_ge5_excluded_ge_319`): 77 intervals on `319..3,199` +
+For composite blocks `[a,b]` of span `k = b - a + 1` with `a > k ^ l`, two exclusions replace
+`size_bound.py`. Both take `AtomicLiteratureHyp` for their analytic tails only.
+- For odd `l ≥ 5`, `odd_ge5_excluded_ge_319` combines 77 intervals on `319..3,199` with
   `odd_ge5_analytic_ge_3200`.
-- **ALL `l = 4`, `k ≥ 2,185`** (`fourth_excluded_ge_2185`): 276 intervals on `2,185..18,499` +
+- For `l = 4`, `fourth_excluded_ge_2185` combines 276 intervals on `2,185..18,499` with
   `fourth_analytic_ge_18500`.
 
 ZERO external compute certificates!
@@ -609,9 +609,8 @@ set_option maxHeartbeats 1600000 in
 private theorem sizeIvs4_valid :
     (checkContig sizeIvs4 2185 18499 && sizeIvs4.all (checkSizeIv 127 511)) = true := rfl
 
-/-- **Complete Pure-Kernel Exclusion for ALL odd `l ≥ 5`, `k ≥ 319` (`odd_ge5_excluded_ge_319`)**:
-Combines the 77 pure-kernel `SizeBound` intervals on `319..3,199` + pure-analytic
-`odd_ge5_analytic_ge_3200`. ZERO external compute certificates! -/
+/-- Combines the 77 finite intervals with `odd_ge5_analytic_ge_3200`.
+Only the analytic branch uses `AtomicLiteratureHyp`. -/
 theorem odd_ge5_excluded_ge_319 (hLit : AtomicLiteratureHyp)
     {a b l k : ℕ} (hl : 5 ≤ l) (hodd : Odd l) (hblk : IsCompositeBlock a b)
     (hk_eq : k = b - a + 1) (hk : 319 ≤ k) (ha : k ^ l < a) :
@@ -627,9 +626,8 @@ theorem odd_ge5_excluded_ge_319 (hLit : AtomicLiteratureHyp)
       hchk
   · exact odd_ge5_analytic_ge_3200 hLit hl hodd hblk hk_eq (by omega) ha
 
-/-- **Complete Pure-Kernel Exclusion for Fourth Powers `l = 4`, `k ≥ 2,185` (`fourth_excluded_ge_2185`)**:
-Combines the 276 pure-kernel `SizeBound` intervals on `2,185..18,499` + pure-analytic
-`fourth_analytic_ge_18500`. ZERO external compute certificates! -/
+/-- Combines the 276 finite intervals with `fourth_analytic_ge_18500`.
+Only the analytic branch uses `AtomicLiteratureHyp`. -/
 theorem fourth_excluded_ge_2185 (hLit : AtomicLiteratureHyp)
     {a b k : ℕ} (hblk : IsCompositeBlock a b)
     (hk_eq : k = b - a + 1) (hk : 2185 ≤ k) (ha : k ^ 4 < a) :

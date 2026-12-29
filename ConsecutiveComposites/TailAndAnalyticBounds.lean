@@ -15,9 +15,11 @@ Authors: Tyler B. Hughes
 
 Pure-kernel Lean 4 formalization (`0 sorry`, `0 native_decide`, standard 3 axioms only) eliminating
 `tail.py` and the `j = 6` part of `k_table.py` completely:
-1. **Universal `j = 6` Collision Budget (`collisionCount_le_2047_six_primes`)**: for every
-   `l ≥ 3, k ≥ 14, m > k ^ l` and `S = {2, 3, 5, 7, 11, 13}`, `collisionCount l M O ≤ 2047`,
-   proved unconditionally via `lemmaK_a_collisions` (`l = 3, 4`) and `lemmaK_b` (`l ≥ 5`).
+1. **Collision bound for six-element sets (`collisionCount_le_2047_six_primes`)**.
+   For `l ≥ 3`, `k ≥ 2` and `m > k ^ l`, let `M ⊆ [m,m+k-1]` be finite with
+   `l ∣ v_p(x)` for every `x ∈ M` and prime `p ≥ k`. For any six-element set `S` of natural
+   numbers and `O = primesBelowFinset k \ S`, `collisionCount l M O ≤ 2047` follows from
+   `lemmaK_a_collisions` for `l = 3, 4` and `lemmaK_b` for `l ≥ 5`.
 2. **Inclusion-Exclusion $S$-Rough Sieve (`card_coprime_Icc_lt`)**: for any nonempty finite set `S`
    of primes and any `X : ℕ`, `#{1 ≤ n ≤ X : coprime to S} < δ_S * X + 2^(|S| - 1)`.
 3. **Self-Contained Stirling & Legendre Inequalities**:
@@ -37,7 +39,7 @@ Pure-kernel Lean 4 formalization (`0 sorry`, `0 native_decide`, standard 3 axiom
 
 namespace ConsecutiveComposites
 
-/-! ## 1. Universal `j = 6` Collision Budget (`collisionCount ≤ 2047` for ALL `l ≥ 3`) -/
+/-! ## 1. Collision bound for rough window sets with `|S| = 6` -/
 
 private theorem l1BallCount_mono_N {J N1 N2 : ℕ} (hN : N1 ≤ N2) :
     l1BallCount J N1 ≤ l1BallCount J N2 := by
@@ -144,9 +146,7 @@ private theorem l1BallCount_1024_gt_all_ge5 {l : ℕ} (hl : 5 ≤ l) :
       Nat.lt_of_mul_lt_mul_left hmul_lt
     exact lt_of_lt_of_le hlt_term hterm_le
 
-/-- **Universal `j = 6` Collision Budget (`collisionCount_le_2047_six_primes`)**:
-For EVERY exponent `l ≥ 3`, EVERY span `k ≥ 2`, EVERY `m > k ^ l`, and ANY 6-element set `S`,
-`collisionCount l M (primesBelowFinset k \ S) ≤ 2047`. -/
+/-- Supplies the six-element collision bound used by `tail_exclusion_ge_100000`. -/
 theorem collisionCount_le_2047_six_primes {l k m : ℕ} [NeZero l] {M S : Finset ℕ}
     (hl : 3 ≤ l) (hk : 2 ≤ k) (hm : k ^ l < m)
     (hS6 : S.card = 6)

@@ -14,8 +14,8 @@ Proves in 100% pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard 3 axio
    `dmax30030 k ≤ (192 * (k - 2) + 6910) / 1001` for ALL `k : ℕ` (via ONE 30,030-step check!).
 2. General sliding-window upper bound `dmaxMod_le_of_sliding` (reusable for `2310` and `30030`).
 3. Exact fast primality `isPrimeFast18500_iff` for all `n ≤ 18,500` (via 32 trial primes `≤ 131`).
-4. Complete pure-kernel exclusion of ALL cube composite power blocks with `55 ≤ k ≤ 4,199`
-   (`cubeCount_excluded_55_to_4199`), eliminating `count_bound.py` completely!
+4. For composite blocks `[a,b]` of span `55 ≤ k ≤ 4,199` with `a > k ^ 3`,
+   `cubeCount_excluded_55_to_4199` excludes cube products without external assumptions.
 -/
 
 @[expose] public section
@@ -592,7 +592,7 @@ theorem isPrimeFast18500_iff {n : ℕ} (hn : n ≤ 18500) :
       · exact absurd hp_pr.two_le (by decide)
       · have := hp_pr.two_le; nlinarith
 
-/-! ## 3. Pure-Kernel `CubeCount` Exclusion on `55 ≤ k ≤ 4,199` -/
+/-! ## 3. `CubeCount` for composite blocks with `55 ≤ k ≤ 4,199` and `a > k ^ 3` -/
 
 /-- Exact list of primes `< 4200` computed inside the kernel. -/
 def primes4200 : List ℕ :=
@@ -972,9 +972,8 @@ theorem cubeCount_excluded_55_to_4199 {a b k : ℕ} (hblk : IsCompositeBlock a b
         omega
       exact cubeCountIv_sound hblk hk_eq (by omega) h1 h2 (by omega) hval.1.1 ha hd hval.2
 
-/-- **Complete Cube Exclusion for ALL `k ≥ 55` (`cube_excluded_ge_55`)**:
-Combines pure-kernel `cubeCount_excluded_55_to_4199` + pure-analytic `cube_analytic_ge_4200`!
-ZERO external compute certificates! -/
+/-- Combines `cubeCount_excluded_55_to_4199` with `cube_analytic_ge_4200`.
+Only the analytic branch uses `AtomicLiteratureHyp`. -/
 theorem cube_excluded_ge_55 (hLit : AtomicLiteratureHyp)
     {a b k : ℕ} (hblk : IsCompositeBlock a b) (hk_eq : k = b - a + 1)
     (hk55 : 55 ≤ k) (ha : k ^ 3 < a) :

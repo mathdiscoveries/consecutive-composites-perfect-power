@@ -45,8 +45,11 @@ sources:
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      The companion paper. It states and proves in writing every
-      compared statement of this package, and this formalization proves
+      The companion paper. It states and proves the main results and the
+      special cases of the supporting lemmas that it uses. This package
+      proves Lemmas 15–17 in greater generality. For example, lemmaW_complete
+      allows any subset of the primes below k and does not require the
+      product of the members of M to be a perfect power. This formalization proves
       4 of 7 main results (Theorem 5, Theorem 8, Theorem 9, Proposition 10)
       with no assumed result and the other 3 conditionally (Theorem 3 on
       (H1)-(H5); Theorem 1 and Proposition 7 on seven published theorems);
@@ -234,10 +237,12 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Full text read (13 pp.). Theorem 1.1 determines all cubic solutions with
-      one term omitted for 5 <= k <= 11 across coprime progressions and signed
-      starts; unique_composite_power_le_500 independently covers the positive
-      starting term, common difference 1, one omitted interior prime,
-      5 <= k <= 11, and upper endpoint b <= 500 subcases.
+      one term omitted for 5 <= k <= 11 in coprime progressions with start n
+      of either sign, positive common difference d >= 1 and nonzero remaining
+      product y^3 (n*y != 0); unique_composite_power_le_500 independently
+      covers the unit-step cubic subcases with composite endpoints a < b <= 500,
+      5 <= k = b - a + 1 <= 11 and exactly one prime in [a,b], which is the
+      omitted term.
   - title: "Rational solutions to the variants of Erdős–Selfridge superelliptic curves"
     authors:
       - "Pranabesh Das"
@@ -255,8 +260,8 @@ sources:
       out rational solutions with y != 0 to equation (5), including k = 5 and
       l = 5 (Theorem 1.1 also treats l = 2 and l = 3 outside the two excluded
       cubic cases (k, l, i) = (4, 3, 2) and (7, 3, 4)). Setting x = a - 1 for
-      positive integer composite blocks [a, a + 4] with one omitted interior
-      prime and a + 4 <= 500 gives positive-integer inputs independently
+      positive integer composite blocks [a, a + 4] with a + 4 <= 500 and the
+      unique prime of the block omitted gives positive-integer inputs independently
       excluded by unique_composite_power_le_500 (our Lean theorem covers these
       integer inputs only, not rational solutions).
   - title: "Powers from products of consecutive terms in arithmetic progression"
@@ -482,7 +487,7 @@ sources:
     location: "Unrefereed preprint, version 1 (15 December 2026)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Pages 1-4 and 27-29 read, other proofs not checked. Theorem 6 bounds from below, for large k, the number of terms to omit from k consecutive integers to leave a perfect power. No compared theorem depends on it."
+    note: "Pages 1-4 and 27-29 read, other proofs not checked. For all sufficiently large k, if the last of k consecutive positive integers is at least k², Theorem 6 requires more than 10⁻⁶ k/4 omissions to leave a perfect power. No compared theorem depends on it."
   - title: "Perfect Powers — An Ode to Erdős"
     authors:
       - "Saradha Natarajan"
@@ -529,6 +534,157 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference surfaced in litsearch."
+  - title: "Arithmetic properties of blocks of consecutive integers"
+    authors:
+      - "Tarlok N. Shorey"
+      - "Rob Tijdeman"
+    id: "arXiv:1612.05438"
+    type: paper
+    location: "From Arithmetic to Zeta-Functions (2016), 455–471"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Survey of prime factors and power-free parts of products of consecutive integers. Published as https://doi.org/10.1007/978-3-319-28203-9_27."
+  - title: "Explicit bounds for the solutions of superelliptic equations over number fields"
+    authors:
+      - "Attila Bérczes"
+      - "Yann Bugeaud"
+      - "Kálmán Győry"
+      - "Jorge Mello"
+      - "Alina Ostafe"
+      - "Min Sha"
+    id: "arXiv:2310.09704"
+    type: paper
+    location: "arXiv preprint (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on height and exponent bounds for a fixed polynomial, as arises when both the span and the omitted positions are fixed. Published as https://doi.org/10.1515/forum-2023-0381."
+  - title: "Product representations of perfect powers"
+    authors:
+      - "Péter Pál Pach"
+      - "Csaba Sándor"
+    id: "arXiv:2601.07000"
+    type: paper
+    location: "arXiv preprint (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies sets avoiding perfect powers among products of a prescribed number of distinct elements."
+  - title: "Improved exponent bounds for Erdős–Selfridge curves"
+    authors:
+      - "Pranabesh Das"
+      - "Kyle Pratt"
+    id: "arXiv:2609.38076"
+    type: paper
+    location: "arXiv preprint (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on exponent bounds for rational points on Erdős–Selfridge curves."
+  - title: "Classical and modular approaches to exponential Diophantine equations II. The Lebesgue–Nagell equation"
+    authors:
+      - "Yann Bugeaud"
+      - "Maurice Mignotte"
+      - "Samir Siksek"
+    id: "arXiv:math/0405220"
+    type: paper
+    location: "Compositio Mathematica 142 (2006), 31–62"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Page 3 of the preprint discusses the history of the equations for powers differing from a square by one. Published as https://doi.org/10.1112/S0010437X05001739."
+  - title: "Note on Products of Consecutive Integers"
+    authors:
+      - "Paul Erdős"
+    id: "https://doi.org/10.1112/jlms/s1-14.3.194"
+    type: paper
+    location: "Journal of the London Mathematical Society s1-14 (1939), 194–198"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Historical background on square products of consecutive integers."
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    id: "https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf"
+    type: book
+    location: "Monographie de L’Enseignement Mathématique 28 (1980), p. 67"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Page 67 discusses square products formed from disjoint blocks of consecutive integers."
+  - title: "Products of integers in short intervals"
+    authors:
+      - "Paul Erdős"
+      - "Jan Turk"
+    id: "https://doi.org/10.4064/aa-44-2-147-174"
+    type: paper
+    location: "Acta Arithmetica 44 (1984), 147–174"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorems 6.1 and 6.4 concern perfect powers obtained by omitting terms from short intervals."
+  - title: "Theorematum quorundam arithmeticorum demonstrationes"
+    authors:
+      - "Leonhard Euler"
+    id: "https://scholarlycommons.pacific.edu/euler-works/98/"
+    type: paper
+    location: "Presented in 1738, published in Commentarii academiae scientiarum Petropolitanae 10 (1747), 125–146"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Historical background on Diophantine equations involving powers."
+  - title: "On the Diophantine equation x² = yⁿ + 1, xy ≠ 0"
+    authors:
+      - "Chao Ko"
+    id: "Zbl 0163.04004"
+    type: paper
+    location: "Scientia Sinica 14 (1965), 457–460"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Paper not opened; its result is taken from M. Mignotte's review of Mihăilescu (2004), Zbl 1067.11017: for prime n, the only solution of x² = yⁿ + 1 in positive integers is 3² = 2³ + 1. If [a, a + 2] is a composite block with a + 1 prime, the product of its composites is a(a + 2) = (a + 1)² − 1, so an l-th power there would solve this equation with n any prime factor of l. ConsecutiveComposites.no_composite_power_span_le_5 excludes an l-th power there for every l >= 3 by another argument, conditional on AtomicLiteratureHyp (this case uses its field bennett_2004_thm1_2), and unique_composite_power_le_500 excludes it with no assumed result when a + 2 <= 500. Ko's theorem itself is not proved in Lean."
+  - title: "Product of polynomial values being large power"
+    authors:
+      - "Eshita Mazumdar"
+      - "Arindam Roy"
+    id: "https://doi.org/10.1017/S0013091524000488"
+    type: paper
+    location: "Proceedings of the Edinburgh Mathematical Society 68 (2025), 51–62"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies exponents in products of polynomial values selected from an interval."
+  - title: "Primary cyclotomic units and a proof of Catalan’s conjecture"
+    authors:
+      - "Preda Mihăilescu"
+    id: "https://doi.org/10.1515/crll.2004.048"
+    type: paper
+    location: "Journal für die reine und angewandte Mathematik 572 (2004), 167–195"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Paper not opened; its result is taken from M. Mignotte's review, Zbl 1067.11017. It proves Catalan’s conjecture: 8 and 9 are the only consecutive positive integers that are both perfect powers. If [a, a + 2] is a composite block with a + 1 prime, the product of its composites is a(a + 2) = (a + 1)² − 1, so an l-th power there would be a second such pair. ConsecutiveComposites.no_composite_power_span_le_5 excludes an l-th power there for every l >= 3 by another argument, conditional on AtomicLiteratureHyp (this case uses its field bennett_2004_thm1_2), and unique_composite_power_le_500 excludes it with no assumed result when a + 2 <= 500. Catalan’s conjecture itself is not proved in Lean."
+  - title: "On the interval containing at least one prime number"
+    authors:
+      - "Jitsuro Nagura"
+    id: "https://doi.org/10.3792/pja/1195570997"
+    type: paper
+    location: "Proceedings of the Japan Academy 28 (1952), 177–181"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Historical background on explicit bounds for intervals containing a prime."
+  - title: "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4 · 10¹⁸"
+    authors:
+      - "Tomás Oliveira e Silva"
+      - "Siegfried Herzog"
+      - "Silvio Pardi"
+    id: "https://doi.org/10.1090/S0025-5718-2013-02787-1"
+    type: paper
+    location: "Mathematics of Computation 83 (2014), 2033–2060"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The prime-gap computations give context for the open question about square products of consecutive composites."
+  - title: "Perfect powers in products of integers from a block of consecutive integers (II)"
+    authors:
+      - "Tarlok N. Shorey"
+      - "Yuri V. Nesterenko"
+    id: "https://doi.org/10.4064/aa-76-2-191-198"
+    type: paper
+    location: "Acta Arithmetica 76 (1996), 191–198"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies bounds involving the block length and the exponent when terms may be omitted."
 
 related_formalizations: []
 

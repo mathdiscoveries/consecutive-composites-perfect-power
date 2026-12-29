@@ -13,9 +13,8 @@ Authors: Tyler B. Hughes
 (`Phase5CubeExactAndZeroCert.lean`)
 
 100% pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard 3 axioms only):
-1. Proves complete soundness of the zero-Mathlib witness verifiers `exactRefutVerify` (`(E1)+(E2)+(E3)`)
-   and `exactGeomVerifyK` (`Phase5ExactCertA.lean`, `Phase5ExactCertB.lean`), discharging ALL
-   cube rough-deleted power windows on `6 ≤ k ≤ 23` (`cube_impossible_6_to_23`).
+1. Proves soundness of `exactRefutVerify` and `exactGeomVerifyK` and excludes rough-deleted
+   cube windows `(a,k,T)` with `6 ≤ k ≤ 23` and `a > k ^ 3` (`cube_impossible_6_to_23`).
 2. Assembles **ZERO-COMPUTE-CERT** proofs of `(H2)`, `(H3)`, `(H4)`, `Phase45BaseHyp`, and the
    headline Theorem 1:
    `theorem1_unique_composite_power_from_literature (hLit : AtomicLiteratureHyp)`
@@ -771,7 +770,7 @@ theorem exactRefutVerify_sound {a k : ℕ} {T : Finset ℕ}
             · exact hpats pp hrest_pp i hik
     exact hmain patEntries 0 [] cert (by simp) (Nat.zero_le _) (by simp) (fun _ h => absurd h List.not_mem_nil) hchk_aux
 
-/-! ## 3. Soundness of `exactGeomVerifyK` & Complete Pure-Kernel Discharge of `6 ≤ k ≤ 23` -/
+/-! ## 3. Soundness of `exactGeomVerifyK` for `6 ≤ k ≤ 23` and `a > k ^ 3` -/
 
 private def lexLe' : List ℕ → List ℕ → Bool
   | [], _ => true

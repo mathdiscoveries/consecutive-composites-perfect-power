@@ -11,8 +11,10 @@ public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Tactic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Fintype.Pi
 
 /-!
 # Palomar Challenge: Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3)

@@ -20,7 +20,9 @@ Authors: Tyler B. Hughes
    (Rule 1: `Unow + sufG`, Rule 2: `Qcap`, Rule 3: `geomF nu_lb`, Rule 4: exact `lb2` convexity
    via the identity `2 * x + (nu - x)^2 = (nu - 1 - x)^2 + 2 * nu - 1`) + reverse symmetry!
 4. Complete pure-kernel discharge of `geom.c`:
-   - `cubeGeom_infeasible_24_to_54`: `∀ k, 24 ≤ k → k ≤ 54 → ¬ CubeGeomFeasible k` (13,685 total nodes!).
+   - `cubeGeom_infeasible_24_to_54` proves `∀ k, 24 ≤ k → k ≤ 54 → ¬ CubeGeomFeasible k` using
+     `geomVerifyK_infeasible`. The certificate definitions in `Phase5GeomCertA` through
+     `Phase5GeomCertD` contain 18,938 `GeomCert` constructor occurrences.
    - `geomOptRun_sound`: for `6 ≤ k ≤ 23`, every `CubeGeomVecFeasible` residue vector (or its
      reverse) lies in `geomOptRun k` (4,491 total nodes -> 102 symmetric / 204 raw survivors!).
 -/

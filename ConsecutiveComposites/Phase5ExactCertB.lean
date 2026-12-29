@@ -10,8 +10,8 @@ Authors: Tyler B. Hughes
 # Zero-Mathlib Pure-Kernel `ExactGeomCert` / `ExactRefutCert` Certs `20 ≤ k ≤ 23`
 (`Phase5ExactCertB.lean`)
 
-Pure `Init`-only (zero Mathlib import!) explicit refutation certificates discharging
-`20 ≤ k ≤ 23` inside Lean 4's pure kernel (`0 sorry`, `0 native_decide`, standard axioms only).
+This module provides explicit refutation certificates for ruling out rough-deleted cube
+windows `(a,k,T)` with `20 ≤ k ≤ 23` and `a > k ^ 3`.
 -/
 
 @[expose] public section

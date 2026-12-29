@@ -10,9 +10,8 @@ Authors: Tyler B. Hughes
 # Zero-Mathlib Pure-Kernel `ExactGeomCert` / `ExactRefutCert` Verifier & Certs `6 ≤ k ≤ 19`
 (`Phase5ExactCertA.lean`)
 
-Pure `Init`-only (zero Mathlib import!) structural refutation-tree verifier and explicit
-witness certificates discharging ALL cube rough-deleted windows on `6 ≤ k ≤ 19` inside Lean 4's
-pure kernel (`0 sorry`, `0 native_decide`, standard axioms only).
+This module provides a structural refutation-tree verifier and explicit certificates for
+ruling out rough-deleted cube windows `(a,k,T)` with `6 ≤ k ≤ 19` and `a > k ^ 3`.
 Soundness is proved in `Phase5CubeExactAndZeroCert.lean`.
 -/
 

@@ -9,23 +9,24 @@ Authors: Tyler B. Hughes
 
 # Phase-5 Analytic Tails (`Phase5AnalyticTails.lean`, ZERO External Compute Certificates)
 
-Uses ONLY `lemmaW_b_analytic`, `inner_primes_le_sieve`, `lemmaK_a_collisions`/`lemmaK_b`,
-and `AtomicLiteratureHyp` (specifically `dusart_2010_thm6_9` + `montgomery_vaughan_1973`)
-to push the pure-analytic tail cutoff down from `100,000` to:
-- `k ≥ 3,200` for all `l ≥ 5` (`odd_ge5_analytic_ge_3200`)
-- `k ≥ 4,200` for cubes `l = 3` (`cube_analytic_ge_4200`)
-- `k ≥ 18,500` for fourth powers `l = 4` (`fourth_analytic_ge_18500`)
+For composite blocks `[a,b]` of span `k = b - a + 1` with `a > k ^ l`, the analytic exclusions
+use `AtomicLiteratureHyp` (Dusart and explicit Brun–Titchmarsh). The cutoffs are
+- `k ≥ 3,200` for odd `l ≥ 5` (`odd_ge5_analytic_ge_3200`)
+- `k ≥ 4,200` for `l = 3` (`cube_analytic_ge_4200`)
+- `k ≥ 18,500` for `l = 4` (`fourth_analytic_ge_18500`).
 
-Also proves the two exact `l ≥ 5` collision budgets needed for `Phase5SizeBoundDischarge`:
-- `collisionCount_le_34_four_primes_ge5` (`|S| = 4`, `R ≤ 34`)
-- `collisionCount_le_78_five_primes_ge5` (`|S| = 5`, `R ≤ 78`)
+`Phase5SizeBoundCerts` uses two collision bounds for odd `l ≥ 5`, `k ≥ 2`, `m > k ^ l` and
+finite `M ⊆ [m,m+k-1]` with `l ∣ v_p(x)` for every `x ∈ M` and prime `p ≥ k`.
+For a finite set `S` of natural numbers, put `R = collisionCount l M (primesBelowFinset k \ S)`.
+- `collisionCount_le_34_four_primes_ge5` gives `R ≤ 34` for `|S| = 4`.
+- `collisionCount_le_78_five_primes_ge5` gives `R ≤ 78` for `|S| = 5`.
 -/
 
 @[expose] public section
 
 namespace ConsecutiveComposites
 
-/-! ## 1. Universal `l ≥ 5` Collision Budgets (`|S| = 4 -> R ≤ 34`, `|S| = 5 -> R ≤ 78`) -/
+/-! ## 1. Collision bounds for odd `l ≥ 5` on rough window sets -/
 
 private theorem choose4_mul_24 (J : ℕ) :
     J.choose 4 * 24 = J * (J - 1) * (J - 2) * (J - 3) := by
@@ -91,8 +92,7 @@ private theorem l1BallCount_18_gt_odd_ge5 {l : ℕ} (hl : 5 ≤ l) (hodd : Odd l
       Nat.lt_of_mul_lt_mul_left hmul_lt
     omega
 
-/-- **4-Prime Collision Budget for ALL odd `l ≥ 5` (`collisionCount_le_34_four_primes_ge5`)**:
-For every odd `l ≥ 5` and any `4`-element subset `S`, `collisionCount l M (primesBelowFinset k \ S) ≤ 34`. -/
+/-- Supplies the four-element collision bound used by `odd_ge5_excluded_ge_319`. -/
 theorem collisionCount_le_34_four_primes_ge5 {l k m : ℕ} [NeZero l] {M S : Finset ℕ}
     (hl : 5 ≤ l) (hodd : Odd l) (hk : 2 ≤ k) (hm : k ^ l < m) (hS : S.card = 4)
     (hM_win : ∀ x ∈ M, m ≤ x ∧ x ≤ m + k - 1)
@@ -155,8 +155,7 @@ private theorem l1BallCount_40_gt_odd_ge5 {l : ℕ} (hl : 5 ≤ l) (hodd : Odd l
       Nat.lt_of_mul_lt_mul_left hmul_lt
     omega
 
-/-- **5-Prime Collision Budget for ALL odd `l ≥ 5` (`collisionCount_le_78_five_primes_ge5`)**:
-For every odd `l ≥ 5` and any `5`-element subset `S`, `collisionCount l M (primesBelowFinset k \ S) ≤ 78`. -/
+/-- Supplies the five-element collision bound used by `odd_ge5_excluded_ge_319`. -/
 theorem collisionCount_le_78_five_primes_ge5 {l k m : ℕ} [NeZero l] {M S : Finset ℕ}
     (hl : 5 ≤ l) (hodd : Odd l) (hk : 2 ≤ k) (hm : k ^ l < m) (hS : S.card = 5)
     (hM_win : ∀ x ∈ M, m ≤ x ∧ x ≤ m + k - 1)
@@ -491,7 +490,7 @@ private theorem log_hi_of_nat_pow {k a b : ℕ} {L : ℝ} (hk : 0 < k) (hb : 0 <
   have h2 := mul_le_mul_of_nonneg_left hl2.le hab_nn
   linarith
 
-/-! ## 4. Analytic Tails for `l ≥ 5` (`k ≥ 3,200`), `l = 3` (`k ≥ 4,200`), `l = 4` (`k ≥ 18,500`) -/
+/-! ## 4. Analytic tails for composite blocks with `a > k ^ l` under `AtomicLiteratureHyp` -/
 
 private theorem dusart_tail_100k (hLit : AtomicLiteratureHyp) :
     ∀ k : ℕ, 100000 ≤ k →
@@ -513,8 +512,7 @@ private theorem dusart_tail_100k (hLit : AtomicLiteratureHyp) :
   linarith
 
 set_option exponentiation.threshold 512 in
-/-- **Pure-Analytic Tail for ALL odd `l ≥ 5`, `k ≥ 3,200` (`odd_ge5_analytic_ge_3200`)**:
-ZERO external compute certificates! Depends ONLY on `AtomicLiteratureHyp`. -/
+/-- Handles the analytic branch of `odd_ge5_excluded_ge_319`. -/
 theorem odd_ge5_analytic_ge_3200 (hLit : AtomicLiteratureHyp)
     {a b l k : ℕ} (hl : 5 ≤ l) (hodd : Odd l) (hblk : IsCompositeBlock a b)
     (hk_eq : k = b - a + 1) (hk : 3200 ≤ k) (ha : k ^ l < a) :
@@ -564,8 +562,7 @@ theorem odd_ge5_analytic_ge_3200 (hLit : AtomicLiteratureHyp)
                 (by omega) hblk hk_eq (by omega) ha
 
 set_option exponentiation.threshold 512 in
-/-- **Pure-Analytic Tail for Cubes `l = 3`, `k ≥ 4,200` (`cube_analytic_ge_4200`)**:
-ZERO external compute certificates! Depends ONLY on `AtomicLiteratureHyp`. -/
+/-- Handles the analytic branch of `cube_excluded_ge_55`. -/
 theorem cube_analytic_ge_4200 (hLit : AtomicLiteratureHyp)
     {a b k : ℕ} (hblk : IsCompositeBlock a b)
     (hk_eq : k = b - a + 1) (hk : 4200 ≤ k) (ha : k ^ 3 < a) :
@@ -631,8 +628,7 @@ theorem cube_analytic_ge_4200 (hLit : AtomicLiteratureHyp)
                     (by decide) hblk hk_eq (by omega) ha
 
 set_option exponentiation.threshold 512 in
-/-- **Pure-Analytic Tail for Fourth Powers `l = 4`, `k ≥ 18,500` (`fourth_analytic_ge_18500`)**:
-ZERO external compute certificates! Depends ONLY on `AtomicLiteratureHyp`. -/
+/-- Handles the analytic branch of `fourth_excluded_ge_2185`. -/
 theorem fourth_analytic_ge_18500 (hLit : AtomicLiteratureHyp)
     {a b k : ℕ} (hblk : IsCompositeBlock a b)
     (hk_eq : k = b - a + 1) (hk : 18500 ≤ k) (ha : k ^ 4 < a) :

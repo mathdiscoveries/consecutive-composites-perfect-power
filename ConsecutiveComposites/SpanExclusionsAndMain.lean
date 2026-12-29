@@ -9,7 +9,7 @@ Authors: Tyler B. Hughes
 public import ConsecutiveComposites.LemmaP
 
 /-!
-# Corollary P1, Lemma C4, Short Spans, Lemma X, Theorem G, Theorem 4, & Main classification reduction
+# Corollary P1, Lemma C4, Short Spans, Lemma X, Theorem G, `Track6ACertHyp` version of Corollary 6, & Main classification reduction
 
 Formalizes in Lean 4 + Mathlib (`namespace ConsecutiveComposites`, zero `sorry`, zero `native_decide`):
 1. **Rough-Deleted Power Windows (`IsRoughDeletedPowerWindow`)** & unconditional bridge from
@@ -29,7 +29,7 @@ Formalizes in Lean 4 + Mathlib (`namespace ConsecutiveComposites`, zero `sorry`,
 5. **Unconditional Short-Span Exclusions (`no_composite_power_span_2`,
    `no_composite_even_power_span_3`, `no_rough_deleted_power_span_5`)**, **Lemma X Soundness**
    (`LemmaXLocallyFeasible`, `lemmaX_sound_for_rough_deleted`), **Theorem G**
-   (`theoremG_deleted_coprime_transfer`), **Theorem 4** (`theorem4_no_q_power_block`), and
+   (`theoremG_deleted_coprime_transfer`), **`Track6ACertHyp` version of Corollary 6** (`theorem4_no_q_power_block`), and
    **Main classification reduction (companion paper, Theorem 3)** (`theorem5_unique_composite_power_all_l_ge_3`,
    `theorem5_biconditional_all_blocks`, `theorem5_interval_form`, `theorem5_interval_endpoints`).
 -/
@@ -2401,7 +2401,7 @@ private theorem factorization_add_eq_natAbs_sub {m i a p T : ℕ}
   dsimp only [e, d] at hle1 hlt1
   omega
 
-/-- **Lemma X Soundness (`lemmaX_sound_for_rough_deleted`, 100% UNCONDITIONAL, the companion paper & §3.7)**:
+/-- **Lemma X Soundness (`lemmaX_sound_for_rough_deleted`, 100% UNCONDITIONAL, the companion paper, §3.3, “Local feasibility (short spans)”)**:
 Every rough-deleted `l`-th power window (`l ≥ 3, k ≥ 2, m > k ^ l`) induces `(a, c)` satisfying the
 complete `LemmaXLocallyFeasible l k` specification (`(F1)` active multiples, `a_p < p^{T_p}`
 deep-position valuation law, `(X1)`, `(X2)`, and `(X3)` across all primes `q'`). -/
@@ -2578,7 +2578,7 @@ theorem lemmaX_sound_for_rough_deleted {l m k : ℕ} {T : Finset ℕ}
       congr 1
       simp [c, ZMod.val_natCast]
 
-/-! ## 8. Hypothesis Bundles, Theorem G, Theorem 4, & Main classification reduction (companion paper, Theorem 3) -/
+/-! ## 8. Hypothesis Bundles, Theorem G, `Track6ACertHyp` version of Corollary 6, & Main classification reduction (companion paper, Theorem 3) -/
 
 /-- Explicit finite short-span certificate hypothesis for short-span local-feasibility searches
 (short-span local-feasibility obstruction; discharged purely in `Track6ACertDischarge.lean`).
@@ -2621,6 +2621,7 @@ structure Phase45BaseHyp : Prop where
     ∀ a : ℕ, IsCompositeBlock a (a + 3) → ¬ IsPerfectPower 4 (compositeProd a (a + 3))
 
 /-- **Theorem G (`theoremG_deleted_coprime_transfer`, companion paper Theorem 5)**:
+Assume `Track6ACertHyp`.
 Let `(q = 4 ∧ 5 ≤ k ≤ 2184)` or `(Nat.Prime q ∧ 5 ≤ q ≤ 109 ∧ 5 ≤ k ≤ 318)`. For EVERY `m > k ^ q`
 and EVERY interior `< k`-rough subset `T ⊆ [m + 1, m + k - 2]`, the remaining product
 `∏ x ∈ [m, m + k - 1] \ T, x` is NOT a perfect `q`-th power! -/
@@ -2646,7 +2647,8 @@ theorem theoremG_deleted_coprime_transfer (h6a : Track6ACertHyp) {q m k : ℕ} {
           (lemmaX_sound_for_rough_deleted (by omega) (by omega) hm hw)
       · exact corP1_excludes_all_primes_26_to_318 hq hq5 hq109 (by omega) hk318 m hm T
 
-/-- **Theorem 4 (`theorem4_no_q_power_block`, the companion paper)**:
+/-- **`Track6ACertHyp` version of the companion paper’s Corollary 6 (`theorem4_no_q_power_block`)**:
+Assume `Track6ACertHyp`.
 Let `(q = 4 ∧ 5 ≤ k ≤ 2184)` or `(Nat.Prime q ∧ 5 ≤ q ≤ 109 ∧ 5 ≤ k ≤ 318)`. There is NO composite
 block `[a, b]` of span `k = b - a + 1` with `k ^ q < a` whose product `compositeProd a b` is a
 perfect `q`-th power. -/
@@ -2668,6 +2670,7 @@ theorem theorem4_no_q_power_block (h6a : Track6ACertHyp) {q a b k : ℕ}
 
 /-- **Main classification reduction (`theorem5_unique_composite_power_all_l_ge_3`,
 companion paper, Theorem 3)**:
+Assume `Phase45BaseHyp` and `Track6ACertHyp`.
 For EVERY `l ≥ 3` and EVERY composite block `[a, b]` (`IsComposite a ∧ IsComposite b ∧ a < b`),
 `compositeProd a b` is a perfect `l`-th power if and only if **`a = 4 ∧ b = 9 ∧ l = 3`**
 (`4 * 6 * 8 * 9 = 1728 = 12 ^ 3`)! -/
@@ -2724,9 +2727,9 @@ theorem theorem5_biconditional_all_blocks
     exact ⟨⟨12, by rw [compositeProd_4_9]; decide⟩, by decide⟩
 
 /-- **Interval Form of Main classification reduction (`theorem5_interval_form`)**:
-For ANY integer interval `[u, v]` containing `≥ 2` composites (`2 ≤ (compositesFinset u v).card`),
-`compositeProd u v` is a perfect `l`-th power with `l ≥ 3` iff `compositesIn u v = [4, 6, 8, 9]`
-and `l = 3`. -/
+Assume `Phase45BaseHyp` and `Track6ACertHyp`. For natural numbers `u, v, l` with
+`2 ≤ (compositesFinset u v).card`, `compositeProd u v` is a perfect `l`-th power with
+`l ≥ 3` iff `compositesIn u v = [4, 6, 8, 9]` and `l = 3`. -/
 theorem theorem5_interval_form
     (h45 : Phase45BaseHyp) (h6a : Track6ACertHyp)
     {u v l : ℕ} (hcard : 2 ≤ (compositesFinset u v).card) :
@@ -2745,6 +2748,7 @@ theorem theorem5_interval_form
     exact ⟨⟨12, by decide⟩, by decide⟩
 
 /-- **Interval Endpoint Characterization for `2 ≤ u ≤ v` (`theorem5_interval_endpoints`)**:
+Assume `Phase45BaseHyp` and `Track6ACertHyp`.
 Note `10 = 2 * 5` is composite, so among `2 ≤ u ≤ v` containing `≥ 2` composites,
 `IsPerfectPower l (compositeProd u v) ∧ 3 ≤ l ↔ (u = 2 ∨ u = 3 ∨ u = 4) ∧ v = 9 ∧ l = 3`. -/
 theorem theorem5_interval_endpoints
