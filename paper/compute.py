@@ -482,24 +482,30 @@ def main() -> None:
 
     # Fast exact valuation-prefix exhaustion over all 1,590,436 blocks with b <= 2102!
     # Every block (a, b) with b <= 2102 only has prime factors <= 1051 (since a,b composite!).
-    # Track parity of prime exponents mod 2 and mod 3 via exact bitmasks + verify any candidate exactly!
+    # Store the parity of each prime exponent in one XOR mask per prefix.
+    # Use exact valuation prefixes to screen for odd powers.
     primes_half = [p for p in primes_small if p <= step5_max_b // 2]
     p_index = {p: idx for idx, p in enumerate(primes_half)}
     # Factor each composite in comps_2102
     n_c = len(comps_2102)
     pref_mod2 = [0] * (n_c + 1)
-    # Also track first 12 primes exact valuation prefixes to filter cubes/higher powers cleanly
+    # Use exact valuation prefixes for 2, 3, 5 and 7. The twelve-column array pref_v is unused.
     first_12 = primes_half[:12]
     pref_v = [[0] * 12 for _ in range(n_c + 1)]
     # And track a random-free exact prime-exponent hash: sum of v_p(n) * p for checking gcd > 1?
     # Even simpler and 100% EXACT: a perfect power has ALL prime exponents sharing a common prime factor q >= 2.
     # For q = 2: pref_mod2[j] == pref_mod2[i] (exact XOR match over ALL primes!).
-    # For odd q >= 3: check exact factor gcd whenever all prime exponents of the two first primes 2,3 have gcd >= 3!
+    # For odd powers, start with gcd(v_2, v_3), then include v_5 and v_7 in turn.
+    # Require an odd common factor greater than 1 before computing the full exponent gcd.
+    # For (8, 12), the valuations at 2, 3 and 5 are 6, 3 and 1, so the block fails at 5.
     # Wait: even simpler! Every composite block of length >= 2 has an even composite, so v_2 > 0!
     # And if the product is a q-th power (q >= 3), then q divides v_2(P) AND v_3(P) (wait, v_3 could be 0 if length 2 like 4*6 has v_3=1, 8*9 has v_3=2).
-    # In fact, use TWO exact bitmasks (mod 2 and mod 3? No, even faster: track exact factorization + prefix of v_2 and largest prime factor!).
-    # Look how fast it is in Python: for each start i, maintain running v_2 and exact prime-exponent dict? No, 1.59M pairs takes ~0.2s with mod2 + v_p(2), v_p(3), v_p(5) + exact check!
-    # Wait: check BOTH: (1) if pref_mod2[j] == pref_mod2[i] -> verify exact square/power; (2) for any prime q >= 3 dividing v_2(block), verify exact!
+    # Keep each composite's factorization, one parity mask per prefix and four valuation prefixes.
+    # The search uses no largest-prime-factor prefix.
+    # Screen pairs separately for even powers using the parity mask and for odd powers
+    # using the valuations at 2, 3, 5 and 7. Check surviving pairs in full.
+    # Pass A computes the full exponent gcd for every parity match spanning at least two composites.
+    # Pass B computes it only if gcd(v_2, v_3, v_5, v_7) has an odd factor greater than 1.
     # Wait: could v_2(block) == 0? No! Two consecutive composites always contain an even number (two odd composites differ by >= 6? No, 9 and 15 have 10,12,14 between them!).
     # Verify every pair of consecutive composites contains an even number:
     for idx in range(n_c - 1):

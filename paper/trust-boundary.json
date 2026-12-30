@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Products of Consecutive Composite Integers as Perfect $\\ell$-th Powers ($\\ell \\ge 3$): Uniquely $4 \\cdot 6 \\cdot 8 \\cdot 9 = 12^3$",
+  "paper_title": "Products of Consecutive Composites as Perfect l-th Powers (l>=3): Unique [4,9]",
   "human_referee_status": "unrefereed",
   "lean": {
     "enabled": true,
@@ -2989,7 +2989,7 @@
       "decl": "ConsecutiveComposites.lemmaW_complete",
       "applicability": "instantiable",
       "assumptions_plain": "l >= 3, k >= 2, k^l < m, window subset M, S subset of primes below k, collision bound R; no external literature hypothesis (proves eq. (W0), part (a) at full generality, and part (b) in a single conjunction).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.lemmaW_complete_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2999,7 +2999,7 @@
       "decl": "ConsecutiveComposites.lemmaK_complete",
       "applicability": "instantiable",
       "assumptions_plain": "l >= 3, k >= 2, k^l < m, rough window subset M, any finite set S; no external literature hypothesis (proves parts (a), (b), and (c) in a single conjunction).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.lemmaK_complete_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -3019,7 +3019,7 @@
       "decl": "ConsecutiveComposites.theorem1_unique_composite_power_from_literature",
       "applicability": "instantiable",
       "assumptions_plain": "AtomicLiteratureHyp (the 7 atomic published analytic and Diophantine theorems cited in Section 3.4 and not yet in Mathlib), l >= 3, and (a, b) a composite block. Zero external compute certificates.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.theorem1_unique_composite_power_from_literature_nonvacuous",
       "witness_kind": "domain_example",
       "carrier_status": "n/a",
@@ -3030,7 +3030,7 @@
       "decl": "ConsecutiveComposites.theorem5_unique_composite_power_from_phase45",
       "applicability": "instantiable",
       "assumptions_plain": "The structure Phase45BaseHyp (hypotheses (H1)-(H5)), l >= 3, and (a, b) a composite block. Proved from AtomicLiteratureHyp by phase45BaseHyp_of_literature.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45_nonvacuous",
       "witness_kind": "domain_example",
       "carrier_status": "n/a",
@@ -3041,7 +3041,7 @@
       "decl": "ConsecutiveComposites.theorem5_interval_endpoints_from_phase45",
       "applicability": "instantiable",
       "assumptions_plain": "The structure Phase45BaseHyp (hypotheses (H1)-(H5)), 2 <= u <= v, and at least two composites in [u, v]. Proved from AtomicLiteratureHyp by phase45BaseHyp_of_literature.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45_nonvacuous",
       "witness_kind": "domain_example",
       "carrier_status": "n/a",
@@ -3052,7 +3052,7 @@
       "decl": "ConsecutiveComposites.theoremG_unconditional",
       "applicability": "instantiable",
       "assumptions_plain": "Either q = 4 and 5 <= k <= 2184, or q prime with 5 <= q <= 109 and 5 <= k <= 318; and k^q < m.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.theoremG_unconditional_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -3062,7 +3062,7 @@
       "decl": "ConsecutiveComposites.theorem4_unconditional",
       "applicability": "instantiable",
       "assumptions_plain": "(a, b) a composite block, k = b - a + 1, (q, k) in the box of Theorem 5, and k^q < a.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.theorem4_unconditional_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -3072,7 +3072,7 @@
       "decl": "ConsecutiveComposites.lemmaP_packing_bound",
       "applicability": "instantiable",
       "assumptions_plain": "l >= 3, k >= 2, k^l < m; every x in M lies in [m, m + k - 1] and has l dividing v_p(x) for primes p >= k; F is a subset of M with l dividing v_p(x) for x in F and primes p < k outside S.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.lemmaP_packing_bound_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -3082,7 +3082,7 @@
       "decl": "ConsecutiveComposites.b3Set_zmod4_cube_card_le_four",
       "applicability": "instantiable",
       "assumptions_plain": "A is a B_3 set in (Z/4Z)^3.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -3122,7 +3122,7 @@
       "decl": "ConsecutiveComposites.unique_composite_power_le_500",
       "applicability": "instantiable",
       "assumptions_plain": "b <= 500, l >= 3, and (a, b) a composite block.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.unique_composite_power_le_500_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -3132,7 +3132,7 @@
       "decl": "ConsecutiveComposites.lemmaS_distinct_class_sums",
       "applicability": "instantiable",
       "assumptions_plain": "l >= 3, k >= 2, k^l < m; every x in M lies in [m, m + k - 1] and has l dividing v_p(x) for primes p >= k; 1 <= h <= l - 1; A and B are multisets of h elements of M with equal class sums.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""

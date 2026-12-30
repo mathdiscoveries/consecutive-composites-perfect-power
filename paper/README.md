@@ -22,22 +22,31 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 ## What rests on a program
 
-The paper's list of its claims ties no statement to a program.
+Programs may also serve as cross-checks. A cross-check repeats a result established independently.
+
+| Statement | Proof and assumptions | Program and role |
+| --- | --- | --- |
+| assuming the seven cited published results, for a composite block (a, b) and l >= 3, P(a, b) is a perfect l-th power exactly when a = 4, b = 9 and l = 3 | Lean proof assuming seven published theorems Lean 4 kernel with Mathlib; conditional solely on AtomicLiteratureHyp (the 7 published analytic and Diophantine theorems cited in Section 3.4 and not yet in Mathlib), with zero external compute certificates and zero unformalized original proof glue; no human referee yet. | none named |
+| assuming (H1)-(H5), for a composite block (a, b) and l >= 3, P(a, b) is a perfect l-th power exactly when a = 4, b = 9 and l = 3 | Lean proof assuming H1 to H5, which rest on seven published theorems Lean 4 kernel with Mathlib; conditional on the five fields of Phase45BaseHyp (which phase45BaseHyp_of_literature proves from AtomicLiteratureHyp); (a, b) is a composite block and l >= 3. | none named |
+| assuming (H1)-(H5), for 2 <= u <= v with at least two composites in [u, v], P(u, v) is a perfect l-th power with l >= 3 exactly when u is 2, 3 or 4, v = 9 and l = 3 | Lean proof assuming H1 to H5, which rest on seven published theorems Lean 4 kernel with Mathlib; conditional on Phase45BaseHyp (and theorem1_interval_endpoints_from_literature derives the same interval characterization solely from AtomicLiteratureHyp). | none named |
+| assuming the seven cited published results, hypotheses (H1)-(H5) are true | Lean proof assuming seven published theorems Lean 4 kernel with Mathlib; conditional solely on AtomicLiteratureHyp (7 published theorems not yet in Mathlib), discharging all five hypotheses (H1)-(H5) and all five Phase-5 computations inside Lean's pure kernel with zero external compute certificates; no human referee yet. | none named |
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and gmpy2, matplotlib, mpmath, numpy, sympy.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+The timed runs used Python 3.11.2.
+The Python import scan found gmpy2, matplotlib, mpmath, numpy, sympy.
 The programs in C need a C compiler.
 
 A folder that the paper names is here inside `paper/`: `evidence/` is `paper/evidence/`.
 
-These files belong to the edition 2026-12-28-v12 of the paper.
+These files belong to the edition 2026-12-30-v13 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `897783d7a8a1f8801b4e9b9ee867a4a984159038db429fea08b545f87d541c0c`; of this copy: `d6e74585ef02038eafb968db5d69c83bd69631ca43eb76868c3244a261eecc64`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `9b93412ff807f9534ce9848159274d37d081e09284ac2a73c674c40dbc379366`; of this copy: `fd841e3691116ea2b777365c7a9dbbc0b84d3a666b5fb56b97f3e9a94708bcd4`.
-- `trust-boundary.json`: internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals. SHA-256 of the original: `3dcad308ae3e242c5ce97f3df8eb2a6c9b0f6b174990496c690be35653bc140a`; of this copy: `45e09b7f8fc52bfba7c4e006171ffb5c92372266510055b00e919f5891ffd5ae`.
+- `trust-boundary.json`: internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals; a witness that the Lean receipt of this package lists as checked is marked `verified`; the original has `pending_replay` there. SHA-256 of the original: `edaf07288e8bf6bc941405637ba5488126d8e6b6369d9e3e0679336ec794272e`; of this copy: `8326c390f93d09bedce5fe2676da4ae841c958e86cc869571a17a2019e919a5a`.
