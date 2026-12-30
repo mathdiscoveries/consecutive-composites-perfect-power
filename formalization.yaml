@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Zero-Compute-Certificate Pure-Kernel Formalization"
+  name: "Products of Consecutive Composites as Perfect l-th Powers (l>=3): Unique [4,9]"
   description: >-
     The product of two or more consecutive composite integers is a perfect
     l-th power with l >= 3 uniquely for 4 * 6 * 8 * 9 = 12^3. This pure-kernel
@@ -36,7 +36,7 @@ classification:
     - "11Y50"
 
 sources:
-  - title: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Uniquely 4 * 6 * 8 * 9 = 12^3"
+  - title: "Products of Consecutive Composites as Perfect l-th Powers (l>=3): Unique [4,9]"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25371887"
@@ -689,46 +689,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: >-
-    Pure-kernel formalization of all original mathematical proofs and
-    computations in the companion paper (4 of 7 main results with no
-    assumed result and 3 conditionally; 4 and 3 of the 7 proved abstract
-    claims; 12 and 4 of the 16 proved claims in the paper's trust
-    boundary, all 16 directly compared in comparator.json, plus the interval form of
-    Theorem 1, the Theorem 9 sharpness witness, and the named Proposition 10
-    set bajnokA = {0, 1, 4} = 19 compared statements;
-    version 1's Proposition 20 on archived script outputs is superseded; 385
-    audited public theorems and lemmas in ConsecutiveComposites; zero sorry
-    in Solution.lean and ConsecutiveComposites/, with the 19 expected
-    statement placeholders in Challenge.lean; zero native_decide; standard
-    axioms only; zero external compute certificates). Without any external
-    hypothesis, Lean proves the entire 10,658-pair finite box (Theorem 5 and
-    Corollary 6), the signed-combination packing bound (Theorem 8) and distinct
-    class sums (Lemma 14), the sharp bound |A| <= 4 and witness
-    {0, e_0, e_1, e_2} in (Z/4Z)^3 (Theorem 9), the counterexample A = {0, 1, 4}
-    in Z/13Z to Theorem C.8 as printed in Bajnok (2017, arXiv:1705.07444v2;
-    cited sections Chapter C pp. 149-172, Chapter G p. 337, and proofs
-    pp. 385-396 read in full; unrelated chapters and 2018 CRC Press print
-    edition unchecked) (Proposition 10), small range b <= 500 (Proposition 12),
-    and witnesses [4, 9] and [14, 21] (Lemmas 11 and 13). Of the five Phase-5
-    exclusions, all in the large-start regime a > k^l that (H1) supplies, the
-    supporting library proves without AtomicLiteratureHyp the cube spans
-    6 <= k <= 23 (cube_impossible_6_to_23, formerly exact.c), 24 <= k <= 54
-    (formerly geom.c), and 55 <= k <= 4199 (cubeCount_excluded_55_to_4199),
-    the fourth-power spans 2185 <= k <= 18499, and the odd-exponent (l >= 5)
-    spans 319 <= k <= 3199. These are internal steps of the conditional
-    phase45BaseHyp_of_literature proof, not separately compared statements;
-    the remaining spans of the count-bound and size-bound scripts (cubes k >= 4200,
-    l = 4 k >= 18500, odd l >= 5 k >= 3200) are excluded by analytic tails
-    that use Dusart 2010 Theorem 6.9 (and, for k >= 100000, explicit
-    Brun-Titchmarsh) from AtomicLiteratureHyp.
-    Parameterized solely by AtomicLiteratureHyp (the 7 published analytic and
-    Diophantine theorems not yet in Mathlib), Lean proves Proposition 7
-    (phase45BaseHyp_of_literature, discharging all five fields (H1)-(H5) of
-    Phase45BaseHyp), Theorem 1 (theorem1_unique_composite_power_from_literature),
-    and the interval form combining Corollary 4 and Proposition 7
-    (theorem1_interval_endpoints_from_literature). The square case l = 2 and
-    arbitrary-span rough-deleted windows remain open.
+  scope: "Pure-kernel formalization of all original mathematical proofs and computations in the companion paper (4 of 7 main results with no assumed result and 3 conditionally; 4 and 3 of the 7 proved abstract claims; 12 and 4 of the 16 proved claims in the paper's trust boundary, all 16 directly compared in comparator.json, plus the interval form of Theorem 1, the Theorem 9 sharpness witness, and the named Proposition 10 set bajnokA = {0, 1, 4} = 19 compared statements; version 1's Proposition 20 on archived script outputs is superseded; 385 audited public theorems and lemmas in ConsecutiveComposites; zero sorry in Solution.lean and ConsecutiveComposites/, with the 19 expected statement placeholders in Challenge.lean; zero native_decide; standard axioms only; zero external compute certificates). Without any external hypothesis, Lean proves the entire 10,658-pair finite box (Theorem 5 and Corollary 6), the signed-combination packing bound (Theorem 8) and distinct class sums (Lemma 14), the sharp bound |A| <= 4 and witness {0, e_0, e_1, e_2} in (Z/4Z)^3 (Theorem 9), the counterexample A = {0, 1, 4} in Z/13Z to Theorem C.8 as printed in Bajnok (2017, arXiv:1705.07444v2; cited sections Chapter C pp. 149-172, Chapter G p. 337, and proofs pp. 385-396 read in full; unrelated chapters and 2018 CRC Press print edition unchecked) (Proposition 10), small range b <= 500 (Proposition 12), and witnesses [4, 9] and [14, 21] (Lemmas 11 and 13). Of the five Phase-5 exclusions, all in the large-start regime a > k^l that (H1) supplies, the supporting library proves without AtomicLiteratureHyp the cube spans 6 <= k <= 23 (cube_impossible_6_to_23, formerly exact.c), 24 <= k <= 54 (formerly geom.c), and 55 <= k <= 4199 (cubeCount_excluded_55_to_4199), the fourth-power spans 2185 <= k <= 18499, and the odd-exponent (l >= 5) spans 319 <= k <= 3199. These are internal steps of the conditional phase45BaseHyp_of_literature proof, not separately compared statements; the remaining spans of the count-bound and size-bound scripts (cubes k >= 4200, l = 4 k >= 18500, odd l >= 5 k >= 3200) are excluded by analytic tails that use Dusart 2010 Theorem 6.9 (and, for k >= 100000, explicit Brun-Titchmarsh) from AtomicLiteratureHyp. Parameterized solely by AtomicLiteratureHyp (the 7 published analytic and Diophantine theorems not yet in Mathlib), Lean proves Proposition 7 (phase45BaseHyp_of_literature, discharging all five fields (H1)-(H5) of Phase45BaseHyp), Theorem 1 (theorem1_unique_composite_power_from_literature), and the interval form combining Corollary 4 and Proposition 7 (theorem1_interval_endpoints_from_literature). The square case l = 2 and arbitrary-span rough-deleted windows remain open. ConsecutiveComposites/Verify.lean lists the axioms of 385 declarations; 81 theorems in ConsecutiveComposites/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

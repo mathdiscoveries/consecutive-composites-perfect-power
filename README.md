@@ -1,4 +1,4 @@
-# Products of Consecutive Composite Integers as Perfect $\ell$-th Powers ($\ell \ge 3$)
+# Products of Consecutive Composites as Perfect l-th Powers (l>=3): Unique [4,9]
 
 Pure-kernel Lean 4 + Mathlib (`v4.35.0`, zero `sorry` in `Solution.lean` and the `ConsecutiveComposites/` proof library — `Challenge.lean` contains the 19 expected Palomar statement placeholders — zero `native_decide`, standard axioms `propext`, `Quot.sound`, `Classical.choice` only) formalization accompanying [the companion paper on mathdiscoveries.org](https://mathdiscoveries.org/results/consecutive-composites-perfect-power).
 
